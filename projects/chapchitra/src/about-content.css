@@ -13,7 +13,7 @@
 .cc-about a{color:inherit}
 .cc-about :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
 .cc-about h1,.cc-about h2,.cc-about h3{font-family:var(--serif);font-weight:450;font-variation-settings:"opsz" 144;text-transform:uppercase;letter-spacing:-.02em;line-height:1.04}
-.cc-about{max-width:1440px;margin-inline:auto;border-inline:1px solid var(--line);overflow:clip}
+.cc-about{max-width:none;margin-inline:auto;overflow:clip}
 
 
 
@@ -57,7 +57,7 @@
 @keyframes ccab-spin{to{transform:rotate(1turn)}}
 
 /* 01 mosaic opening */
-.cc-about .ccab-hero{display:grid;grid-template-columns:22fr 60fr 18fr;padding:var(--pad);padding-bottom:var(--pad)}
+.cc-about .ccab-hero{display:grid;grid-template-columns:22fr 60fr 18fr;padding:var(--pad) 0 0}
 .cc-about .ccab-hero>div{display:flex;flex-direction:column;min-width:0}
 .cc-about .ccab-cell{border:1px solid var(--line);margin:-1px 0 0 -1px}
 .cc-about .ccab-hero-left .ccab-top{position:relative;flex:1;min-height:340px;display:flex;padding-right:14%}
@@ -86,14 +86,14 @@
 .cc-about .ccab-statement p.ccab-last{font-family:var(--serif);font-size:1.45rem;color:var(--about-accent-text);line-height:1.4}
 
 /* 03 People Places Prints */
-.cc-about .ccab-ppp{border-top:1px solid var(--line)}
-.cc-about .ccab-ppp>header{display:grid;grid-template-columns:2fr 3fr;border-bottom:1px solid var(--line)}
-.cc-about .ccab-ppp>header p{padding:var(--pad);align-self:end;color:var(--about-accent-text);font-weight:600}
-.cc-about .ccab-ppp>header h2{padding:var(--pad);border-left:1px solid var(--line);font-size:clamp(2.1rem,5vw,4.6rem);text-align:right}
+.cc-about .ccab-ppp{border-top:0}
+.cc-about .ccab-ppp>header{display:grid;grid-template-columns:1fr 2fr;align-items:end;gap:12px;padding:0 var(--pad) clamp(12px,1.5vw,22px);border-bottom:1px solid var(--line)}
+.cc-about .ccab-ppp>header p{padding:0 0 .3em;align-self:end;color:var(--about-accent-text);font-weight:600}
+.cc-about .ccab-ppp>header h2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(4px,1vw,14px);padding:0;font-size:clamp(1.8rem,4.1vw,4.2rem);text-align:center}
 .cc-about .ccab-ppp-grid{display:grid;grid-template-columns:2fr 3fr}
-.cc-about .ccab-ppp-big{grid-row:span 2;padding:var(--pad) var(--pad) var(--pad) 0;margin-left:var(--pad);border-right:1px solid var(--line)}
+.cc-about .ccab-ppp-big{grid-row:span 2;padding:clamp(12px,1.5vw,22px) var(--pad) var(--pad) 0;margin-left:var(--pad);border-right:1px solid var(--line)}
 .cc-about .ccab-ppp-big .ccab-ph{aspect-ratio:1/1.9}
-.cc-about .ccab-orbit-cell{display:grid;place-items:center;padding:var(--pad)}
+.cc-about .ccab-orbit-cell{display:grid;place-items:start center;padding:clamp(12px,1.5vw,22px) var(--pad) var(--pad)}
 .cc-about .ccab-orbit{position:relative;width:min(100%,460px);aspect-ratio:1;display:grid;place-items:center}
 .cc-about .ccab-orbit>.ccab-ph{width:50%}
 .cc-about .ccab-orbit .ccab-inner{inset:12%;width:76%;height:76%}
@@ -205,7 +205,7 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 /* Fit desktop mosaic to the opening viewport, preserving the original tracks.
    Touch and narrow screens retain natural flow. */
 @media (min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
- .cc-about .ccab-hero{height:calc(100svh - var(--ccab-opening-top,82px) - 12px);min-height:440px;grid-template-rows:minmax(0,1fr);padding-block:clamp(14px,2.8vh,32px)}
+ .cc-about .ccab-hero{height:calc(100svh - var(--ccab-opening-top,82px));min-height:440px;grid-template-rows:minmax(0,1fr);padding-block:clamp(14px,2.8vh,32px) 0}
  .cc-about .ccab-hero>div{min-height:0}
  .cc-about .ccab-hero-left .ccab-top{min-height:0;flex:1 1 0}
  .cc-about .ccab-hero-left>.ccab-cell:last-child{flex:none}
@@ -216,4 +216,29 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about .ccab-intro{padding:clamp(12px,2vh,28px) calc(var(--pad)*.8);font-size:clamp(.84rem,2.1vh,.95rem);line-height:1.55}
  .cc-about .ccab-intro .ccab-duo{margin-bottom:clamp(5px,1.2vh,14px)}
  .cc-about .ccab-hero-right .ccab-half-left{min-height:0}
+}
+
+/* Full bleed is exclusive to the opening mosaic. Keep the approved width
+   of section 02 and all later sections, including their original side framing. */
+.cc-about>section:not(.ccab-hero){width:calc(100% - 2px);max-width:1438px;margin-inline:auto}
+.cc-about .ccab-hero-left>.ccab-cell{border-left:0;margin-left:0}
+.cc-about .ccab-hero-left .ccab-half-right,.cc-about .ccab-hero-left .ccab-dome{border-left:0}
+.cc-about .ccab-hero-left>.ccab-cell:last-child,.cc-about .ccab-hero-left .ccab-dome,.cc-about .ccab-hero-bottom>.ccab-cell{border-bottom:0}
+.cc-about .ccab-hero-right{border-right:0;border-bottom:0}
+.cc-about .ccab-hero-right .ccab-half-left{border-right:0;border-bottom:0}
+@media(max-width:1000px){
+ .cc-about .ccab-hero-mid>.ccab-title,.cc-about .ccab-hero-bottom>.ccab-cell:first-child{border-left:0;margin-left:0}
+ .cc-about .ccab-hero-bottom>.ccab-cell{border-bottom:1px solid var(--line)}
+ .cc-about .ccab-hero-mid>.ccab-title,.cc-about .ccab-hero-bottom>.ccab-cell:last-child{border-right:0}
+ .cc-about .ccab-ppp>header{grid-template-columns:1fr;gap:8px}
+ .cc-about .ccab-ppp>header h2{font-size:clamp(1.65rem,5.5vw,3.5rem)}
+}
+@media(max-width:700px){
+ .cc-about>section:not(.ccab-hero){width:100%}
+ .cc-about .ccab-hero-bottom>.ccab-intro{border-left:0;margin-left:0}
+ .cc-about .ccab-ppp>header h2{font-size:clamp(1.4rem,6.2vw,2.3rem);text-align:left}
+ .cc-about .ccab-ppp-big{padding-top:clamp(12px,1.5vw,22px)}
+}
+@media(max-width:350px){
+ .cc-about .ccab-ppp>header h2{grid-template-columns:1fr;gap:0;font-size:2rem}
 }
