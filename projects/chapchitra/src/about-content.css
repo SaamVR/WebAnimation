@@ -274,3 +274,27 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about .ccab-hero .ccab-intro .ccab-duo{display:flex;margin-bottom:clamp(5px,1.5cqh,14px)}
  .cc-about .ccab-hero .ccab-hero-right .ccab-badge{left:78%;top:5.7%;width:clamp(86.4px,7.2vw,115.2px);z-index:4}
 }
+
+
+/* Local owner review IMG_2352/2353: lift section 03 into the unused
+   trailing whitespace, retaining the story text and badge geometry. */
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about>section.ccab-ppp{width:100%;max-width:none;margin-top:calc(-1 * clamp(64px,8.1vw,128px));position:relative}
+ .cc-about .ccab-ppp>header{align-items:start;padding-inline:clamp(26px,5.6vw,90px);padding-bottom:clamp(12px,1.5vw,22px)}
+ .cc-about .ccab-ppp>header p{align-self:start;font-size:1.2rem;padding:clamp(30px,4.2vw,66px) 0 0}
+ .cc-about .ccab-ppp-big{margin-left:0}
+}
+@media(max-width:1000px),(hover:none),(pointer:coarse){
+ .cc-about .ccab-ppp>header p{font-size:1.2rem;padding-bottom:0}
+}
+/* Section 04: stable replaceable geometric art slots. Original ring
+   animation and grid are reused; only the fallback graphic is new. */
+.cc-about .ccab-values .ccab-value-person{position:absolute;inset:18%;width:64%;height:64%;fill:var(--color-gallery-white);pointer-events:none}
+.cc-about .ccab-values [data-about-art="value-01"]{--c:var(--color-press-green)}
+.cc-about .ccab-values [data-about-art="value-03"]{--c:var(--color-terracotta)}
+.cc-about .ccab-values [data-about-art="value-03"] .ccab-person-detail{stroke:var(--color-terracotta)}
+.cc-about .ccab-values .ccab-ph:has(.ccab-value-person)::after{display:none}
+.cc-about .ccab-values .ccab-ph:has(img) .ccab-value-person{display:none}
+.cc-about .ccab-values .ccab-pointed-arch,.cc-about .ccab-values .ccab-inverted-arch{width:min(76%,230px);aspect-ratio:4/5}
+.cc-about .ccab-values .ccab-pointed-arch{clip-path:polygon(0 100%,0 46%,1% 40%,3% 34%,6% 28%,10% 23%,15% 18%,21% 13.5%,28% 9.4%,35% 5.8%,43% 2.5%,50% 0,57% 2.5%,65% 5.8%,72% 9.4%,79% 13.5%,85% 18%,90% 23%,94% 28%,97% 34%,99% 40%,100% 46%,100% 100%)}
+.cc-about .ccab-values .ccab-inverted-arch{border-radius:0 0 50% 50% / 0 0 40% 40%}
