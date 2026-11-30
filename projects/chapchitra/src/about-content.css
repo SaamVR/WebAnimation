@@ -298,3 +298,14 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about .ccab-values .ccab-pointed-arch,.cc-about .ccab-values .ccab-inverted-arch{width:min(76%,230px);aspect-ratio:4/5}
 .cc-about .ccab-values .ccab-pointed-arch{clip-path:polygon(0 100%,0 46%,1% 40%,3% 34%,6% 28%,10% 23%,15% 18%,21% 13.5%,28% 9.4%,35% 5.8%,43% 2.5%,50% 0,57% 2.5%,65% 5.8%,72% 9.4%,79% 13.5%,85% 18%,90% 23%,94% 28%,97% 34%,99% 40%,100% 46%,100% 100%)}
 .cc-about .ccab-values .ccab-inverted-arch{border-radius:0 0 50% 50% / 0 0 40% 40%}
+
+/* IMG_2356–2358: desktop spacing only; keep the approved mobile flow. */
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-statement{padding-bottom:180px}
+ .cc-about>section.ccab-ppp{margin-top:0}
+ .cc-about .ccab-ppp-grid{grid-template-rows:max-content 1fr}
+ .cc-about .ccab-ppp-big .ccab-ph{aspect-ratio:1/1.55}
+}
+@media(min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero .ccab-quote{left:13.3%;top:60%}
+}
