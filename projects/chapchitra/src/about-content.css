@@ -309,3 +309,14 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 @media(min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
  .cc-about .ccab-hero .ccab-quote{left:13.3%;top:60%}
 }
+
+/* Measurement labels are overlays, never layout inputs. Original pseudo
+   content retains the approved intrinsic sizing without visible old numbers. */
+.cc-about .ccab-ph[data-rendered-label]::before{content:attr(data-label);visibility:hidden;white-space:pre-line;font-size:.76rem;line-height:1.5;font-weight:500;padding:8px 12px;pointer-events:none}
+.cc-about .ccab-hero-left .ccab-circle[data-rendered-label]::before{padding:0;white-space:nowrap}
+.cc-about .ccab-ph[data-rendered-label]::after{content:attr(data-rendered-label);position:absolute;inset:0;display:grid;place-content:center;white-space:pre-line;pointer-events:none}
+.cc-about .ccab-values .ccab-ph[data-rendered-label]:has(.ccab-value-person)::before{display:none}
+.cc-about .ccab-values .ccab-ph[data-rendered-label]:has(.ccab-value-person)::after{display:grid;place-content:end center;inset:0 0 6%;padding:0;line-height:1.18}
+.cc-about .ccab-ph[data-rendered-label]:has(img)::before,.cc-about .ccab-ph[data-rendered-label]:has(img)::after{display:none}
+.cc-about .ccab-hero{position:relative}
+.cc-about .ccab-hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);z-index:5;pointer-events:none}

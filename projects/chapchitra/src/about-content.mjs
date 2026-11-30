@@ -85,6 +85,35 @@ function installArtwork(el,theme='People'){
  if(entry){const img=document.createElement('img');img.src=entry;img.alt=slot.alt;el.append(img)}
 }
 root.querySelectorAll('[data-about-art]').forEach(el=>installArtwork(el));
+
+/* Use layout border-box measurements, not animated bounding rectangles.
+   Device pixel ratio includes desktop page zoom. The label reports physical
+   output pixels; CSS dimensions remain separately available for QA. */
+const artSlots=[...root.querySelectorAll('[data-about-art]')];
+const shapes={'art-01':'Tall half circle','art-02':'Circle','art-03':'Dome','art-04':'Bowl','art-05':'Tall half circle','people-places-prints-large':'Large half circle','people-places-prints-round':'Circle','value-01':'Circle','value-02':'Pointed arch','value-03':'Circle','value-04':'Inverted arch','art-06':'Large bowl','art-07':'Large circle'};
+const artSizes=new WeakMap();
+const measureArt=el=>{
+ const id=el.dataset.aboutArt,style=getComputedStyle(el),size=artSizes.get(el);
+ const w=size?.inlineSize??parseFloat(style.width),h=size?.blockSize??parseFloat(style.height);
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return;
+ const dpr=window.devicePixelRatio||1,pxW=Math.round(w*dpr),pxH=Math.round(h*dpr);
+ const name=id.startsWith('people-places-prints-')?root.querySelector('#word').textContent:artworkManifest[id].label.split('\n')[0];
+ const separator=el.querySelector('.ccab-value-person')?' · ':'\n';
+ const label=name+separator+shapes[id]+'\n'+pxW+' × '+pxH+' px';
+ if(el.dataset.renderedLabel!==label)el.dataset.renderedLabel=label;
+ el.dataset.artCssWidth=String(w);el.dataset.artCssHeight=String(h);
+ el.dataset.artPixelWidth=String(pxW);el.dataset.artPixelHeight=String(pxH);
+};
+const measureAllArt=()=>artSlots.forEach(measureArt);
+const artObserver='ResizeObserver' in window?new ResizeObserver(entries=>{for(const e of entries){const size=e.borderBoxSize?.[0]??e.borderBoxSize;if(size)artSizes.set(e.target,size);else artSizes.delete(e.target);measureArt(e.target)}}):null;
+artSlots.forEach(el=>artObserver?.observe(el,{box:'border-box'}));
+measureAllArt();
+let resolution;
+const onResolution=()=>{resolution?.removeEventListener('change',onResolution);resolution=window.matchMedia('(resolution: '+window.devicePixelRatio+'dppx)');resolution.addEventListener('change',onResolution);measureAllArt()};
+onResolution();
+window.addEventListener('resize',measureAllArt,{passive:true});
+window.addEventListener('pagehide',e=>{if(!e.persisted){artObserver?.disconnect();resolution?.removeEventListener('change',onResolution);window.removeEventListener('resize',measureAllArt)}});
+
 /* Measure the actual navbar-inclusive document offset without scroll-driven resizing. */
 const measureOpening=()=>root.style.setProperty('--ccab-opening-top',Math.max(0,root.getBoundingClientRect().top+window.scrollY)+'px');
 measureOpening();
@@ -109,7 +138,7 @@ dots.forEach((dot, i) => dot.addEventListener('click', () => {
   for (const [id, colour, shape] of [['round', round, 'Circle\n600 × 600'], ['big', big, 'Large half circle\n700 × 1330']]) {
     const el = root.querySelector('#'+id);
     el.classList.remove('ccab-forest','ccab-clay','ccab-sage'); el.classList.add('ccab-'+colour);
-    el.dataset.label = name + '\n' + shape; installArtwork(el,name);
+    el.dataset.label = name + '\n' + shape; installArtwork(el,name); measureArt(el);
   }
   dots.forEach(d => d.setAttribute('aria-pressed', d === dot));
 }));
