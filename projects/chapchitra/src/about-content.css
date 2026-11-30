@@ -320,3 +320,5 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about .ccab-ph[data-rendered-label]:has(img)::before,.cc-about .ccab-ph[data-rendered-label]:has(img)::after{display:none}
 .cc-about .ccab-hero{position:relative}
 .cc-about .ccab-hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);z-index:5;pointer-events:none}
+
+.cc-about .ccab-hero-left .ccab-circle[data-compact-art-label]::after{font-size:var(--ccab-label-size);line-height:1.2;padding:0}

@@ -101,6 +101,7 @@ const measureArt=el=>{
  const separator=el.querySelector('.ccab-value-person')?' · ':'\n';
  const label=name+separator+shapes[id]+'\n'+pxW+' × '+pxH+' px';
  if(el.dataset.renderedLabel!==label)el.dataset.renderedLabel=label;
+ if(id==="art-02"){el.toggleAttribute("data-compact-art-label",w<90);el.style.setProperty("--ccab-label-size",Math.max(7,Math.min(12.16,w/7))+"px")}
  el.dataset.artCssWidth=String(w);el.dataset.artCssHeight=String(h);
  el.dataset.artPixelWidth=String(pxW);el.dataset.artPixelHeight=String(pxH);
 };
@@ -111,8 +112,11 @@ measureAllArt();
 let resolution;
 const onResolution=()=>{resolution?.removeEventListener('change',onResolution);resolution=window.matchMedia('(resolution: '+window.devicePixelRatio+'dppx)');resolution.addEventListener('change',onResolution);measureAllArt()};
 onResolution();
+// A display-scale or emulated DPR-only change may not emit a resize.
+let lastDpr=window.devicePixelRatio;
+const dprCheck=window.setInterval(()=>{if(!document.hidden&&lastDpr!==window.devicePixelRatio){lastDpr=window.devicePixelRatio;onResolution()}},250);
 window.addEventListener('resize',measureAllArt,{passive:true});
-window.addEventListener('pagehide',e=>{if(!e.persisted){artObserver?.disconnect();resolution?.removeEventListener('change',onResolution);window.removeEventListener('resize',measureAllArt)}});
+window.addEventListener('pagehide',e=>{if(!e.persisted){artObserver?.disconnect();window.clearInterval(dprCheck);resolution?.removeEventListener('change',onResolution);window.removeEventListener('resize',measureAllArt)}});
 
 /* Measure the actual navbar-inclusive document offset without scroll-driven resizing. */
 const measureOpening=()=>root.style.setProperty('--ccab-opening-top',Math.max(0,root.getBoundingClientRect().top+window.scrollY)+'px');
