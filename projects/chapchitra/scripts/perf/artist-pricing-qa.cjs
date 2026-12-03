@@ -65,7 +65,7 @@ async function inspectStored(page,id){
  return page.evaluate(async id=>{const {readArtwork}=await import('/purchase-artwork.mjs');const x=await readArtwork(id);if(!x)return null;const describe=async s=>({preset:s.preset,type:s.original?.type,bytes:s.original?Array.from(new Uint8Array(await s.original.arrayBuffer())):null,preview:s.preview instanceof Blob&&s.preview.size>0});return {front:await describe(x.front),back:await describe(x.back)}},id);
 }
 async function open(p){
- p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))http.push([r.status(),r.url()])});
+ p.on('pageerror',e=>{errors.push(e.message);console.error('BROWSER_ERROR',p.__ccProfile||'unknown',p.url(),e.message)});p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))http.push([r.status(),r.url()])});
  await p.goto(base+'/artists-edit/',{waitUntil:'load',timeout:60000});
  await p.locator('.cc-worktable-stage:not([aria-busy="true"])').waitFor({timeout:80000});
 }
@@ -75,7 +75,18 @@ async function open(p){
  try{
   for(const [browser,id,w,h] of [[chrome,'desktop',1440,900],[webkitBrowser,'ipad-webkit',834,1112],[chrome,'mobile',390,844]]){
    const ctx=await browser.newContext({viewport:{width:w,height:h},hasTouch:id!=='desktop',isMobile:id==='mobile'});
-   let p=await ctx.newPage();await open(p); await exerciseStorage(p,id);
+   await ctx.addInitScript(()=>{
+    const Native=window.ResizeObserver;if(!Native)return;
+    const recent=[];let seq=0;
+    window.ResizeObserver=class extends Native{
+     constructor(callback){const id=++seq,created=new Error().stack;
+      super((entries,observer)=>{recent.push({id,created,targets:entries.map(e=>({tag:e.target.tagName,id:e.target.id,className:String(e.target.className?.baseVal??e.target.className),width:e.contentRect.width,height:e.contentRect.height})),time:performance.now()});if(recent.length>12)recent.shift();callback(entries,observer)});
+     }
+    };
+    addEventListener('error',e=>{if(/ResizeObserver loop/.test(e.message))console.error('CC_RESIZE_DIAGNOSTIC '+JSON.stringify({url:location.href,ready:document.readyState,active:document.activeElement?.id||document.activeElement?.className,recent}))});
+   });
+   const tagPage=p=>{p.__ccProfile=id;p.on('console',m=>{if(m.text().startsWith('CC_RESIZE_DIAGNOSTIC '))console.error(id,m.text())});return p};
+   let p=tagPage(await ctx.newPage());await open(p); await exerciseStorage(p,id);
    record(id+' price below wooden stage',await p.evaluate(()=>{const a=document.querySelector('.cc-worktable-price');return !document.querySelector('.cc-worktable-stage').contains(a)}));
    record(id+' no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
    await total(p,'৳450');await sel(p,'printSize','A3');await total(p,'৳450');
@@ -95,7 +106,7 @@ async function open(p){
    }));
    await p.locator('.cc-worktable-price').screenshot({path:path.join(dir,id+'-pricing.png')});
    await p.locator('#worktableAddDemoBag').click();
-   await p.locator('#worktableBagStatus a').waitFor({timeout:15000});
+   try{await p.locator('#worktableBagStatus a').waitFor({timeout:15000});}catch(e){console.error('BAG_SAVE_DIAGNOSTIC',id,p.url(),await p.locator('#worktableBagStatus').innerText());await p.screenshot({path:path.join(dir,id+'-save-failure.png')});throw e}
    const raw=await p.evaluate(()=>sessionStorage.getItem('chapchitra-artist-customizations-v1'));
    const rows=raw?JSON.parse(raw):[];
    record(id+' storage without image bytes',rows.length===1&&rows[0].selection.displayTotalBDT===950&&!raw.includes('blob:')&&!raw.includes('data:image'));
@@ -114,7 +125,7 @@ async function open(p){
    const afterAbort=await p.evaluate(()=>sessionStorage.getItem('chapchitra-artist-customizations-v1'));
    assert.equal(afterAbort,raw);assert.deepEqual(await inspectStored(p,customId),stored);
    await p.evaluate(()=>{IDBObjectStore.prototype.put=window.ccOriginalPut;delete window.ccOriginalPut});
-   await p.locator('#worktableAddDemoBag').click();await p.locator('#worktableBagStatus a').waitFor({timeout:15000});
+   await p.locator('#worktableAddDemoBag').click();try{await p.locator('#worktableBagStatus a').waitFor({timeout:15000});}catch(e){console.error('BAG_SAVE_DIAGNOSTIC',id,p.url(),await p.locator('#worktableBagStatus').innerText());await p.screenshot({path:path.join(dir,id+'-save-failure.png')});throw e}
    const afterEdit=JSON.parse(await p.evaluate(()=>sessionStorage.getItem('chapchitra-artist-customizations-v1')));
    assert.equal(afterEdit.length,1);assert.equal(afterEdit[0].id,customId);assert.equal(afterEdit[0].selection.size,'L');
    assert.deepEqual(await inspectStored(p,customId),stored);record(id+' edit failure preserves metadata and originals; retry saves size',true);
@@ -122,7 +133,7 @@ async function open(p){
    await row.getByRole('button',{name:'Increase quantity'}).click(); record(id+' custom quantity two',await row.locator('output').innerText()==='2'&&(await row.locator('.cc-buy-line strong').innerText()).replace(/,/g,'')==='৳1900'); await p.reload(); await row.waitFor(); record(id+' quantity survives reload',await row.locator('output').innerText()==='2'); await row.getByRole('button',{name:'Decrease quantity'}).click(); record(id+' custom quantity restored',await row.locator('output').innerText()==='1'); await p.getByRole('link',{name:'Proceed to checkout',exact:true}).click(); await p.locator('#purchaseCheckout').waitFor(); record(id+' custom checkout retains print dimensions and price', (await p.locator('.cc-buy-summary-items').innerText()).includes('210 × 297')&&(await p.locator('.cc-buy-summary-items').innerText()).includes('297 × 420')&&(await p.locator('.cc-buy-summary-items').innerText()).includes('৳950')); await p.getByRole('link',{name:'Edit shopping bag'}).click(); await row.waitFor(); await p.locator('[data-remove-artist-bag]').click();
    record(id+' removal',await p.locator('[data-artist-bag-row]').count()===0); await p.waitForFunction(async id=>(await (await import('/purchase-artwork.mjs')).readArtwork(id))===null,customId);record(id+' removed artwork record',true);
    await p.close();
-   p=await ctx.newPage();await open(p);await turn(p,'back');await upload(p,'back-only.png');
+   p=tagPage(await ctx.newPage());await open(p);await turn(p,'back');await upload(p,'back-only.png');
    await total(p,'৳550');await removeArtwork(p);await total(p,'৳450');
    await turn(p,'front');await total(p,'৳450');await p.close();await ctx.close();
   }
