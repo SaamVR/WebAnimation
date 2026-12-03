@@ -39,15 +39,16 @@ jobs:
           set -euo pipefail
           git fetch origin deploy/chapchitra-render-review
           git merge-base --is-ancestor origin/deploy/chapchitra-render-review HEAD
-          git diff --name-only origin/deploy/chapchitra-render-review HEAD > /tmp/chapchitra-stage-scope.txt
-          cat /tmp/chapchitra-stage-scope.txt
-          while IFS= read -r file; do
+          git diff --name-only -z --no-renames origin/deploy/chapchitra-render-review HEAD > /tmp/chapchitra-stage-scope.paths
+          while IFS= read -r -d '' file; do
+            printf '%q\n' "$file"
             case "$file" in
               projects/chapchitra/*|.github/workflows/chapchitra-shared-staging.yml|.github/workflows/chapchitra-c02-qa.yml) ;;
               *) echo "Out-of-scope edit: $file"; exit 1 ;;
             esac
-          done < /tmp/chapchitra-stage-scope.txt
-          if git diff --name-only origin/deploy/chapchitra-render-review HEAD -- projects/chapchitra/browser-assets/worktable/back/ | grep .; then
+          done < /tmp/chapchitra-stage-scope.paths
+          git diff --name-only -z --no-renames origin/deploy/chapchitra-render-review HEAD -- projects/chapchitra/browser-assets/worktable/back/ > /tmp/chapchitra-stage-protected.paths
+          if test -s /tmp/chapchitra-stage-protected.paths; then
             echo "Approved back-garment source changed; integrator review required"
             exit 1
           fi
