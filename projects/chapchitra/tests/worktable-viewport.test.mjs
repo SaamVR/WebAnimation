@@ -27,3 +27,5 @@ test('final desktop props preserve original backdrop and use isolated desktop-on
   const b=readFileSync(new URL('../src/assets/worktable-desktop-'+name+'.webp',import.meta.url));assert.equal(b.toString('ascii',8,12),'WEBP');
  }
 });
+
+test('worktable resize observer coalesces layout writes outside delivery and cancels queued work on teardown',()=>{assert.ok(src.includes('new ResizeObserver(scheduleViewportFit)'));assert.match(src,/const scheduleViewportFit=.*requestAnimationFrame\(\(\)=>\{viewportFitFrame=0;fitWorktable\(\)\}/);assert.equal(src.split('viewportObserver.disconnect();cancelViewportFit();').length-1,2);assert.ok(src.includes('cancelAnimationFrame(viewportFitFrame)'))});
