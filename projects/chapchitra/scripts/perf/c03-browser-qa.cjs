@@ -21,7 +21,7 @@ const cases=[
 ];
 async function state(page){
  return page.evaluate(()=>{
-  const source=document.querySelector('.detail-art .shirt-svg');
+  const source=document.querySelector('.detail-art .shirt-svg, .product-card .product-visual .shirt-svg');
   const bag=document.querySelector('.site-header .bag-link');
   const proxy=document.querySelector('.c03-flight-cutout');
   const r=e=>{if(!e)return null;const x=e.getBoundingClientRect();return{left:x.left,top:x.top,right:x.right,bottom:x.bottom,width:x.width,height:x.height}};
@@ -66,12 +66,23 @@ async function normalTest(config){
  page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(root))bad.push({status:r.status(),url:r.url()})});
  const recording=video?page.video():null;
  try{
-  await page.goto(root+'/product/',{waitUntil:'load',timeout:60000});
-  const button=page.locator('.detail-add-button[data-add-to-bag]');
+  // The owner-approved no-camera-scroll contract makes the mobile PDP an
+  // acknowledgment-only case when its artwork is outside the viewport.
+  // Exercise the complete flight lifecycle on the visible catalog card instead.
+  const phone=width<=600;
+  const route=phone?'/shop/':'/product/';
+  const selector=phone?'.product-card .product-add-button[data-add-to-bag]':'.detail-add-button[data-add-to-bag]';
+  await page.goto(root+route,{waitUntil:'load',timeout:60000});
+  const button=page.locator(selector).first();
   await button.waitFor({state:'visible',timeout:20000});
   // Preload local GSAP before measuring the first reaction.
   await page.waitForFunction(()=>typeof window.gsap?.timeline==='function',{timeout:20000});
+  const positionButton=async()=>{
+   if(phone){await button.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await page.waitForTimeout(450);}
+  };
+  await positionButton();
   const initial=await state(page);
+  check(id+' flight source visible before add',initial.source.bottom>initial.bag.bottom&&initial.source.top<height,initial.source);
   check(id+' true PDP starting count',initial.count===0,initial);
   await snapshot(page,id+'-before');
   await button.click();
@@ -156,6 +167,7 @@ async function normalTest(config){
    {overlayCount:interrupted.overlayCount,count:interrupted.count,scrollY:interrupted.scrollY,gesture});
   // The scene remains functional after an interrupted sequence.
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await positionButton();
   await button.click();
   await page.locator('[data-c03-flight]').waitFor({state:'attached',timeout:6000});
   await page.waitForTimeout(100);
@@ -192,11 +204,27 @@ async function normalTest(config){
   check(id+' existing session-bag key discovered',!!key,{key});
   if(key){
    await page.evaluate(([key,id])=>sessionStorage.setItem(key,JSON.stringify([[id,99]])),[key,productId]);
-   await page.goto(root+'/product/',{waitUntil:'load'});
+   await page.goto(root+route,{waitUntil:'load'});
    await page.waitForFunction(()=>window.gsap?.timeline);
-   await page.locator('.detail-add-button').click();
+   await page.locator(selector).first().click();
    const limit=await state(page);
    check(id+' quantity 99 blocks flight',limit.count===99&&limit.overlayCount===0,limit);
+  }
+  if(phone){
+   // Fresh cart, real PDP click, explicitly settled scroll: no forced camera,
+   // no invisible flight, and exactly one committed accessible acknowledgment.
+   await page.evaluate(key=>sessionStorage.removeItem(key),key);
+   await page.goto(root+'/product/',{waitUntil:'load'});
+   const pdpButton=page.locator('.detail-add-button[data-add-to-bag]');
+   await pdpButton.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+   await page.waitForTimeout(450);
+   const offscreen=await state(page);
+   check(id+' PDP source outside viewport',offscreen.source.bottom<=0,offscreen.source);
+   await pdpButton.click();
+   await page.waitForTimeout(750);
+   const ack=await state(page);
+   check(id+' PDP offscreen acknowledgment exactly once',ack.count===1&&ack.status.includes('added to demo bag')&&ack.overlayCount===0,ack);
+   check(id+' PDP does not camera-scroll',Math.abs(ack.scrollY-offscreen.scrollY)<=4,ack);
   }
   report.metrics.push({id,geometry:{source:mid.source,bag:mid.bag,proxy:mid.proxy,path:mid.path},
    firstCount:mid.count,rapidCount:rapid.count,scrollCount:interrupted.count});
