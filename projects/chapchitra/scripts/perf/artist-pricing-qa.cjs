@@ -61,10 +61,10 @@ async function open(p){
    const rows=raw?JSON.parse(raw):[];
    record(id+' storage without image bytes',rows.length===1&&rows[0].selection.displayTotalBDT===950&&!raw.includes('blob:')&&!raw.includes('data:image'));
    await p.locator('#worktableBagStatus a').click();await p.waitForURL(/\/bag\//);
-   await p.locator('.cc-artist-bag-breakdown summary').click();
+   await p.locator('[data-artist-bag-row] .cc-buy-print').waitFor({state:'visible'});
    const bag=await p.locator('#bagItems').innerText();
-   record(id+' bag dimensions and price',bag.includes('৳950')&&bag.includes('210 × 297')&&bag.includes('297 × 420')&&bag.includes('green'),bag);
-   await p.locator('[data-remove-artist-bag]').click();
+   record(id+' bag dimensions and price',bag.includes('৳950')&&bag.includes('210 × 297')&&bag.includes('297 × 420')&&bag.toLowerCase().includes('green')&&bag.includes('XL'),bag);
+   const row=p.locator('[data-artist-bag-row]'); await row.getByRole('button',{name:'Increase quantity'}).click(); record(id+' custom quantity two',await row.locator('output').innerText()==='2'&&await row.locator('.cc-buy-line strong').innerText()==='৳1900'); await p.reload(); await row.waitFor(); record(id+' quantity survives reload',await row.locator('output').innerText()==='2'); await row.getByRole('button',{name:'Decrease quantity'}).click(); record(id+' custom quantity restored',await row.locator('output').innerText()==='1'); await p.getByRole('link',{name:'Proceed to checkout',exact:true}).click(); await p.locator('#purchaseCheckout').waitFor(); record(id+' custom checkout retains print dimensions and price', (await p.locator('.cc-buy-summary-items').innerText()).includes('210 × 297')&&(await p.locator('.cc-buy-summary-items').innerText()).includes('297 × 420')&&(await p.locator('.cc-buy-summary-items').innerText()).includes('৳950')); await p.getByRole('link',{name:'Edit shopping bag'}).click(); await row.waitFor(); await p.locator('[data-remove-artist-bag]').click();
    record(id+' removal',await p.locator('[data-artist-bag-row]').count()===0);
    await p.close();
    p=await ctx.newPage();await open(p);await turn(p,'back');await upload(p,'back-only.png');
