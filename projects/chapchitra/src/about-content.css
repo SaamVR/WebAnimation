@@ -287,7 +287,7 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about .ccab-hero [data-art-complete]::after{display:none!important}
 .cc-about .ccab-hero [data-about-art="art-02"] img{inset:8% 17.25%;width:65.5%;height:84%;object-fit:contain}
 .cc-about .ccab-hero [data-about-art="art-03"] img{inset:auto 2.1% 0;width:95.8%;height:95.9%;object-fit:contain;object-position:center bottom}
-.cc-about .ccab-hero [data-about-art="art-04"] img{inset:5% 19% auto;width:62%;height:70%;object-fit:contain}
+.cc-about .ccab-hero [data-about-art="art-04"] img{inset:5% 12.8% auto;width:74.4%;height:84%;object-fit:contain}
 .cc-about .ccab-hero [data-about-worker]{overflow:visible}
 .cc-about .ccab-hero .ccab-worker{position:absolute;pointer-events:none;overflow:visible;max-width:none;display:block}
 .cc-about .ccab-hero .ccab-worker svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
