@@ -46,7 +46,7 @@ export const artworkManifest={
     "variants": {
       "People": "/assets/about/ppp-people-portraits.png",
       "Places": null,
-      "Prints": "/assets/about/ppp-prints-frog-final.webp"
+      "Prints": "/assets/about/ppp-prints-frog-updated.webp"
     },
     "animations": {"Places": CNG_URL}
   },
