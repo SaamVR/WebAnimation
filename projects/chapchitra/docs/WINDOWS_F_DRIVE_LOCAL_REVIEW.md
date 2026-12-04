@@ -32,3 +32,5 @@ Artwork transfers: place owner-supplied original assets in F:\CHAPCHITRA-Local\i
 Verify their SHA-256 and alpha/dimensions before copying to the source.
 No replacement with an unverified approximation. Maintain safe GitHub commits
 and the deployment register, with no automatic preview.
+
+Copy the tracked start.cmd and build.cmd into F:\CHAPCHITRA-Local. The first opens the active local snapshot without rebuilding; the second checks clean source, runs native tests, builds, and stages a new immutable snapshot. It does not switch port 4173 or push/deploy. Use browser QA before activation. The former shortcut is not changed.
