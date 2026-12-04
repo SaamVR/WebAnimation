@@ -90,8 +90,8 @@
 .cc-about .ccab-orbit .ccab-halo{position:absolute;width:76.666667%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%}
 .cc-about .ccab-dots{display:flex;margin-top:12px}
 .cc-about .ccab-dots button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.cc-about .ccab-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--clay);opacity:.45}
-.cc-about .ccab-dots button[aria-pressed="true"]::before{opacity:1;box-shadow:0 0 0 4px var(--cream),0 0 0 5px var(--clay)}
+
+
 
 /* 04 values */
 .cc-about .ccab-values{border-top:1px solid var(--line);padding-top:clamp(64px,8vw,120px)}
@@ -385,3 +385,23 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about .ccab-values [data-about-art="value-03"] .ccab-value-person{fill:#293d2d}
 .cc-about .ccab-values [data-about-art="value-03"] .ccab-person-detail{stroke:#d8cec2}
 .cc-about .ccab-values [data-about-art="value-02"],.cc-about .ccab-values [data-about-art="value-04"]{--c:#8a503b;width:min(76.5%,208px);aspect-ratio:13/16}
+
+/* Section 3 illustrated navigation; original button paths shared by three uses. */
+.cc-about #street-story{touch-action:pan-y pinch-zoom}
+.cc-about #street-story .ccab-ppp-nav{display:flex;align-items:center;justify-content:center;gap:0;margin-top:16px;max-width:100%;color:var(--text-primary)}
+.cc-about #street-story .ccab-ppp-nav .ccab-dots{margin:0;gap:0}
+.cc-about #street-story .ccab-ppp-nav button{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;background:none;border:0;border-radius:50%;padding:0;color:inherit;cursor:pointer;touch-action:manipulation}
+.cc-about #street-story .ccab-dot-art{width:32px;height:32px;display:block;transition:transform .16s ease,filter .16s ease;pointer-events:none}
+.cc-about #street-story .ccab-dot-progress{position:absolute;inset:0;width:44px;height:44px;pointer-events:none;opacity:0;color:var(--text-primary)}
+.cc-about #street-story .ccab-dots button[aria-pressed="true"] .ccab-dot-progress{opacity:.72}
+.cc-about #street-story .ccab-ppp-play{margin-left:3px}
+.cc-about #street-story .ccab-ppp-play span{display:grid;place-items:center}
+.cc-about #street-story .ccab-ppp-play .ccab-play-icon,.cc-about #street-story .ccab-ppp-play[data-paused="true"] .ccab-pause-icon{display:none}
+.cc-about #street-story .ccab-ppp-play[data-paused="true"] .ccab-play-icon{display:grid}
+.cc-about #street-story .ccab-ppp-play:disabled{opacity:.5;cursor:default}
+.cc-about #street-story [data-ppp-heading]{font:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;display:inline-block}
+.cc-about #street-story button:focus-visible{outline:2px solid var(--text-primary);outline-offset:-2px}
+.cc-about #street-story .ccab-ppp-nav button:active .ccab-dot-art{transform:translateY(2px);filter:none}
+@media(hover:hover) and (pointer:fine){.cc-about #street-story .ccab-dots button:hover:not(:active) .ccab-dot-art{transform:translateY(-2px);filter:drop-shadow(0 2px 1px #0002)}.cc-about #street-story [data-ppp-heading]:hover{color:var(--about-accent-text,var(--clay))}.cc-about #street-story .ccab-ppp-arrow:hover,.cc-about #street-story .ccab-ppp-play:not(:disabled):hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-ppp-nav{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.cc-about #street-story .ccab-dot-art{transition:none}.cc-about #street-story .ccab-dot-progress{display:none}}

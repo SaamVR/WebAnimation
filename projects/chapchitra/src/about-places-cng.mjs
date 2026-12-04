@@ -2,7 +2,7 @@
 export const CNG_URL='/assets/about/CHAPCHITRA_CNG_RUNNING.json';
 export function mountPlacesCng(root){
  const slot=root.querySelector('#street-story #round'),el=document.createElement('div');
- el.className='ccab-places-cng';el.hidden=true;el.setAttribute('role','img');el.setAttribute('aria-label','Animated illustrated CNG auto-rickshaw');el.dataset.cngState='idle';slot.append(el);
+ el.className='ccab-places-cng';el.hidden=true;el.setAttribute('role','img');el.setAttribute('aria-label','Animated illustrated CNG auto-rickshaw');el.dataset.cngState='idle';el.dataset.cngLoops='0';slot.append(el);
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),abort=new AbortController(),{signal}=abort;
  let selected='People',visible=false,actor=null,ready=false,loading=false,disposed=false;
  const sync=()=>{
@@ -28,6 +28,7 @@ export function mountPlacesCng(root){
    if(data.w!==900||data.h!==900||data.fr!==60||data.ip!==0||data.op!==180)throw Error('Original CNG timeline mismatch');
    actor=lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:false,animationData:data});
    actor.setSpeed(1);
+   actor.addEventListener('loopComplete',()=>{el.dataset.cngLoops=String(Number(el.dataset.cngLoops)+1)});
    const loaded=()=>{if(ready||disposed)return;ready=true;sync()};
    actor.addEventListener('DOMLoaded',loaded);
    actor.addEventListener('data_failed',()=>{el.dataset.cngState='failed';console.error('CNG render failed')});
