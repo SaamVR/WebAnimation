@@ -1,3 +1,4 @@
+import {mountPeopleWorker} from './about-people-worker.mjs';
 import {mountAboutWorkers} from './about-workers.mjs';
 // Original owner-approved template body, scoped to the About route.
 export const artworkManifest={
@@ -32,7 +33,7 @@ export const artworkManifest={
     "alt": "",
     "variants": {
       "People": null,
-      "Places": null,
+      "Places": "/assets/about/ppp-places-storefront.png",
       "Prints": null
     }
   },
@@ -41,8 +42,8 @@ export const artworkManifest={
     "asset": null,
     "alt": "",
     "variants": {
-      "People": null,
-      "Places": null,
+      "People": "/assets/about/ppp-people-portraits.png",
+      "Places": "/assets/about/ppp-places-coffeehouse.png",
       "Prints": null
     }
   },
@@ -83,10 +84,13 @@ function installArtwork(el,theme='People'){
  const slot=artworkManifest[el.dataset.aboutArt];if(!slot)return;
  const entry=slot.variants?.[theme]||slot.asset;
  const existing=el.querySelector('img');if(existing)existing.remove();
- if(entry){const img=document.createElement('img');img.src=entry;img.alt=slot.alt;img.decoding='async';el.append(img);el.dataset.artComplete='true'}
+ const isPPP=el.dataset.aboutArt.startsWith('people-places-prints-');
+ if(isPPP){el.dataset.pppTheme=theme;delete el.dataset.artComplete}
+ if(entry){const img=document.createElement('img');img.src=entry;img.alt=isPPP?(el.id==='big'?'Illustrated CHAPCHITRA storefront':theme==='People'?'Illustrated portraits':'Illustrated coffeehouse gathering'):slot.alt;img.decoding='async';el.append(img);el.dataset.artComplete='true'}
 }
 root.querySelectorAll('[data-about-art]').forEach(el=>installArtwork(el));
 mountAboutWorkers(root);
+const peopleWorker=mountPeopleWorker(root);
 
 /* Use layout border-box measurements, not animated bounding rectangles.
    Device pixel ratio includes desktop page zoom. The label reports physical
@@ -147,6 +151,7 @@ dots.forEach((dot, i) => dot.addEventListener('click', () => {
     el.dataset.label = name + '\n' + shape; installArtwork(el,name); measureArt(el);
   }
   dots.forEach(d => d.setAttribute('aria-pressed', d === dot));
+  peopleWorker.select(name);
 }));
 
 /* reveal on scroll */
