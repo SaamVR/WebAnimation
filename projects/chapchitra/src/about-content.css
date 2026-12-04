@@ -388,23 +388,20 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 
 /* Section 3 illustrated navigation; original button paths shared by three uses. */
 .cc-about #street-story{touch-action:pan-y pinch-zoom}
-.cc-about #street-story .ccab-ppp-nav{display:flex;align-items:center;justify-content:center;gap:0;margin-top:16px;max-width:100%;color:var(--text-primary)}
+.cc-about #street-story .ccab-ppp-nav{position:relative;display:flex;align-items:center;justify-content:center;gap:0;margin-top:16px;max-width:100%;color:var(--text-primary)}
 .cc-about #street-story .ccab-ppp-nav .ccab-dots{margin:0;gap:0}
 .cc-about #street-story .ccab-ppp-nav button{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;background:none;border:0;border-radius:50%;padding:0;color:inherit;cursor:pointer;touch-action:manipulation}
 .cc-about #street-story .ccab-dot-art{width:32px;height:32px;display:block;transition:transform .16s ease,filter .16s ease;pointer-events:none}
-.cc-about #street-story .ccab-dot-progress{position:absolute;inset:0;width:44px;height:44px;pointer-events:none;opacity:0;color:var(--text-primary)}
-.cc-about #street-story .ccab-dots button[aria-pressed="true"] .ccab-dot-progress{opacity:.72}
-.cc-about #street-story .ccab-ppp-play{margin-left:3px}
-.cc-about #street-story .ccab-ppp-play span{display:grid;place-items:center}
-.cc-about #street-story .ccab-ppp-play .ccab-play-icon,.cc-about #street-story .ccab-ppp-play[data-paused="true"] .ccab-pause-icon{display:none}
-.cc-about #street-story .ccab-ppp-play[data-paused="true"] .ccab-play-icon{display:grid}
-.cc-about #street-story .ccab-ppp-play:disabled{opacity:.5;cursor:default}
 .cc-about #street-story [data-ppp-heading]{font:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;display:inline-block}
 .cc-about #street-story button:focus-visible{outline:2px solid var(--text-primary);outline-offset:-2px}
 .cc-about #street-story .ccab-ppp-nav button:active .ccab-dot-art{transform:translateY(2px);filter:none}
-@media(hover:hover) and (pointer:fine){.cc-about #street-story .ccab-dots button:hover:not(:active) .ccab-dot-art{transform:translateY(-2px);filter:drop-shadow(0 2px 1px #0002)}.cc-about #street-story [data-ppp-heading]:hover{color:var(--about-accent-text,var(--clay))}.cc-about #street-story .ccab-ppp-arrow:hover,.cc-about #street-story .ccab-ppp-play:not(:disabled):hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
+@media(hover:hover) and (pointer:fine){.cc-about #street-story .ccab-dots button:hover:not(:active) .ccab-dot-art{transform:translateY(-2px);filter:drop-shadow(0 2px 1px #0002)}.cc-about #street-story [data-ppp-heading]:hover{color:var(--about-accent-text,var(--clay))}.cc-about #street-story .ccab-ppp-arrow:hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
 @media(min-width:1001px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-ppp-nav{margin-top:0}}
-@media(prefers-reduced-motion:reduce){.cc-about #street-story .ccab-dot-art{transition:none}.cc-about #street-story .ccab-dot-progress{display:none}}
+@media(prefers-reduced-motion:reduce){.cc-about #street-story .ccab-dot-art{transition:none}}
 
 /* Static external symbol references avoid browser invalidation on href mutation. */
 .cc-about #street-story .ccab-dots button[aria-pressed="true"] .ccab-art-inactive,.cc-about #street-story .ccab-dots button[aria-pressed="false"] .ccab-art-active{display:none}
+
+/* Out-of-flow pause control: visible only during keyboard focus, no sixth visible button. */
+.cc-about #street-story .ccab-ppp-nav .ccab-ppp-play{position:absolute;left:50%;top:-32px;transform:translateX(-50%);width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border-radius:4px}
+.cc-about #street-story .ccab-ppp-nav .ccab-ppp-play:focus-visible{width:max-content;height:auto;min-height:28px;padding:4px 9px;clip-path:none;overflow:visible;background:var(--cream);color:var(--text-primary);z-index:2}
