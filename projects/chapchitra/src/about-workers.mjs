@@ -48,14 +48,14 @@ export function mountAboutWorkers(root){
  const schedule=()=>{if(!frame&&!disposed)frame=requestAnimationFrame(place)};
  const resize=new ResizeObserver(schedule);for(const e of entries)resize.observe(e.slot);place();
  const clear=e=>{if(e.timer)clearTimeout(e.timer);e.timer=0};
- const rest=e=>{clear(e);e.actor?.goToAndStop(0,true);e.idle?.show();e.el.dataset.workerState='rest'};
+ const rest=e=>{clear(e);if(e.el.dataset.workerState!=='rest')e.actor?.stop();e.idle?.show();e.el.dataset.workerState='rest'};
  const pause=e=>{clear(e);if(e.el.dataset.workerState==='playing'){e.actor.pause();e.el.dataset.workerState='paused'}};
  const active=e=>!disposed&&initialized&&e.ready&&e.visible&&!document.hidden&&!motion.matches;
  const start=e=>{
   if(!active(e)||e.timer)return;
   if(e.el.dataset.workerState==='paused'){e.actor.play();e.el.dataset.workerState='playing';return}
   if(!e.eligible)return;
-  e.timer=setTimeout(()=>{e.timer=0;if(!active(e))return;e.eligible=false;e.idle?.hide();e.actor.stop();e.el.dataset.workerCycles='0';e.el.dataset.workerState='playing';e.actor.goToAndPlay(0,true)},e.spec.stagger);
+  e.timer=setTimeout(()=>{e.timer=0;if(!active(e))return;e.eligible=false;e.idle?.hide();e.el.dataset.workerCycles='0';e.el.dataset.workerState='playing';e.actor.play()},e.spec.stagger);
  };
  const sync=e=>{if(!e.ready)return;if(motion.matches){rest(e);e.eligible=true}else if(active(e))start(e);else pause(e)};
  const observer=new IntersectionObserver(list=>{for(const item of list){const e=entries.find(x=>x.slot===item.target);if(!e)continue;const visible=item.isIntersecting&&item.intersectionRatio>=.05;if(!visible&&e.visible&&e.el.dataset.workerState==='rest')e.eligible=true;e.visible=visible;sync(e)}},{threshold:[0,.05]});
@@ -70,11 +70,11 @@ export function mountAboutWorkers(root){
   const actor=lottie.loadAnimation({container:e.el,renderer:'svg',autoplay:false,loop:ABOUT_WORKER_CYCLES-1,animationData:e.spec.id==='art-01'?normalizeWorker1Leaf(data):data,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:false}});e.actor=actor;actor.setSpeed(1);
   await new Promise((resolve,reject)=>{if(actor.isLoaded)return resolve();actor.addEventListener('DOMLoaded',resolve);actor.addEventListener('data_failed',()=>reject(Error('About worker SVG failed')));signal.addEventListener('abort',()=>reject(Error('Disposed')),{once:true})});
   if(disposed)return;
-  actor.goToAndStop(0,true);
+  actor.stop();
   if(e.spec.id==='art-01')e.idle=createWorker1RestingLeaf(actor);
   actor.addEventListener('loopComplete',()=>{e.el.dataset.workerCycles=String(Number(e.el.dataset.workerCycles)+1)});
   actor.addEventListener('complete',()=>{e.el.dataset.workerCycles=String(ABOUT_WORKER_CYCLES);rest(e);if(!e.visible)e.eligible=true});
-  e.ready=true;e.slot.dataset.artComplete='true';rest(e);
+  e.ready=true;e.slot.dataset.artComplete='true';e.el.dataset.workerState='rest';e.idle?.show();
  }
  Promise.all(entries.map(e=>init(e).catch(error=>{if(!disposed){e.el.dataset.workerState='failed';e.actor?.destroy();console.error('About worker initialization failed',error)}}))).then(()=>{if(!disposed){initialized=true;entries.forEach(sync)}});
  const destroy=()=>{if(disposed)return;disposed=true;controller.abort();observer.disconnect();resize.disconnect();if(frame)cancelAnimationFrame(frame);for(const e of entries){clear(e);e.idle?.destroy();e.actor?.destroy();e.el.remove()}};
