@@ -86,9 +86,8 @@
 .cc-about .ccab-statement p.ccab-last{font-family:var(--serif);font-size:1.45rem;color:var(--about-accent-text);line-height:1.4}
 
 /* 03 People Places Prints */
-.cc-about .ccab-orbit>.ccab-ph{width:50%}
-.cc-about .ccab-orbit .ccab-inner{inset:12%;width:76%;height:76%}
-.cc-about .ccab-orbit .ccab-halo{position:absolute;width:58%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%}
+.cc-about .ccab-orbit>.ccab-ph{width:calc(100% * 2 / 3)}
+.cc-about .ccab-orbit .ccab-halo{position:absolute;width:76.666667%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%}
 .cc-about .ccab-dots{display:flex;margin-top:12px}
 .cc-about .ccab-dots button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
 .cc-about .ccab-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--clay);opacity:.45}
@@ -287,8 +286,8 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 /* Final owner hero illustrations: art geometry and editorial grid unchanged. */
 .cc-about .ccab-hero [data-art-complete]::after{display:none!important}
 .cc-about .ccab-hero [data-about-art="art-02"] img{inset:8% 17.25%;width:65.5%;height:84%;object-fit:contain}
-.cc-about .ccab-hero [data-about-art="art-03"] img{inset:auto 15% 5%;width:70%;height:78%;object-fit:contain;object-position:center bottom}
-.cc-about .ccab-hero [data-about-art="art-04"] img{inset:6% 8.05% auto;width:83.9%;height:81%;object-fit:contain}
+.cc-about .ccab-hero [data-about-art="art-03"] img{inset:auto 2.1% 0;width:95.8%;height:95.9%;object-fit:contain;object-position:center bottom}
+.cc-about .ccab-hero [data-about-art="art-04"] img{inset:5% 19% auto;width:62%;height:70%;object-fit:contain}
 .cc-about .ccab-hero [data-about-worker]{overflow:visible}
 .cc-about .ccab-hero .ccab-worker{position:absolute;pointer-events:none;overflow:visible;max-width:none;display:block}
 .cc-about .ccab-hero .ccab-worker svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -299,8 +298,8 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 /* Asset 13 owner composition: 1886 x 880 reference, anchored to the left.
    All desktop geometry scales together against width and useful viewport height.
    At the owner 1536 x 703 / DPR 1.25 profile this is a 550 x 880 physical
-   half-circle and a 288 x 288 physical centre disc. The original ring ratios,
-   animation definitions, and theme switch remain untouched. */
+   half-circle and a 400 x 400 physical centre disc. The owner correction
+   uses one outer text ring, the existing outline, and the same theme switch. */
 .cc-about>section.ccab-ppp{width:100%;max-width:none;margin:0 auto;position:relative;border:0}
 .cc-about .ccab-ppp>header{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 var(--pad) 16px;border:0}
 .cc-about .ccab-ppp>header h2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(4px,1vw,14px);padding:0;font-size:clamp(1.4rem,5vw,4.2rem);text-align:center}
@@ -341,6 +340,6 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about .ccab-ppp-caption p{font-size:clamp(.82rem,calc(19 * var(--ppp-u)),1.2rem);max-width:none;min-height:calc(120 * var(--ppp-u));line-height:1.65}
  .cc-about .ccab-ppp-caption .ccab-dots{margin-top:0}
  .cc-about .ccab-ppp-caption h3{font-size:min(3.6vw,calc(62 * var(--ppp-u)));padding:calc(15 * var(--ppp-u)) 0 0}
- .cc-about .ccab-orbit-cell{position:absolute;left:78.1%;top:58.2%;transform:translate(-50%,-50%);width:calc(576 * var(--ppp-u));padding:0}
+ .cc-about .ccab-orbit-cell{position:absolute;left:max(calc(1470 * var(--ppp-u)),77.3%);top:calc(505 * var(--ppp-u));transform:translate(-50%,-50%);width:calc(600 * var(--ppp-u));padding:0}
  .cc-about .ccab-orbit{width:100%;max-width:none}
 }
