@@ -849,3 +849,271 @@
 @media(min-width:601px){
  .cc-mobile-decorations,.cc-mobile-category-nav,.cc-mobile-popup,.cc-mobile-zoom-done{display:none!important}
 }
+
+/* UX-05: widen manual panels only; the illustrated worktable frame is unchanged. */
+@media(min-width:1200px){.cc-worktable-palette{width:min(1680px,calc(100% - 64px))}}
+
+/* Owner UI refinement: manual controls only. All stage geometry, registered
+   artwork, mobile hit targets, and reducer/price behavior stay unchanged. */
+.cc-worktable-palette{
+ background:var(--surface-page);color:var(--text-primary);
+ border-color:var(--border-subtle);font-family:var(--font-ui);
+}
+.cc-worktable-palette .cc-worktable-panel-intro h2{
+ color:var(--text-primary);font-weight:var(--font-weight-section);letter-spacing:-.04em;
+}
+.cc-worktable-field-heading,.cc-worktable-artwork-intro h3,.cc-worktable-price-total,
+.cc-worktable-invoice-title{color:var(--text-primary);font-family:var(--font-editorial)}
+.cc-worktable-field-heading{font-size:22px;font-weight:var(--font-weight-section)}
+.cc-worktable-panel-subtitle,.cc-worktable-field-note{font-size:14px;line-height:1.55;color:var(--text-secondary)}
+.cc-worktable-panel-kicker,.cc-worktable-artwork-kicker,.cc-worktable-field-index,.cc-worktable-price-kicker{color:var(--interactive-warm);font-size:11px}
+.cc-worktable-field{border-color:var(--border-subtle)}
+.cc-worktable-choice-row{gap:10px}
+.cc-worktable-choice-row[data-control-group="size"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cc-worktable-choice.cc-manual-choice.cc-compact-artwork{
+ display:grid;position:relative;width:100%;min-width:0;max-width:100%;height:auto;
+ aspect-ratio:164/64;min-height:44px;padding:0;border:0;gap:0;border-radius:0;
+ font:600 clamp(10px,.95vw,13px)/1.2 var(--font-ui);letter-spacing:0;
+ --cc-label:#232323;--cc-ink:#293D2D;
+}
+.cc-worktable-choice.cc-manual-choice .cc-sketch-copy{
+ width:calc(100% - 18px);max-width:calc(100% - 18px);
+ white-space:normal;line-height:1.15;
+}
+.cc-worktable-choice.cc-manual-choice .cc-sketch-label,
+.cc-worktable-choice.cc-manual-choice .cc-sketch-label-ink{white-space:normal}
+.cc-worktable-choice.cc-manual-choice[aria-pressed="true"]{
+ outline:2px solid var(--interactive-warm);outline-offset:2px;border-radius:10px;
+}
+.cc-worktable-choice.cc-manual-choice[aria-pressed="true"] .cc-sketch-label{
+ font-weight:700;text-decoration:underline;text-underline-offset:3px;
+}
+.cc-worktable-choice.cc-manual-choice:focus-visible{outline:3px solid var(--theme-focus,var(--interactive-warm));outline-offset:5px}
+.cc-worktable-choice[data-group="color"]{border:0;border-radius:8px;background:transparent;color:var(--text-primary);font:600 12px/1.2 var(--font-ui)}
+.cc-worktable-choice[data-group="color"][aria-pressed="true"]{background:transparent;color:var(--text-primary);border:0;text-decoration:underline;text-underline-offset:4px}
+.cc-worktable-choice[data-group="color"] .cc-worktable-swatch{width:30px;height:30px;flex-basis:30px;border:1px solid var(--border-subtle)}
+.cc-worktable-choice[data-group="color"][aria-pressed="true"] .cc-worktable-swatch{outline:2px solid var(--interactive-warm);outline-offset:3px}
+.cc-worktable-artwork-zone,.cc-worktable-price{background:var(--surface-secondary);border-color:var(--border-subtle);color:var(--text-primary)}
+.cc-worktable-artwork-zone{padding-block:28px}
+.cc-worktable-price{padding:clamp(18px,2.5vw,32px)}
+.cc-worktable-price-action{max-width:320px;width:min(320px,100%)}
+.cc-worktable-price-note,.cc-worktable-price-disclaimer,.cc-worktable-hint{font:400 13px/1.5 var(--font-ui);color:var(--text-secondary)}
+.cc-worktable-upload-row .cc-manual-art-button.cc-sketch,
+.cc-worktable-price-action .cc-manual-art-button.cc-sketch{
+ width:100%;min-width:0;max-width:100%;height:auto;min-height:44px;
+ border:0;border-radius:0;padding:0;font:600 13px/1.2 var(--font-ui);letter-spacing:0;
+}
+.cc-worktable-upload-row .cc-manual-art-button.cc-compact-artwork{aspect-ratio:164/64}
+.cc-worktable-upload-row .cc-manual-art-button.cc-long-artwork,
+.cc-worktable-price-action .cc-manual-art-button.cc-long-artwork{aspect-ratio:320/54}
+.cc-worktable-upload-row .cc-manual-art-button.cc-sketch--beige{--cc-label:#232323}
+.cc-worktable-upload-row .cc-manual-art-button.cc-sketch--forest,
+.cc-worktable-upload-row .cc-manual-art-button.cc-sketch--terracotta,
+.cc-worktable-price-action .cc-manual-art-button.cc-sketch--forest{--cc-label:#F4EBE4}
+.cc-worktable-upload-row .cc-manual-art-button:disabled{opacity:.5;cursor:not-allowed}
+.cc-worktable-secondary-actions{gap:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cc-worktable-upload-row .cc-manual-art-button .cc-sketch-copy,
+.cc-worktable-price-action .cc-manual-art-button .cc-sketch-copy{
+ width:calc(100% - 16px);max-width:calc(100% - 16px);white-space:normal;
+}
+@media(min-width:1101px){
+ .cc-worktable-rail{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,1.05fr) minmax(0,.76fr)}
+ .cc-worktable-field{padding-inline:16px}
+ .cc-worktable-choice-row[data-control-group="printSize"]{grid-template-columns:1fr}
+ .cc-worktable-upload-row{grid-template-columns:minmax(180px,1fr) minmax(160px,1fr) minmax(210px,1fr)}
+}
+@media(max-width:600px){
+ .cc-worktable-price-action{max-width:none;width:100%}
+ .cc-mobile-popup-artwork-controls .cc-worktable-artwork-zone{padding:0}
+ .cc-mobile-popup-artwork-controls .cc-worktable-secondary-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cc-mobile-popup-artwork-controls .cc-manual-art-button.cc-sketch{font-size:12px}
+}
+
+/* Creative review: selection uses an existing painted Terracotta SVG instead
+   of a generic rectangle. Original button textures and aspect ratio remain. */
+.cc-worktable-choice.cc-manual-choice.cc-compact-artwork{font-size:13px}
+.cc-worktable-choice.cc-manual-choice[aria-pressed="true"]:not(:focus-visible){outline:none}
+.cc-worktable-choice.cc-manual-choice[aria-pressed="true"]::before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:url("/assets/compact/compact-button-terracotta.svg?compact=final-colors-ink-2") center/contain no-repeat;
+}
+.cc-worktable-choice.cc-manual-choice[aria-pressed="true"] .cc-compact-art{visibility:hidden}
+.cc-worktable-choice.cc-manual-choice[aria-pressed="true"] .cc-sketch-label{
+ color:#F4EBE4!important;font-weight:700;text-decoration:none;opacity:1!important;
+}
+.cc-worktable-choice.cc-manual-choice[aria-pressed="true"] .cc-sketch-label-ink{visibility:hidden}
+.cc-worktable-choice-row[data-control-group="printSize"] .cc-manual-choice{max-width:164px}
+.cc-worktable-scale-label,.cc-worktable-scale output,.cc-worktable-print-tips,.cc-worktable-live,
+.cc-worktable-size-guidance,.cc-worktable-bag-status{color:var(--text-primary)}
+:root[data-theme="dark"] body[data-page="artists-edit"] :is(.cc-worktable-panel-subtitle,.cc-worktable-field-note,.cc-worktable-hint,.cc-worktable-price-note,.cc-worktable-price-disclaimer,.cc-worktable-print-tips,.cc-worktable-scale-label,.cc-worktable-scale output,.cc-worktable-live,.cc-worktable-size-guidance,.cc-worktable-bag-status,.cc-worktable-quality){color:var(--theme-muted)}
+:root[data-theme="dark"] body[data-page="artists-edit"] :is(.cc-worktable-panel-kicker,.cc-worktable-artwork-kicker,.cc-worktable-field-index,.cc-worktable-price-kicker){color:var(--theme-gallery)}
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-manual-choice.cc-sketch .cc-sketch-label{color:#232323}
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-manual-choice.cc-sketch[aria-pressed="true"] .cc-sketch-label{color:#F4EBE4!important}
+@media(min-width:601px) and (max-width:1100px){
+ .cc-worktable-artwork-zone{grid-template-columns:1fr;gap:18px}
+ .cc-worktable-upload-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ .cc-worktable-secondary-actions{grid-column:1/-1;grid-template-columns:repeat(2,minmax(100px,164px));justify-content:start}
+}
+
+/* Final manual-control refinement. Only the painted faces and their copy
+   shrink; the original button box remains the accessible hit target. */
+.cc-worktable-rail .cc-worktable-choice.cc-manual-choice.cc-compact-artwork{
+ min-height:44px;min-width:44px;background:transparent;border:0;box-shadow:none;
+}
+.cc-worktable-rail .cc-worktable-choice.cc-manual-choice .cc-compact-art{
+ transform:scale(.8);transform-origin:center;
+}
+.cc-worktable-rail .cc-worktable-choice.cc-manual-choice .cc-sketch-copy{
+ top:calc(50% - 3.2px);
+ transform:translate(-50%,-50%) translateY(calc(var(--cc-press-depth) * .8)) scale(.8);
+ transform-origin:center;
+}
+.cc-worktable-rail .cc-worktable-choice.cc-manual-choice[aria-pressed="true"]::before{
+ inset:10%;background-size:contain;
+}
+.cc-worktable-rail .cc-worktable-choice[data-group="size"]{
+ --cc-label:#F4EBE4;
+}
+.cc-worktable-rail .cc-worktable-choice[data-group="size"] .cc-sketch-label,
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-rail .cc-manual-choice[data-group="size"] .cc-sketch-label{color:#F4EBE4!important}
+.cc-worktable-rail .cc-worktable-choice[data-group="size"] .cc-sketch-label-ink{visibility:hidden}
+.cc-worktable-rail .cc-worktable-choice-row[data-control-group="color"]{
+ grid-template-columns:repeat(3,minmax(44px,1fr));gap:8px;align-items:start;
+}
+.cc-worktable-rail .cc-worktable-choice[data-group="color"]{min-width:44px;min-height:64px;padding:5px 2px;gap:6px;justify-content:center}
+.cc-worktable-rail .cc-worktable-choice[data-group="color"] .cc-worktable-choice-label{line-height:1.25;text-align:center}
+.cc-worktable-rail .cc-worktable-choice-row[data-control-group="printSize"]{justify-items:start}
+.cc-worktable-rail .cc-worktable-choice-row[data-control-group="printSize"] .cc-manual-choice{width:min(100%,164px)}
+.cc-worktable-rail .cc-worktable-choice{-webkit-tap-highlight-color:transparent}
+:root[data-cc-focus-modality="pointer"] .cc-worktable-rail .cc-worktable-choice{outline:0!important;box-shadow:none!important}
+:root[data-cc-focus-modality="keyboard"] .cc-worktable-rail .cc-worktable-choice:focus{outline:3px solid var(--color-terracotta)!important;outline-offset:3px}
+:root[data-theme="dark"][data-cc-focus-modality="keyboard"] .cc-worktable-rail .cc-worktable-choice:focus{outline-color:var(--color-cream)!important}
+@media(min-width:601px) and (max-width:1100px){
+ .cc-worktable-rail .cc-worktable-choice-row[data-control-group="printSize"]{grid-template-columns:repeat(2,minmax(44px,1fr))}
+}
+@media(max-width:600px){
+ .cc-worktable-rail .cc-worktable-choice-row{gap:6px}
+ .cc-worktable-rail .cc-worktable-choice-row[data-control-group="color"]{grid-template-columns:repeat(3,minmax(44px,1fr))}
+}
+
+/* Owner annotated control grid, 2026-11-28. Keep source artwork intact. */
+@media(min-width:1101px){
+ .cc-worktable-rail{
+  grid-template-columns:minmax(0,1.16fr) minmax(0,1.14fr) minmax(0,.98fr) minmax(0,.73fr);
+  --cc-garment-face:calc((min(1680px,100vw - 64px)*.31172 - 26px)*.4);
+  --cc-control-row:max(44px,calc(var(--cc-garment-face)*64/164/.8));
+ }
+ .cc-worktable-rail .cc-worktable-choice-row[data-control-group="garment"]{gap:10px 6px}
+ .cc-worktable-rail .cc-worktable-choice-row:is([data-control-group="garment"],[data-control-group="size"],[data-control-group="printSize"]) .cc-manual-choice.cc-compact-artwork{
+  height:var(--cc-control-row);aspect-ratio:auto;
+ }
+ .cc-worktable-rail .cc-worktable-choice[data-group="garment"] .cc-compact-art,
+ .cc-worktable-rail .cc-worktable-choice[data-group="garment"][aria-pressed="true"]::before{
+  inset:0;margin:auto;width:min(100%,var(--cc-garment-face));height:auto;aspect-ratio:164/64;transform:none;
+ }
+ .cc-worktable-rail .cc-worktable-choice[data-group="size"] .cc-compact-art,
+ .cc-worktable-rail .cc-worktable-choice[data-group="size"][aria-pressed="true"]::before{
+  inset:0;margin:auto;width:90%;height:auto;aspect-ratio:164/64;transform:none;
+ }
+ .cc-worktable-rail .cc-worktable-choice[data-group="printSize"] .cc-compact-art,
+ .cc-worktable-rail .cc-worktable-choice[data-group="printSize"][aria-pressed="true"]::before{
+  inset:0;margin:auto;width:80%;height:auto;aspect-ratio:164/64;transform:none;
+ }
+ .cc-worktable-rail .cc-worktable-choice-row[data-control-group="color"]{
+  gap:10px 6px;align-content:start;
+ }
+ .cc-worktable-rail .cc-worktable-choice[data-group="color"]{min-height:var(--cc-control-row)}
+}
+@media(min-width:601px){
+ .cc-worktable-rail .cc-worktable-choice-row[data-control-group="size"]{
+  grid-template-columns:repeat(3,minmax(44px,1fr));gap:10px 8px;justify-items:stretch;align-content:start;
+ }
+}
+
+/* Full opening desktop composition. The 2048x1152 stage, every source
+   layer and its percentage hotspot remain registered to the same frame.
+   Phones retain the approved portrait composition and accessible popups.
+   Very short windows retain ordinary scrolling rather than tiny controls. */
+.cc-worktable{--cc-worktable-navbar-height:65px;--cc-worktable-opening:calc(100vh - var(--cc-worktable-navbar-height))}
+@supports(height:100svh){.cc-worktable{--cc-worktable-opening:calc(100svh - var(--cc-worktable-navbar-height))}}
+@media(min-width:701px) and (min-height:480px){
+ .cc-worktable-frame{width:min(100%,1540px,calc(var(--cc-worktable-opening) * 16 / 9));container-type:inline-size}
+}
+@media(min-width:1101px) and (min-height:480px){
+ .cc-worktable-view-button.cc-sketch.cc-compact-artwork{
+  width:clamp(112px,10.65cqi,164px);min-width:0;
+  height:clamp(44px,4.156cqi,64px);min-height:44px;
+  font-size:clamp(12px,1.072cqi,16.5px)
+ }
+ .cc-worktable-view-glyph{font-size:clamp(14px,1.3cqi,20px)}
+}
+
+/* Extend only the unoccupied desktop side gutters with a wood-grain strip
+   sampled from the original tabletop. No stage dimensions or hit areas change.
+   The mirrored strip tiles horizontally without duplicating illustrated props.
+   The background ends at the stage bottom; editorial content is unaffected. */
+@media(min-width:701px) and (min-height:480px){
+ .cc-worktable{
+  background-image:url('/assets/worktable-gutter-wood.webp');
+  background-repeat:repeat-x;
+  background-position:center top;
+  background-size:auto min(calc(100vw * 9 / 16),866.25px,var(--cc-worktable-opening));
+ }
+}
+
+/* Owner desktop-only composition: shared translation for every registered
+   layer and its hit area; independent of garment/print geometry. The approved
+   1366px iPad landscape and all touch-primary layouts are intentionally excluded.
+   At tight desktop widths, clamp outward movement to the existing viewport. */
+@media(min-width:1367px) and (min-height:480px) and (hover:hover) and (pointer:fine){
+ .cc-worktable:not(.is-hydrating) .cc-worktable-frame{overflow:visible}
+ .cc-worktable:not(.is-hydrating) .cc-worktable-stage{
+  overflow:visible;
+  --cc-desktop-gutter:max(0px,calc((100vw - 100cqw) / 2 - 9px));
+  --cc-plant-x:min(0px,max(-2.8cqw,calc(6px - var(--cc-desktop-gutter))));
+  --cc-garment-x:max(-11.8cqw,calc(8px - var(--cc-desktop-gutter) - 3.52cqw));
+  --cc-color-x:max(-2.5cqw,calc(8px - var(--cc-desktop-gutter) - 1.07cqw));
+  --cc-upload-x:max(0px,min(15.8cqw,calc(var(--cc-desktop-gutter) + 3.75cqw - 8px)));
+  --cc-print-x:max(0px,min(5.5cqw,calc(var(--cc-desktop-gutter) + 2.63cqw - 8px)));
+  --cc-price-y:min(2cqw,max(0.2cqw,calc((var(--cc-desktop-gutter) - 8cqw)*.4)));
+ }
+ .cc-worktable:not(.is-hydrating) .cc-worktable-desktop-plant-underlay,
+ .cc-worktable:not(.is-hydrating) .cc-worktable-desktop-plant-cluster{display:block}
+ .cc-worktable:not(.is-hydrating) .cc-worktable-desktop-plant-cluster{translate:var(--cc-plant-x) .3cqw}
+ .cc-worktable:not(.is-hydrating) :is([data-source^="Garment style/"],.cc-worktable-hit[data-group="garment"]){translate:var(--cc-garment-x) 2.4cqw}
+ .cc-worktable:not(.is-hydrating) :is([data-source^="Tshirt color/"],.cc-worktable-hit[data-group="color"]){translate:var(--cc-color-x) 1.9cqw}
+ .cc-worktable:not(.is-hydrating) :is([data-source^="Upload image notebook/"],.cc-worktable-hit[data-group="upload"]){translate:var(--cc-upload-x) 1.05cqw}
+ .cc-worktable:not(.is-hydrating) :is([data-source^="Print size/"],.cc-worktable-hit[data-group="printSize"]){translate:var(--cc-print-x) .65cqw}
+ .cc-worktable:not(.is-hydrating) .cc-worktable-price-tag-stage{translate:min(2.8cqw,calc(1.5cqw + var(--cc-desktop-gutter))) var(--cc-price-y)}
+}
+.cc-worktable-desktop-plant-underlay,.cc-worktable-desktop-plant-cluster{
+ display:none;position:absolute;left:0;top:0;width:17.578125%;height:38.194444%;
+ background-size:100% 100%;background-repeat:no-repeat;pointer-events:none
+}
+.cc-worktable-desktop-plant-underlay{background-image:url('/assets/worktable-desktop-plant-underlay.webp')}
+.cc-worktable-desktop-plant-cluster{background-image:url('/assets/worktable-desktop-plant-cluster.webp')}
+
+/* Final owner-marked desktop decor offsets, expressed in the existing stage
+   width units. Each decor crop preserves the original scale and rotation. */
+.cc-worktable-desktop-decor{display:none;position:absolute;pointer-events:none;object-fit:fill;user-select:none}
+@media(min-width:1367px) and (min-height:480px) and (hover:hover) and (pointer:fine){
+ .cc-worktable[data-final-decor-ready="true"]:not(.is-hydrating) .cc-worktable-stage{
+  --cc-plant-x:min(0px,max(-5.5cqw,calc(6px - var(--cc-desktop-gutter))));
+  --cc-garment-x:max(-10.8cqw,calc(8px - var(--cc-desktop-gutter) - 3.52cqw));
+  --cc-color-x:max(-4.2cqw,calc(8px - var(--cc-desktop-gutter) - 1.07cqw));
+  --cc-upload-x:max(0px,min(11.9cqw,calc(var(--cc-desktop-gutter) + 3.75cqw - 8px)));
+ }
+ .cc-worktable[data-final-decor-ready="true"]:not(.is-hydrating) :is([data-source^="Garment style/"],.cc-worktable-hit[data-group="garment"]){translate:var(--cc-garment-x) 3.45cqw}
+ .cc-worktable[data-final-decor-ready="true"]:not(.is-hydrating) :is([data-source^="Upload image notebook/"],.cc-worktable-hit[data-group="upload"]){translate:var(--cc-upload-x) 2.45cqw}
+ .cc-worktable[data-final-decor-ready="true"]:not(.is-hydrating) .cc-worktable-desktop-decor{display:block}
+ .cc-worktable-desktop-decor[data-decor="lamp"]{translate:-4.18cqw -.65cqw}
+ .cc-worktable-desktop-decor[data-decor="brushes"]{translate:1.72cqw .66cqw}
+ .cc-worktable-desktop-decor[data-decor="tape"]{translate:max(0px,min(10.34cqw,calc(var(--cc-desktop-gutter) + 4.75cqw - 8px))) .82cqw}
+ .cc-worktable-desktop-decor[data-decor="ruler"]{translate:-.66cqw -7.88cqw}
+ .cc-worktable-desktop-decor[data-decor="ink"]{translate:4.6cqw -3.94cqw}
+}
+
+/* Owner worker SVGs share the original logical stage. They sit above the
+   worker-free loading/atomic preview and below artwork guides and tools. */
+.cc-worktable-stage>.cc-worktable-worker{position:absolute;display:block;z-index:5;pointer-events:none;user-select:none;overflow:visible}
+.cc-worktable-worker>svg{display:block;width:100%;height:100%;pointer-events:none}

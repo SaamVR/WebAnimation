@@ -37,7 +37,11 @@ function validate(snapshot){
   'One white SVG must render a downward V with dark space outside both slopes');
  // Measure the owner's desktop target in rendered viewport pixels, never merely in SVG units.
  if(snapshot.viewportWidth===1440&&snapshot.viewportHeight===900){
-  const ratio=snapshot.tipScreenY/snapshot.viewportHeight;
+  // deca897 removed the 34px announcement row without changing the
+  // approved 306px paper. Compare against that original reference coordinate.
+  assert.equal(snapshot.announcementCount,0,'Announcement must stay removed');
+  assert.ok(Math.abs(snapshot.paperHeight-306)<1,'Preserve approved paper height');
+  const ratio=(snapshot.tipScreenY+34)/snapshot.viewportHeight;
   assert.ok(ratio>=.44&&ratio<=.45,
    'Initial V tip must be 44–45% down the visible desktop viewport: '+ratio);
   assert.ok(snapshot.leftShoulderScreenY<=220&&snapshot.rightShoulderScreenY<=220,
@@ -111,6 +115,7 @@ async function sample(page){
    paperPathCount:tear?.querySelectorAll('path.hero01-paper-cut').length||0,
    headerBottomBorder:getComputedStyle(document.querySelector('#siteHeader')).borderBottomWidth,
    viewportWidth:innerWidth,viewportHeight:innerHeight,
+   announcementCount:document.querySelectorAll('#app > .announcement').length,
    paperHeight:edgeRect?.height,
    leftShoulderScreenY:screenY(leftEdgeY),
    rightShoulderScreenY:screenY(rightEdgeY),
@@ -402,10 +407,12 @@ for(const t of profiles){
  if(t.name==='desktop-chromium'){
   const link=page.locator('#siteHeader .logo-word--image');
   await link.hover();
-  assert.equal(await link.locator('img').evaluate(n=>getComputedStyle(n).visibility),'visible',
-    'The static navbar SVG stays visible on hover');
+  await page.waitForFunction(()=>window.__chapchitraNavbarC08?.state.playing===true,{timeout:25000});
+  assert.equal(await link.locator('img').evaluate(n=>getComputedStyle(n).visibility),'hidden','Native hover replaces static navbar SVG');
   assert.equal(await link.locator('.c08-navbar-animation').count(),0);
-  await page.screenshot({path:resolve(out,'desktop-chromium-shop-static-hover.png')});
+  await page.screenshot({path:resolve(out,'desktop-chromium-shop-native-hover.png')});
+  await page.waitForFunction(()=>window.__chapchitraNavbarC08?.state.completed===1,{timeout:15000});
+  assert.equal(await link.locator('img').evaluate(n=>getComputedStyle(n).visibility),'visible','The static navbar SVG stays visible after hover completion');
  }
  reviewTimeline.push({event:'Home -> Shop via C02',route:'shop',compactVisible:other.wordmark.visible});
  await page.waitForTimeout(650);

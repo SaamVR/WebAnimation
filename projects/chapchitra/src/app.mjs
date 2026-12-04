@@ -1,5 +1,11 @@
+import {bagMarkup,renderBag,checkoutMarkup,confirmationMarkup,prefs,qtyFor,rowsFor,PREFS,ORDER,COUPON,makeOrder,readOrder,mountCheckout,mountConfirmation,hydratePreviews} from './purchase-flow.mjs';
+import {saveArtwork,removeArtwork,pruneArtwork} from './purchase-artwork.mjs';
+import {aboutMarkup,mountAbout} from './about-content.mjs';
+import { journalEditorial, articleEditorial } from './journal-editorial.mjs';
+import { DEMO_SIZES, DEMO_COLORS, variantKey, readVariantKey, colorLabel } from './demo-variants.mjs';
 import { mountOriginalThemeToggle } from './illustrated-theme-toggle.mjs';
 import { installStickyViewportDiagnostics } from './nav-sticky-guard.mjs';
+import { mountScrollNavbar } from './nav-scroll.mjs';
 import { createHeroCarouselClock } from './hero-carousel-clock.mjs';
 import {hero01Retraction} from './hero01-retraction.mjs';
 import {playInkImpression,cancelInkImpression} from './motion/c04/ink-impression.mjs';
@@ -76,7 +82,6 @@ async function boot(){
   {id:'tie-dye',title:'Tie-Dye',desc:'Color and hand-made exploration'}
  ];
  const bellRendered=false; // No existing authentication integration. Remain logged out.
- function announcement(){return '<aside class="announcement" aria-label="Store announcement"><span>Free delivery on orders over ৳2000 · Join the list for early access to new drops</span></aside>'}
  function header(){
   // Three equal-side CSS grid tracks place the middle link at the mathematical
   // viewport center, regardless of left-side links or right-side icon widths.
@@ -514,7 +519,7 @@ async function boot(){
    {title:'Artist-Inspired Drop',eyebrow:'02 / ARTIST-INSPIRED',copy:'Discover where drawings meet wearable surfaces. This is a structural preview of an upcoming collection.',cta:'Explore the collection',href:'/shop/?print=illustration'},
    {title:'Color, by hand.',eyebrow:'03 / TIE-DYE',copy:'Inspired by the slow, expressive making of hand-dyed textiles.',cta:'Explore Tie-Dye',href:'/shop/?category=tie-dye'},
    {title:'Your idea, printed.',eyebrow:"04 / ARTIST'S EDIT",copy:'A dedicated space to plan custom printing, from garment choice to print approach.',cta:"Explore Artist's Edit",href:'/artists-edit/'},
-   {title:'From the Journal',eyebrow:'05 / TODAY’S STORY',copy:'Read the studio notebook. Original articles and photography will be supplied later.',cta:'Open featured story',href:'/journal/story/?slug=prints-and-people'}
+   {title:'From the Journal',eyebrow:'05 / TODAY’S STORY',copy:'Explore fashion, culture and the craft of printmaking.',cta:'Open featured story',href:'/journal/fashion-trends-bangladesh-2026/'}
   ];
   return '<section id="hero" class="hero-carousel" aria-label="Five-slide editorial hero"><div class="hero-track">'+slides.map((s,i)=>{
    if(i===0)return '<article class="hero-slide hero-cover is-active" data-slide="0">'+hero01Paper()+'<div class="wrap hero-cover-inner"><p class="eyebrow on-dark">'+s.eyebrow+'</p><h1>'+s.title+'</h1><p>'+s.copy+'</p>'+sketchButton({label:s.cta,variant:'compact',tone:'beige',href:s.href})+'</div></article>';
@@ -677,30 +682,23 @@ async function boot(){
   // No visible route heading, hero, spacer or scroll intervention.
   return '<section class="customize-layout" hidden aria-hidden="true"></section>';
  }
- function journal(){
-  return pageTop('STORIES / PROCESS','The Journal','A structural editorial collection. Feature rotation and individual pages work; final story copy is pending.')+
-  '<section class="wrap route-content"><div class="journal-spotlight" id="journalSpotlight" aria-label="Featured story carousel"><div id="journalFeatured"></div><div class="journal-controls"><button id="journalPrevious" type="button" aria-label="Previous featured article">‹</button><span id="journalIndex">01 / 05</span><button id="journalNext" type="button" aria-label="Next featured article">›</button></div></div><div class="section-title"><div><p class="eyebrow">INDEX</p><h2>From the notebook</h2></div><p>Click through to individual article study pages.</p></div><div class="journal-grid">'+articlePreviews.map((a,i)=>'<article class="journal-card"><div class="journal-thumb">'+printSilhouette(i)+'</div><p class="eyebrow">'+a.eyebrow+'</p><h3><a href="/journal/story/?slug='+a.slug+'">'+a.title+'</a></h3><p>'+a.teaser+'</p><a class="text-link" href="/journal/story/?slug='+a.slug+'">Read the outline ↗</a></article>').join('')+'</div></section>';
- }
- function article(){
-  const slug=qs.get('slug')||articlePreviews[0].slug;
-  const a=articlePreviews.find(x=>x.slug===slug);
-  if(!a)return pageTop('JOURNAL','Story unavailable','The requested studio outline does not exist.')+'<div class="wrap route-content">'+sketchButton({label:'Return to Journal',variant:'compact',tone:'forest',href:'/journal/'})+'</div>';
-  return '<article class="wrap article-detail route-content"><p class="eyebrow">'+a.eyebrow+'</p><h1>'+a.title+'</h1><p class="lead">'+a.teaser+'</p><div class="article-art">'+printSilhouette(articlePreviews.indexOf(a))+'</div><h2>Editorial outline</h2><p>This page reserves space for the original writing, process photographs and artist context associated with this story. The final article has not been supplied and this copy is intentionally not presented as researched reporting.</p><a href="/journal/" class="text-link">← All journal stories</a></article>';
- }
- function about(){
-  return pageTop('PEOPLE · PLACES · PRINTS','The Living Print Studio','CHAPCHITRA is an evolving editorial vision for wearable art, illustration and printmaking in a Bangladeshi creative context.')+
-  '<section class="wrap route-content about-layout"><div><p class="eyebrow">OUR PERSPECTIVE</p><h2>Culture, drawn into everyday life.</h2><p>People, places, and prints form the framework for the studio’s visual world. This page is a foundation for the owner-approved origin story, original artwork and printmaking references.</p><p>Until final copy arrives, we avoid inventing a founder biography, workshop location or sourcing claims.</p><a class="text-link" href="/journal/">Read the Journal ↗</a></div><div class="about-visual">'+printSilhouette(2)+'</div></section><section id="street-story" class="wrap route-content"><h2>Scenes from the street</h2><p>The original owner-supplied layered street illustration is shown here as a provisional, static artwork. C09 animation will be designed and approved separately.</p><img class="about-street" src="/assets/street-owner-provisional.svg" width="1920" height="700" loading="lazy" decoding="async" alt="Provisional original layered illustration of CHAPCHITRA shops, a neighborhood street and a tea stall."></section>';
+ function journal(){return journalEditorial(articlePreviews,printSilhouette);}
+ function article(){return articleEditorial(articlePreviews,printSilhouette,qs.get('slug')||document.body.dataset.journalSlug||null);}
+ function about(){return aboutMarkup();}
+ function productVariantFields(){
+  return '<div class="detail-variants"><fieldset class="detail-variant-group"><legend>Garment size <small>Demo selection</small></legend><div class="detail-size-options">'+
+   DEMO_SIZES.map(size=>'<label class="detail-size-option"><input type="radio" name="detailSize" value="'+size+'"><span>'+size+'</span></label>').join('')+
+   '</div></fieldset><fieldset class="detail-variant-group"><legend>Fabric color <small>Demo selection</small></legend><div class="detail-color-options">'+
+   DEMO_COLORS.map(color=>'<label class="detail-color-option" data-color="'+color+'"><input type="radio" name="detailColor" value="'+color+'"><span class="detail-color-dot" aria-hidden="true"></span><span>'+colorLabel(color)+'</span></label>').join('')+
+   '</div></fieldset><p class="detail-variant-note">Optional preview choices only. Fabric availability and garment measurements have not been confirmed.</p></div>';
  }
  function product(){
   const item=catalog.find(p=>p.id===qs.get('id'))||catalog[0];
   const related=catalog.filter(p=>p.id!==item.id&&p.category.some(c=>item.category.includes(c))).slice(0,4);
-  return '<section class="wrap route-content detail-layout"><div class="detail-art">'+shirtSilhouette(item.visual)+'</div><div><p class="eyebrow">SAMPLE PRODUCT · NOT FOR SALE</p><h1>'+esc(item.name)+'</h1><p>'+esc(item.subtitle)+'</p><p>'+esc(item.fit)+' · '+item.audience.map(esc).join(' / ')+'</p><h2>Tk — <small>Price not provided</small></h2><p>Neutral silhouette only; there are no physical product photographs or available stock in this preview.</p>'+sketchButton({label:'ADD TO BAG',variant:'long',tone:'forest',className:'product-add-button detail-add-button',attrs:'data-add-to-bag="'+item.id+'" aria-label="Add '+esc(item.name)+' to demo bag"'})+sketchButton({label:isFavoriteNow(item.id)?'Remove from Favorites':'Save to Favorites',variant:'compact',tone:'beige',attrs:'data-favorite="'+item.id+'"'})+'<a href="/shop/" class="text-link">Continue exploring ↗</a><p class="route-disclaimer">Demo cart only. No stock, prices, checkout, payment or orders are available.</p></div></section>'+
+  return '<section class="wrap route-content detail-layout"><div class="detail-art">'+shirtSilhouette(item.visual)+'</div><div class="detail-info"><p class="eyebrow">SAMPLE PRODUCT · NOT FOR SALE</p><h1>'+esc(item.name)+'</h1><p>'+esc(item.subtitle)+'</p><p>'+esc(item.fit)+' · '+item.audience.map(esc).join(' / ')+'</p><h2>Tk — <small>Price not provided</small></h2><p>Neutral silhouette only; there are no physical product photographs or available stock in this preview.</p>'+productVariantFields()+'<div class="detail-actions">'+sketchButton({label:'ADD TO BAG',variant:'long',tone:'forest',className:'product-add-button detail-add-button',attrs:'data-add-to-bag="'+item.id+'" aria-label="Add '+esc(item.name)+' to demo bag"'})+sketchButton({label:isFavoriteNow(item.id)?'Remove from Favorites':'Save to Favorites',variant:'compact',tone:'beige',attrs:'data-favorite="'+item.id+'"'})+'</div><a href="/shop/" class="text-link">Continue exploring ↗</a><p class="route-disclaimer">Demo cart only. No real stock, prices, payments or orders are available. Checkout is a simulation.</p></div></section>'+
    '<section class="wrap route-content related-studies" aria-labelledby="relatedTitle"><div class="section-title"><div><p class="eyebrow">KEEP EXPLORING</p><h2 id="relatedTitle">Related studies</h2></div><p>More sample silhouettes from the same category.</p></div><div class="product-grid" id="relatedProducts">'+related.map(productCard).join('')+'</div></section>';
  }
- function bag(){
-  return pageTop('SESSION-ONLY DEMO','Your Demo Bag','Sample studies and local custom-garment estimates for preview only. No real order can be placed.')+
-   '<section class="wrap route-content demo-bag-section"><div id="bagItems" aria-live="polite"></div><div class="demo-bag-summary"><p id="bagQuantitySummary"></p><p>Sample catalog prices and availability are pending. Artist’s Edit estimates are temporary. No checkout, payment or order submission is enabled.</p>'+sketchButton({label:'Keep browsing',variant:'compact',tone:'forest',href:'/shop/'})+'</div></section>';
- }
+ function bag(){return bagMarkup()}
  function favorites(){
   return pageTop('YOUR SAVED STUDIES','Favorites','Selections are stored locally in this browser; no account or server sync.')+'<section class="wrap route-content"><div id="favoriteGrid" class="product-grid"></div><p id="favoriteEmpty"></p></section>';
  }
@@ -719,8 +717,8 @@ async function boot(){
    case 'favorites':return favorites();
    case 'account':return emptyRoute('GUEST MODE','Your Account','Authentication has not been integrated, so every visitor is treated as logged out.','There is no login, customer profile, notification bell or order history in this structural demo.');
    case 'bag':return bag();
-   case 'checkout':return emptyRoute('NOT A LIVE PAYMENT PAGE','Checkout Preview','No payment integrations, order creation, or real inventory are connected.','This route remains an explicit informational placeholder and never collects sensitive payment details.');
-   case 'confirmation':return emptyRoute('NO ORDER PLACED','Order Confirmation Preview','This demo has not created, charged, or confirmed an order.','After a future authorized commerce workflow, an actual order confirmation would appear here.');
+   case 'checkout':return checkoutMarkup(purchaseRows(),purchasePrefs);
+   case 'confirmation':return confirmationMarkup(readOrder());
    default:return emptyRoute('NOT FOUND','Page unavailable','The destination was not found.','Return to the demo storefront.');
   }
  }
@@ -731,23 +729,56 @@ async function boot(){
  try{
   const rows=JSON.parse(sessionStorage.getItem(demoBagKey)||'[]');
   if(Array.isArray(rows))for(const row of rows){
-   if(Array.isArray(row)&&catalog.some(p=>p.id===row[0])&&Number.isInteger(row[1])&&row[1]>0&&row[1]<=99)demoBag.set(row[0],row[1]);
+   if(Array.isArray(row)&&catalog.some(p=>p.id===readVariantKey(row[0])?.id)&&Number.isInteger(row[1])&&row[1]>0&&row[1]<=99)demoBag.set(row[0],row[1]);
   }
  }catch{}
    let artistDemoBag=[];
   try{artistDemoBag=readArtistDemoBag(JSON.parse(sessionStorage.getItem(ARTIST_CART_STORAGE_KEY)||'[]'))}catch{}
-  function demoBagCount(){return [...demoBag.values()].reduce((sum,qty)=>sum+qty,0)+artistDemoBag.length}
+  let purchasePrefs=prefs();
+ const purchaseRows=()=>rowsFor(catalog,demoBag,artistDemoBag,purchasePrefs);
+ const savePrefs=()=>sessionStorage.setItem(PREFS,JSON.stringify(purchasePrefs));
+ function demoBagCount(){return [...demoBag.values()].reduce((sum,qty)=>sum+qty,0)+artistDemoBag.reduce((n,r)=>n+qtyFor(purchasePrefs,r.id),0)}
  let favoritesState=new Set();
  try{const saved=JSON.parse(localStorage.getItem('chapchitra-v3-sample-favorites')||'[]');if(Array.isArray(saved))favoritesState=new Set(saved.filter(s=>catalog.some(p=>p.id===s)))}catch{}
  if(!app)throw Error('App root missing');
- app.innerHTML=announcement()+header()+'<main id="main">'+mainPage()+'</main>'+footer();
+ if(['bag','checkout','confirmation'].includes(route)){if(!document.querySelector('link[href="/purchase-flow.css"]')){const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='/purchase-flow.css';document.head.append(sheet)}void pruneArtwork().catch(()=>{});}
+ app.innerHTML=header()+'<main id="main">'+mainPage()+'</main>'+footer();
+ if(route==='about')mountAbout();
   // Hydration restores the existing count without replaying the stamp.
   let renderedBagCount=demoBagCount();
  // Native CSS sticky handles alignment; optional ?navdebug=1 is read-only.
  installStickyViewportDiagnostics(document, window);
+ mountScrollNavbar(document.getElementById('siteHeader'));
  // The synchronous head bootstrap owns persistence/system detection. This
  // handler only reflects/accessibly changes its resolved choice, never layout.
  const themeButtons=[$('#themeToggle'),$('#themeToggleMobile')].filter(Boolean);
+ // Safari and Chromium can retain native :focus-visible when an already keyboard-
+ // focused control is clicked. Track the last real input modality for these four
+ // controls only; all other focus styling continues to use native focus-visible.
+ const pointerFocusTargets='#themeToggle,#themeToggleMobile,.logo-word--image,.logo-word--footer';
+ document.addEventListener('pointerdown',event=>{
+  document.documentElement.dataset.ccFocusModality='pointer';
+  const control=event.target.closest?.(pointerFocusTargets);
+  // Remove a previous keyboard focus before pointer activation, without
+  // canceling the pointer event, hover animation, touch scroll or link click.
+  if(control&&control.contains(document.activeElement))document.activeElement.blur();
+ },{capture:true,passive:true});
+ // Chromium focuses native links/buttons as the default action of mousedown,
+ // before click. A click-time blur is too late for a transient native focus
+ // highlight. Cancel only that default action on the four named controls.
+ // Mouse/touch-generated click and the ordinary link/button semantics remain.
+ document.addEventListener('mousedown',event=>{
+  if(event.button===0&&event.target.closest?.(pointerFocusTargets))event.preventDefault();
+ },{capture:true});
+ // A pointer-activated link must not retain focus through a BFCache restore.
+ // Preserve keyboard/screen-reader activation (detail=0) and native navigation.
+ document.addEventListener('click',event=>{
+  const control=event.target.closest?.(pointerFocusTargets);
+  if(control&&event.detail>0&&document.documentElement.dataset.ccFocusModality==='pointer')control.blur();
+ },{capture:true});
+ document.addEventListener('keydown',e=>{
+  if(!['Shift','Control','Alt','Meta'].includes(e.key))document.documentElement.dataset.ccFocusModality='keyboard';
+ },{capture:true});
  const illustratedToggle=mountOriginalThemeToggle(themeButtons);
  const syncThemeButton=()=>{
   const dark=document.documentElement.dataset.theme==='dark';
@@ -793,6 +824,7 @@ async function boot(){
   illustratedToggle.sync(dark);
  };
  syncThemeButton();
+ void import('/motion/c08/navbar-native.mjs').then(({mountC08Navbar})=>mountC08Navbar($('.site-header .logo-word--image'))).catch(()=>{});
  for(const control of themeButtons)control.addEventListener('click',()=>{
   const target=document.documentElement.dataset.theme==='dark'?'light':'dark';
   window.chapchitraTheme?.set(target);
@@ -927,51 +959,23 @@ async function boot(){
   link.setAttribute('aria-label','Demo shopping bag, '+count+' item'+(count===1?'':'s'));
  }
  function setDemoBagQty(id,qty){
-  if(!catalog.some(item=>item.id===id))return;
+  if(!catalog.some(item=>item.id===readVariantKey(id)?.id))return;
   const next=Math.max(0,Math.min(99,qty));
   if(next)demoBag.set(id,next);else demoBag.delete(id);
   persistDemoBag();updateBagCounter();
  }
- function renderDemoBag(){
-  if(route!=='bag')return;
-  const entries=[...demoBag.entries()].map(([id,qty])=>({item:catalog.find(p=>p.id===id),qty})).filter(x=>x.item);
-     const sampleMarkup=entries.map(({item,qty})=>
-   '<article class="demo-bag-row" data-bag-row="'+item.id+'"><a class="demo-bag-thumb" href="/product/?id='+item.id+'" aria-label="View '+esc(item.name)+'">'+shirtSilhouette(item.visual)+'</a><div class="demo-bag-info"><h3><a href="/product/?id='+item.id+'">'+esc(item.name)+'</a></h3><p>'+esc(item.fit)+' · Tk — · Sample only</p><div class="demo-bag-stepper" aria-label="Quantity for '+esc(item.name)+'"><button type="button" data-bag-adjust="-1" data-bag-id="'+item.id+'" aria-label="Decrease '+esc(item.name)+' quantity">−</button><output aria-label="Quantity">'+qty+'</output><button type="button" data-bag-adjust="1" data-bag-id="'+item.id+'" aria-label="Increase '+esc(item.name)+' quantity"'+(qty===99?' disabled':'')+'>+</button></div><button type="button" class="demo-bag-remove" data-bag-remove="'+item.id+'">Remove</button></div></article>'
-     ).join('');
-   const sideDetails=side=>side.hasArtwork?
-    side.preset+' ('+side.dimensionsMm.join(' × ')+' mm)':
-    'No artwork';
-   const customMarkup=artistDemoBag.map(({id,selection})=>{
-    const price=selection.pricing,front=selection.front,back=selection.back;
-    return '<article class="demo-bag-row cc-artist-demo-bag-row" data-artist-bag-row="'+esc(id)+'">'+
-     '<div class="cc-artist-bag-mark" aria-hidden="true">ARTIST’S EDIT</div>'+
-     '<div class="demo-bag-info"><h3>'+esc(price.garmentLabel)+' · Custom print</h3>'+
-     '<p>Size '+esc(selection.size)+' · '+esc(selection.color)+' fabric</p>'+
-     '<p><strong>'+formatArtistBDT(price.total)+'</strong> · Placeholder estimate</p>'+
-     '<details class="cc-artist-bag-breakdown"><summary>Customization details</summary>'+
-      '<p>Garment: '+formatArtistBDT(price.base)+'</p>'+
-      '<p>Front: '+esc(sideDetails(front))+' · '+formatArtistBDT(price.front.charge)+'</p>'+
-      '<p>Back: '+esc(sideDetails(back))+' · '+formatArtistBDT(price.back.charge)+'</p>'+
-      '<p>Front artwork: '+(front.hasArtwork?'yes':'no')+' · Back artwork: '+(back.hasArtwork?'yes':'no')+'</p>'+
-      '<p>Placement (front): x '+front.editor.x+', y '+front.editor.y+', size '+front.editor.adjustment+'%, rotation '+front.editor.rotation+'°</p>'+
-      '<p>Placement (back): x '+back.editor.x+', y '+back.editor.y+', size '+back.editor.adjustment+'%, rotation '+back.editor.rotation+'°</p>'+
-     '</details>'+
-     '<button type="button" class="demo-bag-remove" data-remove-artist-bag="'+esc(id)+'">Remove customization</button>'+
-     '</div></article>';
-   }).join('');
-   $('#bagItems').innerHTML=sampleMarkup+customMarkup||'<p class="demo-bag-empty">Your demo bag is empty. Explore the shop or customize a garment in Artist’s Edit.</p>';
-  const n=demoBagCount();
-     $('#bagQuantitySummary').textContent=n+' '+(n===1?'item':'items')+' in this browser-session demo bag. Uploaded artwork files are not stored here. Totals are temporary and not payable.';
- }
-  document.addEventListener('chapchitra:artist-demo-add',event=>{
+ function renderDemoBag(){if(route==='bag')renderBag(app,purchaseRows(),purchasePrefs)}
+ 
+  document.addEventListener('chapchitra:artist-demo-add',async event=>{
    const status=$('#worktableBagStatus');
    try{
-    if(artistDemoBag.length>=ARTIST_CART_MAX_ITEMS)throw Error('Demo bag is full (20 customizations).');
+    const editId=qs.get('edit'),editing=artistDemoBag.some(r=>r.id===editId);
+    if(!editing&&artistDemoBag.length>=ARTIST_CART_MAX_ITEMS)throw Error('Demo bag is full (20 customizations).');
     const selection=priceArtistCustomization(event.detail?.selection);
-    const id='custom_'+(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'_'+Math.random().toString(36).slice(2));
-    const next=[...artistDemoBag,{id,selection}];
-    // Commit only after browser session storage succeeds; image bytes/object URLs
-    // never leave the editor and no checkout/order API is called.
+    const id=editing?editId:'custom_'+(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'_'+Math.random().toString(36).slice(2));
+    const next=editing?artistDemoBag.map(r=>r.id===id?{id,selection}:r):[...artistDemoBag,{id,selection}];
+    if(event.detail?.artwork)await saveArtwork(id,event.detail.artwork);
+    // Metadata only in session storage; artwork blobs stay in browser-local IndexedDB.
     sessionStorage.setItem(ARTIST_CART_STORAGE_KEY,JSON.stringify(next));
     artistDemoBag=readArtistDemoBag(next);
     updateBagCounter();
@@ -991,17 +995,23 @@ async function boot(){
     const next=artistDemoBag.filter(row=>row.id!==id);
     try{
      sessionStorage.setItem(ARTIST_CART_STORAGE_KEY,JSON.stringify(next));
-     artistDemoBag=next;updateBagCounter();renderDemoBag();
+     artistDemoBag=next;delete purchasePrefs.qty[id];savePrefs();void removeArtwork(id).catch(()=>{});updateBagCounter();renderDemoBag();
      ($('[data-remove-artist-bag]')||$('.demo-bag-summary a'))?.focus();
     }catch{ $('#bagQuantitySummary').textContent='Unable to update demo bag in this browser session.';}
     return;
    }
+   const customAdjust=e.target.closest('[data-custom-adjust]');
+   if(customAdjust&&route==='bag'){const id=customAdjust.dataset.customId;if(artistDemoBag.some(r=>r.id===id)){purchasePrefs.qty[id]=Math.max(1,Math.min(99,qtyFor(purchasePrefs,id)+Number(customAdjust.dataset.customAdjust)));savePrefs();updateBagCounter();renderDemoBag();$('[data-custom-id="'+id+'"]:not(:disabled)')?.focus()}return;}
    const add=e.target.closest('[data-add-to-bag]');
   if(add){
    const item=catalog.find(p=>p.id===add.dataset.addToBag);if(!item)return;
-   const previous=demoBag.get(item.id)||0;
-   setDemoBagQty(item.id,previous+1);
-   const count=demoBag.get(item.id);
+   const detail=add.closest('.detail-info');
+   const key=detail?variantKey(item.id,$('input[name="detailSize"]:checked',detail)?.value||'',$('input[name="detailColor"]:checked',detail)?.value||''):item.id;
+   if(!key)return;
+   const previous=demoBag.get(key)||0;
+   if(key===item.id)setDemoBagQty(item.id,previous+1);
+   else setDemoBagQty(key,previous+1);
+   const count=demoBag.get(key);
    // Exactly one flight per successful catalog increment; resolve its clicked source.
    // Bag mutation, limits, feedback and announcements are unchanged.
    if(count>previous){
@@ -1033,7 +1043,19 @@ async function boot(){
    const next=$('[data-bag-adjust]')||$('.demo-bag-summary a');if(next)next.focus();
   }
  });
- if(route==='bag')renderDemoBag();
+ if(route==='bag'){
+   renderDemoBag();const code=$('#purchaseCouponCode'),notes=$('#purchaseNotes');
+   code.value=purchasePrefs.coupon;notes.value=purchasePrefs.notes;
+   $('#purchaseCoupon').addEventListener('submit',e=>{e.preventDefault();const value=code.value.trim().toUpperCase(),valid=value===COUPON;purchasePrefs.coupon=valid?value:'';savePrefs();renderDemoBag();$('#purchaseCouponStatus').textContent=valid?'Demo discount applied (10%).':value?'Coupon not recognized. No discount applied.':'Coupon cleared.'});
+   notes.addEventListener('input',()=>{purchasePrefs.notes=notes.value;savePrefs()});
+  }
+  if(route==='checkout')mountCheckout(app,purchaseRows,fields=>{
+   const rows=purchaseRows(),ref='CC-DEMO-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)).slice(0,8).toUpperCase();
+   const order=makeOrder(fields,rows,purchasePrefs,ref);sessionStorage.setItem(ORDER,JSON.stringify(order));
+   demoBag.clear();artistDemoBag=[];persistDemoBag();sessionStorage.removeItem(ARTIST_CART_STORAGE_KEY);sessionStorage.removeItem(PREFS);
+   location.assign('/order-confirmation/');
+  });
+  if(route==='confirmation'){void hydratePreviews(app);void mountConfirmation(app)}
  // Global delegation (no card flicker from full grid rebuild except explicit favorite interaction).
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-favorite]');if(btn)updateFav(btn.dataset.favorite)});
  // Navigation dropdown closes when leaving or using Escape.
@@ -1070,6 +1092,8 @@ async function boot(){
    });
    paperPanel.style.transform='translate3d(0,'+state.offsetY.toFixed(3)+'px,0)';
    paperPanel.dataset.retractionProgress=state.progress.toFixed(4);
+   // The original completed paper must not depend on the navbar covering it.
+   paperPanel.toggleAttribute('data-retraction-complete',state.complete);
    const special=active===0&&!state.complete;
    const mode=special?'special':'standard';
    // The compact owner wordmark is now required on portrait phones even
@@ -1466,20 +1490,9 @@ async function boot(){
   }
  }
  // Display the original theme-correct navbar SVG without an animation player.
- if(route==='journal'){
-  let index=0,interval=null,hover=false,focus=false;
-  const spotlight=$('#journalSpotlight');
-  function renderJournalFeature(){
-   const a=articlePreviews[index];
-   $('#journalFeatured').innerHTML='<div class="journal-feature-art">'+printSilhouette(index)+'</div><div class="journal-feature-copy"><p class="eyebrow">'+a.eyebrow+'</p><h2>'+a.title+'</h2><p>'+a.teaser+'</p>'+sketchButton({label:'Open story',variant:'compact',tone:'terracotta',href:'/journal/story/?slug='+a.slug})+'</div>';
-   $('#journalIndex').textContent=String(index+1).padStart(2,'0')+' / 05';
-  }
-  function schedule(){if(interval){clearInterval(interval);interval=null}if(!hover&&!focus&&!document.hidden&&!mediaReduced.matches)interval=setInterval(()=>{index=(index+1)%articlePreviews.length;renderJournalFeature()},8000)}
-  function rotate(n){index=(index+n+articlePreviews.length)%articlePreviews.length;renderJournalFeature();schedule()}
-  $('#journalPrevious').addEventListener('click',()=>rotate(-1));$('#journalNext').addEventListener('click',()=>rotate(1));
-  spotlight.addEventListener('mouseenter',()=>{hover=true;schedule()});spotlight.addEventListener('mouseleave',()=>{hover=false;schedule()});
-  spotlight.addEventListener('focusin',()=>{focus=true;schedule()});spotlight.addEventListener('focusout',()=>{focus=spotlight.contains(document.activeElement);schedule()});
-  document.addEventListener('visibilitychange',schedule);mediaReduced.addEventListener('change',schedule);renderJournalFeature();schedule();
+ if(route==='journal'||route==='article'){
+  const {mountJournalNavigation}=await import('./journal-navigation.mjs');
+  mountJournalNavigation(document,window,articlePreviews,printSilhouette,{closePanels:()=>{setMobileMenu(false,{immediate:true});toggle(search,searchButton,false)}});
  }
 }
 boot().catch(error=>{

@@ -1,0 +1,325 @@
+
+/* Brand colours: change them here and the whole page follows */
+.cc-about{
+  --cream:var(--color-cream); --gallery:var(--color-gallery-white); --forest:var(--color-press-green); --night:var(--color-deep-forest);
+  --clay:var(--color-terracotta); --sage:#637565; --stone:var(--color-warm-beige); --ink:var(--text-primary);
+  --line:var(--border-subtle); --serif:var(--font-editorial); --sans:var(--font-ui);
+  --pad:clamp(18px,2.8vw,44px); --about-accent-text:var(--color-terracotta);
+}
+
+.cc-about *{box-sizing:border-box;margin:0;padding:0}
+.cc-about{background:var(--cream);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.cc-about img{display:block;max-width:100%;height:auto}
+.cc-about a{color:inherit}
+.cc-about :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.cc-about h1,.cc-about h2,.cc-about h3{font-family:var(--serif);font-weight:450;font-variation-settings:"opsz" 144;text-transform:uppercase;letter-spacing:-.02em;line-height:1.04}
+.cc-about{max-width:none;margin-inline:auto;overflow:clip}
+
+
+
+
+
+/* ---------- placeholders ----------
+   To add artwork, put an image inside any box:
+   <div class="ph ..."><img src="your-art.webp" alt="Describe it"></div>
+   The label disappears and the image is cut to the shape. */
+.cc-about .ccab-ph{position:relative;overflow:hidden;background:var(--c,var(--stone));border:1px solid var(--line);display:grid;place-items:center;text-align:center;width:100%}
+.cc-about .ccab-ph::after{content:attr(data-label);white-space:pre-line;font-size:.76rem;line-height:1.5;font-weight:500;padding:8px 12px;color:var(--t,var(--ink))}
+.cc-about .ccab-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cc-about .ccab-ph:has(img)::after{display:none}
+.cc-about .ccab-forest{--c:var(--forest);--t:var(--gallery)}
+.cc-about .ccab-clay{--c:var(--clay);--t:var(--gallery)}
+.cc-about .ccab-sage{--c:var(--sage);--t:var(--gallery)}
+.cc-about .ccab-circle{border-radius:50%;aspect-ratio:1}
+.cc-about .ccab-half-right{border-radius:0 100% 100% 0/0 50% 50% 0}   /* flat left, round right */
+.cc-about .ccab-half-left{border-radius:100% 0 0 100%/50% 0 0 50%}    /* round left, flat right */
+.cc-about .ccab-bowl{border-radius:0 0 999px 999px;aspect-ratio:2/1}
+.cc-about .ccab-dome{border-radius:999px 999px 0 0;aspect-ratio:2/1.15}
+.cc-about .ccab-arch{border-radius:999px 999px 0 0;aspect-ratio:4/5}
+.cc-about .ccab-pill{border-radius:999px;aspect-ratio:5/3}
+
+/* two overlapping dots */
+.cc-about .ccab-duo{display:inline-flex;vertical-align:middle}
+.cc-about .ccab-duo i{width:34px;height:34px;border-radius:50%;background:var(--clay);border:1px solid var(--line)}
+.cc-about .ccab-duo i+i{background:var(--forest);margin-left:-11px}
+
+/* scalloped badge */
+.cc-about .ccab-badge{display:grid;place-items:center;width:clamp(104px,9vw,136px);aspect-ratio:1;position:relative;text-decoration:none;color:var(--gallery);text-align:center;font-weight:600;font-size:.92rem;line-height:1.3;flex:none}
+.cc-about .ccab-badge svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--b,var(--clay));animation:ccab-spin 24s linear infinite}
+.cc-about .ccab-badge span{position:relative;padding:0 18px}
+.cc-about .ccab-badge:hover svg{fill:var(--forest)}
+
+/* circular text */
+.cc-about .ccab-ring{position:absolute;inset:0;width:100%;height:100%;animation:ccab-spin 30s linear infinite;pointer-events:none}
+.cc-about .ccab-ring text{font:600 15px var(--sans);letter-spacing:2.4px;fill:var(--ink);text-transform:uppercase}
+.cc-about .ccab-ring.ccab-faint text{fill:color-mix(in srgb,var(--ink) 53%,transparent)}
+.cc-about .ccab-ring.ccab-reverse{animation-direction:reverse}
+@keyframes ccab-spin{to{transform:rotate(1turn)}}
+
+/* 01 mosaic opening */
+.cc-about .ccab-hero{display:grid;grid-template-columns:22fr 60fr 18fr;padding:var(--pad) 0 0}
+.cc-about .ccab-hero>div{display:flex;flex-direction:column;min-width:0}
+.cc-about .ccab-cell{border:1px solid var(--line);margin:-1px 0 0 -1px}
+.cc-about .ccab-hero-left .ccab-top{position:relative;flex:1;min-height:340px;display:flex;padding-right:14%}
+.cc-about .ccab-hero-left .ccab-top>.ccab-half-right{height:100%}
+.cc-about .ccab-hero-left .ccab-top>.ccab-circle{position:absolute;width:26%;right:3%;top:0}
+.cc-about .ccab-hero-left .ccab-circle::after{padding:0;white-space:nowrap}
+.cc-about .ccab-quote{padding:var(--pad) calc(var(--pad)*.7);font-family:var(--serif);font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.45}
+.cc-about .ccab-quote small{display:block;margin-top:10px;font:500 .8rem var(--sans);color:var(--about-accent-text)}
+.cc-about .ccab-quote small::before{content:"";display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px}
+.cc-about .ccab-title{flex:1;display:flex;align-items:center;padding:var(--pad)}
+.cc-about .ccab-title h1{font-size:clamp(2.6rem,6.2vw,5.8rem)}
+.cc-about .ccab-hero-bottom{display:grid;grid-template-columns:.45fr 1.25fr 1.3fr}
+.cc-about .ccab-vert{display:grid;place-items:center;padding:16px 0}
+.cc-about .ccab-vert span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.42em;font-size:.78rem;font-weight:600;color:var(--about-accent-text)}
+.cc-about .ccab-bowl-cell{position:relative;padding:0 8%}
+.cc-about .ccab-intro{padding:var(--pad) calc(var(--pad)*.8);font-size:.95rem}
+.cc-about .ccab-intro .ccab-duo{margin-bottom:14px}
+.cc-about .ccab-hero-right{position:relative;padding-left:12%}
+.cc-about .ccab-hero-right .ccab-half-left{height:100%;min-height:480px}
+.cc-about .ccab-hero-right .ccab-badge{position:absolute;left:0;top:6%;width:clamp(72px,6vw,96px);--b:var(--forest)}
+
+/* 02 statement */
+.cc-about .ccab-statement{text-align:center;padding:clamp(38px,5vw,76px) var(--pad) clamp(80px,11vw,170px);border-top:0}
+.cc-about .ccab-statement h2{font-size:clamp(2rem,4.8vw,4.4rem);max-width:12em;margin-inline:auto}
+.cc-about .ccab-statement p{max-width:58ch;margin:28px auto 0}
+.cc-about .ccab-statement p.ccab-last{font-family:var(--serif);font-size:1.45rem;color:var(--about-accent-text);line-height:1.4}
+
+/* 03 People Places Prints */
+.cc-about .ccab-ppp{border-top:0}
+.cc-about .ccab-ppp>header{display:grid;grid-template-columns:1fr 2fr;align-items:end;gap:12px;padding:0 var(--pad) clamp(12px,1.5vw,22px);border-bottom:1px solid var(--line)}
+.cc-about .ccab-ppp>header p{padding:0 0 .3em;align-self:end;color:var(--about-accent-text);font-weight:600}
+.cc-about .ccab-ppp>header h2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(4px,1vw,14px);padding:0;font-size:clamp(1.8rem,4.1vw,4.2rem);text-align:center}
+.cc-about .ccab-ppp-grid{display:grid;grid-template-columns:2fr 3fr}
+.cc-about .ccab-ppp-big{grid-row:span 2;padding:clamp(12px,1.5vw,22px) var(--pad) var(--pad) 0;margin-left:var(--pad);border-right:1px solid var(--line)}
+.cc-about .ccab-ppp-big .ccab-ph{aspect-ratio:1/1.9}
+.cc-about .ccab-orbit-cell{display:grid;place-items:start center;padding:clamp(12px,1.5vw,22px) var(--pad) var(--pad)}
+.cc-about .ccab-orbit{position:relative;width:min(100%,460px);aspect-ratio:1;display:grid;place-items:center}
+.cc-about .ccab-orbit>.ccab-ph{width:50%}
+.cc-about .ccab-orbit .ccab-inner{inset:12%;width:76%;height:76%}
+.cc-about .ccab-orbit .ccab-halo{position:absolute;width:58%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%}
+.cc-about .ccab-ppp-caption{display:grid;grid-template-columns:1fr 1.4fr;border-top:1px solid var(--line);grid-column:2;min-height:230px}
+.cc-about .ccab-ppp-caption h3{display:grid;place-items:center;font-size:clamp(2rem,3.6vw,3.4rem);border-right:1px solid var(--line);padding:var(--pad) 10px}
+.cc-about .ccab-ppp-caption>div{display:grid;align-content:center;justify-items:center;text-align:center;padding:var(--pad)}
+.cc-about .ccab-ppp-caption p{max-width:38ch;min-height:5em}
+.cc-about .ccab-dots{display:flex;margin-top:12px}
+.cc-about .ccab-dots button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.cc-about .ccab-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--clay);opacity:.45}
+.cc-about .ccab-dots button[aria-pressed="true"]::before{opacity:1;box-shadow:0 0 0 4px var(--cream),0 0 0 5px var(--clay)}
+
+/* 04 values */
+.cc-about .ccab-values{border-top:1px solid var(--line);padding-top:clamp(64px,8vw,120px)}
+.cc-about .ccab-values>h2{text-align:center;font-size:clamp(2rem,4.2vw,3.8rem);padding-inline:var(--pad)}
+.cc-about .ccab-value-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.cc-about .ccab-value-list li{padding:var(--pad);text-align:center;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.cc-about .ccab-value-list li:last-child{border:0}
+.cc-about .ccab-shape{height:320px;display:grid;place-items:center}
+.cc-about .ccab-seal{position:relative;width:min(100%,290px);aspect-ratio:1;display:grid;place-items:center}
+.cc-about .ccab-seal>.ccab-ph{width:68%}
+.cc-about .ccab-shape .ccab-arch{width:min(76%,230px)}
+.cc-about .ccab-shape .ccab-pill{max-width:290px}
+.cc-about .ccab-shape .ccab-bowl{max-width:290px}
+.cc-about .ccab-value-list h3{font-size:clamp(1.25rem,1.8vw,1.7rem);margin-top:26px}
+.cc-about .ccab-value-list p{max-width:28ch;margin:10px auto 0}
+
+/* 05 Artist's Edit */
+.cc-about .ccab-edit{display:grid;grid-template-columns:1.1fr 1fr;border-top:1px solid var(--line)}
+.cc-about .ccab-edit-left{border-right:1px solid var(--line)}
+.cc-about .ccab-edit-title{padding:clamp(40px,5vw,80px) var(--pad) var(--pad);border-bottom:1px solid var(--line)}
+.cc-about .ccab-edit-title h2{font-size:clamp(2rem,4.4vw,4rem)}
+.cc-about .ccab-edit-title p{max-width:46ch;margin-top:20px}
+.cc-about .ccab-edit-left .ccab-bowl-wrap{padding:0 12% var(--pad)}
+.cc-about .ccab-edit-right{display:grid;place-items:center;padding:var(--pad)}
+.cc-about .ccab-portal{position:relative;width:min(100%,460px)}
+.cc-about .ccab-go{position:absolute;right:-2%;top:-3%;width:42%;aspect-ratio:1;background:var(--cream);display:grid;place-items:center;text-decoration:none}
+.cc-about .ccab-go .ccab-ring text{font-size:19px}
+.cc-about .ccab-go b{width:48%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%;display:grid;place-items:center;font:400 clamp(1.4rem,2.6vw,2.4rem) var(--sans);transition:.2s}
+.cc-about .ccab-go:hover b{background:var(--clay);color:var(--gallery)}
+
+/* 06 closing */
+.cc-about .ccab-closing{display:grid;grid-template-columns:1fr 2fr 1fr;border-top:1px solid var(--line)}
+.cc-about .ccab-closing>div{display:grid;place-items:center;align-content:center;text-align:center;padding:clamp(48px,6vw,96px) var(--pad)}
+.cc-about .ccab-closing>div+div{border-left:1px solid var(--line)}
+.cc-about .ccab-closing .ccab-mark{width:min(100%,230px)}
+.cc-about .ccab-closing h2{font-size:clamp(1.9rem,3.6vw,3.3rem);max-width:13em}
+.cc-about .ccab-closing .ccab-bn{font-size:2.4rem;color:var(--forest);margin-top:18px}
+.cc-about .ccab-closing .ccab-tag{color:var(--about-accent-text);font-weight:600}
+
+
+/* motion: headline lines rise, shapes grow in as you scroll */
+.cc-about .ccab-line{display:block;overflow:hidden;padding-bottom:.04em}
+.cc-about .ccab-line>span{display:block}
+.cc-about.cc-about-js .ccab-rise .ccab-line>span{transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cc-about.cc-about-js .ccab-rise.ccab-seen .ccab-line>span{transform:none}
+.cc-about.cc-about-js .ccab-rise .ccab-line:nth-child(2)>span{transition-delay:.12s}
+.cc-about.cc-about-js .ccab-rise .ccab-line:nth-child(3)>span{transition-delay:.24s}
+.cc-about.cc-about-js .ccab-grow{opacity:0;scale:.82;transition:opacity .7s,scale .8s cubic-bezier(.2,.7,.2,1)}
+.cc-about.cc-about-js .ccab-grow.ccab-seen{opacity:1;scale:1}
+
+@media (max-width:1000px){
+.cc-about .ccab-hero{grid-template-columns:1fr 1fr}
+.cc-about .ccab-hero>.ccab-hero-mid{grid-column:1/-1;order:-1}
+.cc-about .ccab-value-list{grid-template-columns:1fr 1fr}
+.cc-about .ccab-value-list li{border-bottom:1px solid var(--line)}
+.cc-about .ccab-edit,.cc-about .ccab-closing{grid-template-columns:1fr}
+.cc-about .ccab-edit-left{border:0}
+.cc-about .ccab-closing>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:700px){
+  .cc-about{border:0}
+
+.cc-about .ccab-hero-bottom{grid-template-columns:48px 1fr}
+.cc-about .ccab-intro{grid-column:1/-1}
+.cc-about .ccab-hero-left .ccab-top{min-height:260px}
+.cc-about .ccab-hero-right .ccab-half-left{min-height:0}
+.cc-about .ccab-ppp>header,.cc-about .ccab-ppp-grid,.cc-about .ccab-ppp-caption{grid-template-columns:1fr}
+.cc-about .ccab-ppp>header h2{border:0;text-align:left;padding-top:0}
+.cc-about .ccab-ppp-big{grid-row:auto;border:0;margin:0;padding:var(--pad) 18% var(--pad) 0}
+.cc-about .ccab-ppp-caption{grid-column:1}
+.cc-about .ccab-ppp-caption h3{border:0}
+.cc-about .ccab-orbit .ccab-ring text{font-size:17px}
+.cc-about .ccab-value-list{grid-template-columns:1fr}
+.cc-about .ccab-value-list li{border-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+
+  .cc-about *{animation:none!important;transition:none!important}
+}
+
+body[data-page="about"] #main{background:var(--color-cream);color:var(--text-primary)}
+:root[data-theme="dark"] body[data-page="about"] #main{background:var(--surface-page)}
+:root[data-theme="dark"] .cc-about{--cream:var(--surface-page);--about-accent-text:var(--color-warm-beige)}
+:root[data-theme="dark"] .cc-about .ccab-closing .ccab-bn{color:var(--color-warm-beige)}
+.cc-about .ccab-ph{--t:var(--color-graphite)}
+.cc-about .ccab-ph.ccab-forest,.cc-about .ccab-ph.ccab-clay,.cc-about .ccab-ph.ccab-sage{--t:var(--color-gallery-white)}
+.cc-about .ccab-ph img{max-width:none}
+.cc-about .ccab-dots button{width:44px;height:44px}
+.cc-about .ccab-line>span{overflow-wrap:normal}
+.cc-about .ccab-title h1{max-width:100%}
+@media(max-width:700px){.cc-about .ccab-title h1{font-size:clamp(2rem,9vw,2.6rem)}.cc-about .ccab-edit-title h2{font-size:clamp(1.8rem,7.6vw,2rem)}.cc-about .ccab-hero-left .ccab-circle::after{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.cc-about.cc-about-js .ccab-rise .ccab-line>span{transform:none}.cc-about.cc-about-js .ccab-grow{opacity:1;scale:1}}
+
+/* The original story badge now belongs to the second section's normal flow. */
+.cc-about .ccab-story-badge{width:clamp(145.6px,12.6vw,190.4px);margin:0 auto clamp(24px,3vw,44px);--b:var(--clay)}
+.cc-about #t2{scroll-margin-top:calc(var(--ccab-opening-top,82px) + 18px)}
+/* Fit desktop mosaic to the opening viewport, preserving the original tracks.
+   Touch and narrow screens retain natural flow. */
+@media (min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero{height:calc(100svh - var(--ccab-opening-top,82px));min-height:440px;grid-template-rows:minmax(0,1fr);padding-block:clamp(14px,2.8vh,32px) 0}
+ .cc-about .ccab-hero>div{min-height:0}
+ .cc-about .ccab-hero-left .ccab-top{min-height:0;flex:1 1 0}
+ .cc-about .ccab-hero-left>.ccab-cell:last-child{flex:none}
+ .cc-about .ccab-quote{padding:clamp(12px,2.5vh,28px) calc(var(--pad)*.7);font-size:clamp(1rem,min(1.3vw,2.5vh),1.3rem)}
+ .cc-about .ccab-title{min-height:0;padding:clamp(12px,2.5vh,32px) var(--pad)}
+ .cc-about .ccab-title h1{font-size:clamp(2.2rem,min(6.2vw,12.8vh),5.8rem)}
+ .cc-about .ccab-hero-bottom{flex:none}
+ .cc-about .ccab-intro{padding:clamp(12px,2vh,28px) calc(var(--pad)*.8);font-size:clamp(.84rem,2.1vh,.95rem);line-height:1.55}
+ .cc-about .ccab-intro .ccab-duo{margin-bottom:clamp(5px,1.2vh,14px)}
+ .cc-about .ccab-hero-right .ccab-half-left{min-height:0}
+}
+
+/* Full bleed is exclusive to the opening mosaic. Keep the approved width
+   of section 02 and all later sections, including their original side framing. */
+.cc-about>section:not(.ccab-hero){width:calc(100% - 2px);max-width:1438px;margin-inline:auto}
+.cc-about .ccab-hero-left>.ccab-cell{border-left:0;margin-left:0}
+.cc-about .ccab-hero-left .ccab-half-right,.cc-about .ccab-hero-left .ccab-dome{border-left:0}
+.cc-about .ccab-hero-left>.ccab-cell:last-child,.cc-about .ccab-hero-left .ccab-dome,.cc-about .ccab-hero-bottom>.ccab-cell{border-bottom:0}
+.cc-about .ccab-hero-right{border-right:0;border-bottom:0}
+.cc-about .ccab-hero-right .ccab-half-left{border-right:0;border-bottom:0}
+@media(max-width:1000px){
+ .cc-about .ccab-hero-mid>.ccab-title,.cc-about .ccab-hero-bottom>.ccab-cell:first-child{border-left:0;margin-left:0}
+ .cc-about .ccab-hero-bottom>.ccab-cell{border-bottom:1px solid var(--line)}
+ .cc-about .ccab-hero-mid>.ccab-title,.cc-about .ccab-hero-bottom>.ccab-cell:last-child{border-right:0}
+ .cc-about .ccab-ppp>header{grid-template-columns:1fr;gap:8px}
+ .cc-about .ccab-ppp>header h2{font-size:clamp(1.65rem,5.5vw,3.5rem)}
+}
+@media(max-width:700px){
+ .cc-about>section:not(.ccab-hero){width:100%}
+ .cc-about .ccab-hero-bottom>.ccab-intro{border-left:0;margin-left:0}
+ .cc-about .ccab-ppp>header h2{font-size:clamp(1.4rem,6.2vw,2.3rem);text-align:left}
+ .cc-about .ccab-ppp-big{padding-top:clamp(12px,1.5vw,22px)}
+}
+@media(max-width:350px){
+ .cc-about .ccab-ppp>header h2{grid-template-columns:1fr;gap:0;font-size:2rem}
+}
+
+/* Owner's IMG_2350 composition: desktop-only free placement on the fitted
+   opening stage. The original DOM, placeholder IDs, artwork reveals and
+   semantic reading order remain intact. Touch and small screens retain grid. */
+@media (min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero{position:relative;container-type:size;display:block;padding:0;isolation:isolate}
+ .cc-about .ccab-hero>div,.cc-about .ccab-hero .ccab-top,.cc-about .ccab-hero-left>.ccab-cell:last-child,.cc-about .ccab-hero-bottom,.cc-about .ccab-bowl-cell{display:contents}
+ .cc-about .ccab-hero .ccab-cell{margin:0;border:0}
+ .cc-about .ccab-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:
+   linear-gradient(var(--line),var(--line)) 29% 3%/1px 59% no-repeat,
+   linear-gradient(var(--line),var(--line)) 82% 3%/1px 59% no-repeat,
+   linear-gradient(var(--line),var(--line)) 61.7% 62%/53% 1px no-repeat,
+   linear-gradient(var(--line),var(--line)) 35% bottom/1px 38% no-repeat,
+   linear-gradient(var(--line),var(--line)) 56.5% bottom/1px 38% no-repeat,
+   linear-gradient(var(--line),var(--line)) 0 3%/100% 1px no-repeat}
+ .cc-about .ccab-hero [data-about-art]{position:absolute;min-height:0;margin:0}
+ /* Owner geometry: 1900 x 797.5 measured reference hero; physical screen centre coordinates mapped to section-relative anchors. */
+ .cc-about .ccab-hero .ccab-hero-left [data-about-art="art-01"]{left:0;top:2.70%;width:15%;height:77.743%;border-left:0}
+ .cc-about .ccab-hero .ccab-hero-left [data-about-art="art-02"]{left:13.1579%;right:auto;top:1.5723%;width:min(10.5263cqw,25.1572cqh);height:auto;aspect-ratio:1;z-index:2}
+ .cc-about .ccab-hero [data-about-art="art-03"]{left:8.1579%;bottom:0;width:min(23.6842cqw,56.6038cqh);height:auto;aspect-ratio:45/22;border-bottom:0;border-left:1px solid var(--line)}
+ .cc-about .ccab-hero [data-about-art="art-04"]{left:36.3%;top:62%;width:min(19.7vw,48cqh);height:auto;aspect-ratio:2/1}
+ .cc-about .ccab-hero [data-about-art="art-05"]{right:0;top:0;width:18.1579%;height:99.6865%;border-right:0;border-bottom:0}
+ .cc-about .ccab-hero .ccab-title{position:absolute;left:31.4%;top:11.5%;width:43%;height:auto;padding:0;align-items:flex-start}
+ .cc-about .ccab-hero .ccab-title h1{width:100%;font-size:clamp(2rem,min(6.2vw,12.8cqh),5.8rem)}
+ .cc-about .ccab-hero .ccab-quote{position:absolute;left:15.7%;top:54%;width:12.8%;padding:0;font-size:clamp(.82rem,min(1.3vw,2.8cqh),1.3rem);line-height:1.32;z-index:3}
+ .cc-about .ccab-hero .ccab-quote small{margin-top:clamp(4px,1cqh,10px);font-size:clamp(.65rem,1.8cqh,.8rem)}
+ .cc-about .ccab-hero .ccab-vert{position:absolute;left:32.4%;top:65.5%;width:2.6%;height:32%;padding:0}
+ .cc-about .ccab-hero .ccab-vert span{font-size:clamp(.62rem,2cqh,.78rem)}
+ .cc-about .ccab-hero .ccab-intro{position:absolute;left:58.1%;top:69%;width:25.5%;padding:0;font-size:clamp(.78rem,min(1.05vw,2.4cqh),.95rem);line-height:1.5;z-index:3}
+ .cc-about .ccab-hero .ccab-intro .ccab-duo{display:flex;margin-bottom:clamp(5px,1.5cqh,14px)}
+ .cc-about .ccab-hero .ccab-hero-right .ccab-badge{left:78%;top:5.7%;width:clamp(86.4px,7.2vw,115.2px);z-index:4}
+}
+
+
+/* Local owner review IMG_2352/2353: lift section 03 into the unused
+   trailing whitespace, retaining the story text and badge geometry. */
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about>section.ccab-ppp{width:100%;max-width:none;margin-top:calc(-1 * clamp(64px,8.1vw,128px));position:relative}
+ .cc-about .ccab-ppp>header{align-items:start;padding-inline:clamp(26px,5.6vw,90px);padding-bottom:clamp(12px,1.5vw,22px)}
+ .cc-about .ccab-ppp>header p{align-self:start;font-size:1.2rem;padding:clamp(30px,4.2vw,66px) 0 0}
+ .cc-about .ccab-ppp-big{margin-left:0}
+}
+@media(max-width:1000px),(hover:none),(pointer:coarse){
+ .cc-about .ccab-ppp>header p{font-size:1.2rem;padding-bottom:0}
+}
+/* Section 04: stable replaceable geometric art slots. Original ring
+   animation and grid are reused; only the fallback graphic is new. */
+.cc-about .ccab-values .ccab-value-person{position:absolute;inset:18%;width:64%;height:64%;fill:var(--color-gallery-white);pointer-events:none}
+.cc-about .ccab-values [data-about-art="value-01"]{--c:var(--color-press-green)}
+.cc-about .ccab-values [data-about-art="value-03"]{--c:var(--color-terracotta)}
+.cc-about .ccab-values [data-about-art="value-03"] .ccab-person-detail{stroke:var(--color-terracotta)}
+.cc-about .ccab-values .ccab-ph:has(.ccab-value-person)::after{display:none}
+.cc-about .ccab-values .ccab-ph:has(img) .ccab-value-person{display:none}
+.cc-about .ccab-values .ccab-pointed-arch,.cc-about .ccab-values .ccab-inverted-arch{width:min(76%,230px);aspect-ratio:4/5}
+.cc-about .ccab-values .ccab-pointed-arch{clip-path:polygon(0 100%,0 46%,1% 40%,3% 34%,6% 28%,10% 23%,15% 18%,21% 13.5%,28% 9.4%,35% 5.8%,43% 2.5%,50% 0,57% 2.5%,65% 5.8%,72% 9.4%,79% 13.5%,85% 18%,90% 23%,94% 28%,97% 34%,99% 40%,100% 46%,100% 100%)}
+.cc-about .ccab-values .ccab-inverted-arch{border-radius:0 0 50% 50% / 0 0 40% 40%}
+
+/* IMG_2356–2358: desktop spacing only; keep the approved mobile flow. */
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-statement{padding-bottom:180px}
+ .cc-about>section.ccab-ppp{margin-top:0}
+ .cc-about .ccab-ppp-grid{grid-template-rows:max-content 1fr}
+ .cc-about .ccab-ppp-big .ccab-ph{aspect-ratio:1/1.55}
+}
+@media(min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero .ccab-quote{left:13.3%;top:60%}
+}
+
+/* Measurement labels are overlays, never layout inputs. Original pseudo
+   content retains the approved intrinsic sizing without visible old numbers. */
+.cc-about .ccab-ph[data-rendered-label]::before{content:attr(data-label);visibility:hidden;white-space:pre-line;font-size:.76rem;line-height:1.5;font-weight:500;padding:8px 12px;pointer-events:none}
+.cc-about .ccab-hero-left .ccab-circle[data-rendered-label]::before{padding:0;white-space:nowrap}
+.cc-about .ccab-ph[data-rendered-label]::after{content:attr(data-rendered-label);position:absolute;inset:0;display:grid;place-content:center;white-space:pre-line;pointer-events:none}
+.cc-about .ccab-values .ccab-ph[data-rendered-label]:has(.ccab-value-person)::before{display:none}
+.cc-about .ccab-values .ccab-ph[data-rendered-label]:has(.ccab-value-person)::after{display:grid;place-content:end center;inset:0 0 6%;padding:0;line-height:1.18}
+.cc-about .ccab-ph[data-rendered-label]:has(img)::before,.cc-about .ccab-ph[data-rendered-label]:has(img)::after{display:none}
+.cc-about .ccab-hero{position:relative}
+.cc-about .ccab-hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);z-index:5;pointer-events:none}
+
+.cc-about .ccab-hero-left .ccab-circle[data-compact-art-label]::after{font-size:var(--ccab-label-size);line-height:1.2;padding:0}

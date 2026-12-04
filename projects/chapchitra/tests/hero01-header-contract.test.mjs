@@ -91,9 +91,9 @@ test('single SVG diagonal is the entire paper panel, navbar seam is removed, her
  assert.match(browser,/snapshot\.ctaLeftAligned/);
 });
  
-test('Original static navbar SVG remains visible on hover',()=>{
+test('Native C08 navbar hover restores original static SVG after completion',()=>{
  assert.doesNotMatch(app,/c08-navbar-animation|logo-player\.mjs|mountC08\(\{navbar/);
- assert.match(browser,/static navbar SVG stays visible/);
+ assert.match(browser,/static navbar SVG stays visible after hover completion/);
  assert.match(css,/:not\(\[data-hero01-mode="special"\]\)/);
 });
 test('visual evidence waits for real full logo decode and completed C02 cover/reveal before Shop screenshot',()=>{
@@ -136,7 +136,9 @@ test('Hero01 paper and full logo remain painted through scroll-linked retraction
  assert.doesNotMatch(css,/#hero \.hero01-full-logo\{transition:opacity/);
  assert.match(app,/paperPanel\.style\.transform='translate3d/);
  assert.match(app,/hero01Retraction\(\{/);
- assert.match(css,/#hero:has\(\.hero-cover:not\(\[hidden\]\)\)\{overflow:visible\}/);
+ assert.match(css,/#hero:has\(\.hero-cover:not\(\[hidden\]\)\)\{overflow:clip\}/);
+ assert.match(app,/paperPanel\.toggleAttribute/);
+ assert.match(css,/\.hero01-paper-panel\[data-retraction-complete\]\{visibility:hidden;pointer-events:none\}/);
  assert.match(app,/heroIdentity\.inert=!special/);
  assert.match(browser,/paperAtTop/);
  assert.match(browser,/logoAtTop/);

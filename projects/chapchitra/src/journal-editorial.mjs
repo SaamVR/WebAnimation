@@ -1,0 +1,40 @@
+import {imageSlot,articleBody,resolveArticle} from './journal-content-render.mjs';
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const categories=[['Fashion & Style','fashion'],['Art & Culture','art'],['People & Places','people'],['The Print Studio','process']];
+const categoryKey=a=>categories.find(c=>c[0]===a.category)?.[1]||'art';
+const url=a=>a.route;
+const words=s=>'<span class="je-words" aria-hidden="true">'+s.split(' ').filter(Boolean).map(w=>'<span class="je-word">'+esc(w)+'</span>').join(' ')+'</span>';
+const title=(a,tag='h3')=>'<'+tag+'><a href="'+url(a)+'" aria-label="'+esc(a.title)+'">'+words(a.title)+'</a></'+tag+'>';
+const art=(a)=>imageSlot(a.slots.find(x=>x.id===a.featuredImageId),{preview:true});
+const story=(a,i,draw,kind='')=>'<article class="je-story '+kind+'" data-je-scene data-je-category="'+categoryKey(a)+'"><a class="je-art-link" href="'+url(a)+'" aria-label="'+esc(a.title)+'">'+art(a)+'</a><p class="je-kicker">'+esc(a.eyebrow)+'</p>'+title(a)+'<p class="je-teaser">'+esc(a.teaser)+'</p></article>';
+const note='<p class="je-preview-note">Editorial preview · Final artwork pending. Not published reporting.</p>';
+const featured=(a,i,draw)=>'<p class="je-kicker">ARTICLE OF THE WEEK</p><a class="je-art-link" href="'+url(a)+'" aria-label="'+esc(a.title)+'">'+art(a)+'</a>'+title(a,'h2')+'<p class="je-teaser">'+esc(a.teaser)+'</p><a class="je-read" href="'+url(a)+'">Read the article ↗</a>';
+export function journalEditorial(items,draw){return '<div class="je-paper"><div class="je-inner"><header class="je-masthead"><h1>The Journal</h1></header>'+
+ '<nav class="je-categories" aria-label="Journal categories">'+categories.map(([label,key])=>'<button type="button" data-je-filter="'+key+'" aria-pressed="false">'+esc(label)+'</button>').join('')+'</nav>'+
+ '<section class="je-front" aria-label="Journal front page">'+
+ '<section class="je-feature" id="journalSpotlight" aria-label="Featured story"><div id="journalFeatured" data-je-scene>'+featured(items[0],0,draw)+'</div><div class="je-feature-controls"><button id="journalPrevious" type="button" aria-label="Previous featured article">←</button><span id="journalIndex" aria-live="polite">01 / '+String(items.length).padStart(2,'0')+'</span><button id="journalNext" type="button" aria-label="Next featured article">→</button></div></section>'+
+ '<aside class="je-support" aria-label="Supporting stories">'+story(items[1],1,draw,'je-support-tall')+story(items[3],3,draw,'je-support-small')+'</aside>'+
+ '<aside class="je-notes" aria-label="Studio Notes"><h2>Studio Notes</h2>'+[2,4,0].map(i=>'<article data-je-scene><p class="je-kicker">'+esc(items[i].eyebrow)+'</p>'+title(items[i])+'<p class="je-teaser">'+esc(items[i].teaser)+'</p></article>').join('')+'</aside></section>'+
+ '<section id="journalStories" class="je-more"><header class="je-rule-heading"><h2>More from the Journal</h2><button type="button" data-je-filter="all" aria-pressed="true">All stories</button></header><div class="je-index">'+items.map((a,i)=>story(a,i,draw,'je-index-'+i)).join('')+'</div></section>'+note+'</div></div>'}
+export function articleEditorial(items,draw,slug){const a=resolveArticle(items,slug);if(!a)return '<div class="je-paper"><div class="je-inner"><h1>Story unavailable</h1><p>The requested article does not exist.</p><a class="je-read" href="/journal/">← Return to the Journal</a></div></div>';return '<div class="je-paper je-article je-v1" data-title-side="'+a.titleSide+'"><div class="je-inner"><article aria-label="'+esc(a.title)+'"><div class="je-article-opening" data-je-scene><div class="je-article-heading"><p class="je-kicker">'+esc(a.category)+'</p><h1 aria-label="'+esc(a.title)+'">'+words(a.title)+'</h1><p class="je-v1-subtitle">'+esc(a.subtitle)+'</p><p class="je-lead">'+esc(a.teaser)+'</p><div class="je-edition"><span>'+a.readMinutes+' MIN READ</span><a class="je-article-return" href="/journal/">← The Journal</a></div></div>'+imageSlot(a.slots.find(x=>x.id===a.featuredImageId))+'</div>'+articleBody(a,words)+'</article><section class="je-more"><header class="je-rule-heading"><h2>More from the Journal</h2></header><div class="je-index">'+items.filter(x=>x!==a).map(x=>story(x,items.indexOf(x),draw)).join('')+'</div></section>'+note+'</div></div>'}
+const clamp=x=>Math.max(0,Math.min(1,x));
+export function editorialProgress(top,height,viewport){return clamp((viewport*.96-top)/Math.min(viewport*.6,Math.max(160,height*.8)))}
+export function editorialPhase(p,delay=0,end=.88){const t=clamp((p-delay)/(end-delay));return t*t*(3-2*t)}
+export function mountJournalEditorial(doc,view,items,draw){
+ const root=doc.querySelector('.je-paper');if(!root)return;
+ const media=view.matchMedia('(prefers-reduced-motion: reduce)');let scenes=[],raf=0,disposed=false,index=0;const controller=new AbortController(),{signal}=controller;
+ const feature=root.querySelector('#journalFeatured');
+ function scan(){scenes=[...root.querySelectorAll('[data-je-scene]')].filter(n=>!n.hidden).map((node,i)=>({node,i,words:[...node.querySelectorAll('.je-word')],images:[...node.querySelectorAll('[data-je-image]')]}))}
+ function paint(){raf=0;if(disposed)return;const vh=view.innerHeight;const reads=scenes.map(scene=>{const r=scene.node.getBoundingClientRect();return {scene,p:media.matches||scene.node.closest('.je-front,.je-article-opening')||scene.node.contains(doc.activeElement)?1:editorialProgress(r.top,r.height,vh)}});for(const {scene,p} of reads){const {node,i,words,images}=scene;const dir=i%2?1:-1;node.style.setProperty('--je-dir',dir);node.dataset.jeProgress=p.toFixed(3);for(const [j,img] of images.entries())img.style.setProperty('--je-image',editorialPhase(p,j*.09,.78+j*.08).toFixed(4));for(const [j,word] of words.entries()){const delay=.12+Math.min(.38,j*.075);word.style.setProperty('--je-word',editorialPhase(p,delay,1).toFixed(4));word.style.setProperty('--je-tilt',j%2?-1:1)}node.dataset.jeSettled=String(p>=.999)}}
+ function schedule(){if(!raf&&!disposed)raf=view.requestAnimationFrame(paint)}
+ function refresh(){if(!feature)return;feature.innerHTML=featured(items[index],index,draw);root.querySelector('#journalIndex').textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');scan();schedule()}
+ root.querySelector('#journalPrevious')?.addEventListener('click',()=>{index=(index+items.length-1)%items.length;refresh()},{signal});
+ root.querySelector('#journalNext')?.addEventListener('click',()=>{index=(index+1)%items.length;refresh()},{signal});
+ const filters=[...root.querySelectorAll('[data-je-filter]')];let filter='all';
+ for(const button of filters)button.addEventListener('click',()=>{const key=button.dataset.jeFilter;filter=key===filter?'all':key;for(const f of filters)f.setAttribute('aria-pressed',String(f.dataset.jeFilter===filter));for(const card of root.querySelectorAll('.je-index [data-je-category]'))card.hidden=filter!=='all'&&card.dataset.jeCategory!==filter;scan();schedule();root.querySelector('#journalStories')?.scrollIntoView({block:'start',behavior:media.matches?'instant':'smooth'})},{signal});
+ const header=doc.querySelector('#siteHeader');
+ function measureNavbar(){if(header){const h=header.offsetHeight;if(h>0)root.style.setProperty('--je-navbar-height',h+'px')}schedule()}
+ const observer=new ResizeObserver(measureNavbar);observer.observe(root);if(header)observer.observe(header);measureNavbar();scan();root.dataset.jeMotion='true';paint();
+ view.addEventListener('scroll',schedule,{passive:true,signal});view.addEventListener('resize',schedule,{passive:true,signal});root.addEventListener('focusin',schedule,{signal});root.addEventListener('focusout',schedule,{signal});media.addEventListener('change',schedule,{signal});function destroy(){if(disposed)return;disposed=true;controller.abort();if(raf)view.cancelAnimationFrame(raf);observer.disconnect()}
+ view.addEventListener('pagehide',e=>{if(!e.persisted)destroy()},{signal});view.addEventListener('pageshow',schedule,{signal});return destroy;
+}

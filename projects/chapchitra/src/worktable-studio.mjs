@@ -1,3 +1,6 @@
+import { mountWorktableWorkers } from './worktable-workers.mjs';
+import {readArtwork} from './purchase-artwork.mjs';
+import {ARTIST_CART_STORAGE_KEY,readArtistDemoBag} from './worktable-pricing.mjs';
 import { WORKTABLE_VIEWBOX, GARMENT_VARIANTS, createWorktableState, worktableReducer } from './worktable-stage.mjs';
 import { sketchButton } from './handdrawn-buttons.mjs';
 import { UPLOAD_ARTWORK_SVG } from './worktable-upload-icon.mjs';
@@ -52,10 +55,10 @@ const layers = [
 ];
 // Keep the immutable 39-file original source stack for provenance/QA.
 export const WORKTABLE_SOURCE_STACK=Object.freeze([ALL.backdrop,...layers.map(layer=>layer[0]),ALL.garment.regular,...ALL.workers]);
-// The interactive upload icon is now the owner's vector. Omit ONLY that old
-// raster layer when creating the 12 assembled previews: no double drawing.
+// The owner's vector upload icon and separate Lottie workers replace their raster layers.
+// Exclude all four old raster layers from assembled previews.
 export const WORKTABLE_UPLOAD_RASTER='Upload image notebook/Upload_image_notebook_upload_button_4.png';
-export const WORKTABLE_PREVIEW_STACK=Object.freeze(WORKTABLE_SOURCE_STACK.filter(path=>path!==WORKTABLE_UPLOAD_RASTER));
+export const WORKTABLE_PREVIEW_STACK=Object.freeze(WORKTABLE_SOURCE_STACK.filter(path=>path!==WORKTABLE_UPLOAD_RASTER&&!ALL.workers.includes(path)));
 // The on-demand atomic preview uses the same checksum-pinned original layers,
 // but has no baked garment: no previous white shirt can show through a new one.
 export const WORKTABLE_ATOMIC_BACKPLATE_STACK=Object.freeze(
@@ -118,7 +121,7 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
       </div>
       <div class="cc-worktable-upload-row">
         <div class="cc-worktable-upload-group">
-          <button type="button" id="worktableUploadArt" aria-label="Upload artwork from this device">Upload artwork</button>
+          ${sketchButton({label:'Upload artwork',variant:'long',tone:'forest',className:'cc-manual-art-button',attrs:'id="worktableUploadArt" aria-label="Upload artwork from this device"'})}
           <p id="worktableArtworkQuality" class="cc-worktable-quality" role="status" aria-live="polite" hidden></p>
           <details class="cc-worktable-print-tips">
             <summary>Print tips</summary>
@@ -131,7 +134,7 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
           </details>
         </div>
         <label class="cc-worktable-scale"><span class="cc-worktable-scale-label">Artwork size</span><span class="cc-worktable-scale-control"><input type="range" id="worktableArtScale" min="-50" max="100" step="1" value="0" disabled aria-label="Artwork size adjustment relative to selected A3 or A4 print area"><output id="worktableScaleOutput">0%</output></span><span id="worktableSizeGuidance" class="cc-worktable-size-guidance" aria-live="polite" hidden></span></label>
-        <div class="cc-worktable-secondary-actions"><button type="button" id="worktableResetArt" aria-label="Reset artwork position, size and rotation" disabled>Reset</button><button type="button" id="worktableRemoveArt" aria-label="Remove uploaded artwork" disabled>Remove</button></div>
+        <div class="cc-worktable-secondary-actions">${sketchButton({label:'Reset',tone:'beige',className:'cc-manual-art-button',attrs:'id="worktableResetArt" aria-label="Reset artwork position, size and rotation" disabled'})}${sketchButton({label:'Remove',tone:'terracotta',className:'cc-manual-art-button',attrs:'id="worktableRemoveArt" aria-label="Remove uploaded artwork" disabled'})}</div>
       </div>
     </section>
     <p class="cc-worktable-hint">Move, resize or rotate directly on the shirt.</p>
@@ -143,7 +146,7 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
           <p class="cc-worktable-price-note">Temporary BDT pricing · No checkout or payment</p>
         </div>
         <div class="cc-worktable-price-action">
-          <button type="button" id="worktableAddDemoBag">Add to demo bag</button>
+          ${sketchButton({label:'Add to demo bag',variant:'long',tone:'forest',className:'cc-manual-art-button',attrs:'id="worktableAddDemoBag"'})}
           <p id="worktableBagStatus" class="cc-worktable-bag-status" role="status" aria-live="polite"></p>
         </div>
       </div>
@@ -299,6 +302,25 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
   return img;
  };
  addImage(ALL.backdrop,'cc-worktable-desk');
+ // Desktop-only decor separation; original backdrop remains immutable.
+ const plantUnderlay=document.createElement('div');plantUnderlay.className='cc-worktable-desktop-plant-underlay';plantUnderlay.setAttribute('aria-hidden','true');
+ const plantCluster=document.createElement('div');plantCluster.className='cc-worktable-desktop-plant-cluster';plantCluster.setAttribute('aria-hidden','true');
+ stage.append(plantUnderlay,plantCluster);
+ // The desktop-only derived decor layers share the existing stage registration.
+ // Original source backdrop remains the sole tablet/phone artwork.
+ const finalDecor=[];
+ for(const [name,x,y,w,h] of [['decor-underlay',0,0,1536,864],['lamp',345,45,235,229],['brushes',1014,63,130,180],['tape',1330,0,142,112],['ruler',1016,501,304,176],['ink',1002,721,164,140]]){
+  const d=document.createElement('img');d.className='cc-worktable-desktop-decor';d.dataset.decor=name;d.setAttribute('aria-hidden','true');d.alt='';d.draggable=false;d.decoding='async';
+  d.style.left=percent(x,1536);d.style.top=percent(y,864);d.style.width=percent(w,1536);d.style.height=percent(h,864);
+  // Do not expose any relocated layer until the complete set has decoded.
+  stage.append(d);finalDecor.push(d);
+ }
+ const finalDecorMedia=window.matchMedia('(min-width:1367px) and (min-height:480px) and (hover:hover) and (pointer:fine)');
+ let finalDecorLoading=null,finalDecorDisposed=false;
+ const loadFinalDecor=()=>{if(finalDecorDisposed||!finalDecorMedia.matches||body.dataset.finalDecorReady==='true'||finalDecorLoading)return;finalDecorLoading=Promise.all(finalDecor.map(d=>{d.src='/assets/worktable-desktop-'+d.dataset.decor+'.webp';return d.decode()})).then(()=>{if(!finalDecorDisposed&&body.isConnected)body.dataset.finalDecorReady='true'}).catch(()=>{delete body.dataset.finalDecorReady}).finally(()=>{finalDecorLoading=null})};
+ finalDecorMedia.addEventListener('change',loadFinalDecor);
+ const disposeFinalDecor=()=>{finalDecorDisposed=true;finalDecorMedia.removeEventListener('change',loadFinalDecor)};
+
  const clickTargets=[];
  const interactiveImgs=[];
  const interactionImages=new Map();
@@ -412,7 +434,7 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
   button.textContent=icon;button.title=name;button.setAttribute('aria-label',name);
   button.setAttribute('aria-pressed','false');tools.append(button);toolButtons.set(mode,button);
  }
- for(const path of ALL.workers)addImage(path,'cc-worktable-worker');
+ const workers=mountWorktableWorkers(stage,ALL.workers.map(path=>manifest[path].bbox));
  for(const {path,group,value} of interactiveFiles)hitFor(path,group,value);
  // Only the illustrated plus/upload image is a hotspot. The notebook paper
  // remains decorative and never opens the file chooser.
@@ -420,9 +442,17 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
  // illustration. Its editorial hierarchy is presentation only: no second
  // selected-state store and no modifications to the worktable hit targets.
  const sideControl=(group,value)=>{
-  const b=document.createElement('button');b.type='button';b.dataset.group=group;b.dataset.value=value;
-  b.className='cc-worktable-choice';
+  const b=group==='color'?document.createElement('button'):(()=>{
+   const template=document.createElement('template');
+   template.innerHTML=sketchButton({label:labels[value]||value,variant:'compact',tone:group==='size'?'forest':'beige',className:'cc-worktable-choice cc-manual-choice'});
+   return template.content.firstElementChild;
+  })();
+  b.type='button';b.dataset.group=group;b.dataset.value=value;
+  b.classList.add('cc-worktable-choice');
   b.setAttribute('aria-pressed','false');
+  // Prevent native pointer focus only on the manual controls, not the stage.
+  b.addEventListener('pointerdown',()=>{if(b.contains(document.activeElement))document.activeElement.blur()},{passive:true});
+  b.addEventListener('mousedown',e=>{if(e.button===0)e.preventDefault()});
   if(group==='color'){
    // Swatches represent the calibrated FABRIC, not the unchanged illustrated
    // paint-pot pigment. The button's visible name is retained for every color.
@@ -430,22 +460,19 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
    const dot=document.createElement('span');dot.className='cc-worktable-swatch';dot.setAttribute('aria-hidden','true');
    const name=document.createElement('span');name.className='cc-worktable-choice-label';name.textContent=labels[value];
    b.append(dot,name);
-  }else{
-   b.textContent=labels[value]||value;
   }
   return b;
  };
- for(const [index,title,description,group,values] of [
-  ['01','Garment style','Choose your silhouette','garment',Object.keys(ALL.garment)],
-  ['02','Size','Find your fit','size',['S','M','L','XL','XXL']],
-  ['03','Fabric color','Pick your pigment','color',['black','white','red','yellow','blue','green']],
-  ['04','Print size','Relative print area','printSize',['A3','A4']],
+ for(const [title,description,group,values] of [
+  ['Garment style','Choose your silhouette','garment',Object.keys(ALL.garment)],
+  ['Size','Find your fit','size',['S','M','L','XL','XXL']],
+  ['Fabric color','Pick your pigment','color',['black','white','red','yellow','blue','green']],
+  ['Print size','Relative print area','printSize',['A3','A4']],
  ]){
   const field=document.createElement('fieldset');field.className='cc-worktable-field';
   const legend=document.createElement('legend');legend.className='cc-worktable-field-heading';
-  const ordinal=document.createElement('span');ordinal.className='cc-worktable-field-index';ordinal.textContent=index+' ';
   const heading=document.createElement('span');heading.className='cc-worktable-field-title';heading.textContent=title;
-  legend.append(ordinal,heading);
+  legend.append(heading);
   const descriptionNode=document.createElement('p');descriptionNode.className='cc-worktable-field-note';
   descriptionNode.textContent=description;
   const buttons=document.createElement('div');buttons.className='cc-worktable-choice-row';buttons.dataset.controlGroup=group;
@@ -505,12 +532,29 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
    priceBreakdownTotal.textContent=formatArtistBDT(amount.total);
    return amount;
   };
-  addDemoBag.addEventListener('click',()=>{
-   const config=buildArtistCustomization(selectionForPricing());
-   root.querySelector('#worktableBagStatus').textContent='Adding to demo bag…';
-   root.dispatchEvent(new CustomEvent('chapchitra:artist-demo-add',{
-    bubbles:true,detail:{selection:config}
-   }));
+  addDemoBag.addEventListener('click',async()=>{
+   if(addDemoBag.disabled)return;addDemoBag.disabled=true;
+   const status=root.querySelector('#worktableBagStatus');
+   try{
+    const config=buildArtistCustomization(selectionForPricing());saveActiveSide();
+    status.textContent='Preparing browser-local garment previews…';
+    const records={front:loadSide(sideRecords,'front'),back:loadSide(sideRecords,'back')},artwork={};await ensureBackManifest();
+    for(const side of ['front','back']){
+     const r=records[side],source=await colorized(config.garment,config.color,0,side),box=sourceInfo(source.dataset.assetPath).stageBox;
+     const canvas=document.createElement('canvas');canvas.width=300;canvas.height=Math.max(1,Math.round(300*box[3]/box[2]));
+     const ctx=canvas.getContext('2d');ctx.drawImage(source,0,0,canvas.width,canvas.height);
+     let original=null;
+     if(r.url&&r.bitmap){
+      const g=placementGeometry({garment:config.garment,preset:r.preset,imageWidth:r.bitmap.naturalWidth,imageHeight:r.bitmap.naturalHeight,adjustment:r.editor.adjustment,dx:r.editor.x,dy:r.editor.y,rotation:r.editor.rotation,frameX:r.editor.frameX,frameY:r.editor.frameY});
+      ctx.save();ctx.scale(canvas.width/box[2],canvas.height/box[3]);ctx.translate(g.centerX-box[0],g.centerY-box[1]);ctx.rotate(g.rotation*Math.PI/180);ctx.drawImage(r.bitmap,-g.width/2,-g.height/2,g.width,g.height);ctx.restore();
+      original=await(await fetch(r.url)).blob();
+     }
+     const preview=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.82));if(!preview)throw Error('Could not prepare preview');
+     artwork[side]={original,preview,editor:{...r.editor},preset:r.preset};
+    }
+    root.dispatchEvent(new CustomEvent('chapchitra:artist-demo-add',{bubbles:true,detail:{selection:config,artwork}}));
+   }catch(error){status.textContent='Not saved: '+String(error?.message||error).slice(0,120)}
+   finally{addDemoBag.disabled=false}
   });
   syncPricing();
  // Paper reference and uploaded-image transform are separate stage layers.
@@ -691,10 +735,7 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
  const composeAtomicPreview=async(colored,index)=>{
   const info=manifest.__initialScene;
   if(!info.backplateVariants?.[index])throw new Error('Atomic worktable background unavailable');
-  const [backplate,...workerImgs]=await Promise.all([
-   loadVariant({variants:info.backplateVariants},index),
-   ...ALL.workers.map(path=>loadVariant(sourceInfo(path),index)),
-  ]);
+  const backplate=await loadVariant({variants:info.backplateVariants},index);
   const canvas=document.createElement('canvas');
   canvas.width=backplate.naturalWidth;canvas.height=backplate.naturalHeight;
   canvas.className='cc-worktable-layer cc-worktable-preview';
@@ -719,7 +760,7 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
    ctx.drawImage(img,left,top);
   };
   place(colored,colored.dataset.assetPath||ALL.garment[colored.dataset.garment]);
-  ALL.workers.forEach((path,i)=>place(workerImgs[i],path));
+  // All workers remain separate SVG actors, including during atomic previews.
   return canvas;
  };
  const queueGarmentVisual=()=>{
@@ -891,26 +932,33 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
  // Keep upload available as an accessible 44px touch target even when
  // the illustrated stage hotspots are too small on narrow screens.
  uploadButton.addEventListener('click',()=>file.click());
+ let uploadRevision=0,placedRevision=0;
  file.addEventListener('change',async()=>{
   const fileObj=file.files?.[0];if(!fileObj)return;
   if(!['image/png','image/jpeg','image/webp'].includes(fileObj.type)){
    announce('Please choose a PNG, JPEG, or WebP design. SVG is not supported for security.');file.value='';return;
   }
   if(fileObj.size>10*1024*1024){announce('Artwork must be 10 MB or smaller.');file.value='';return}
+  const revision=++uploadRevision;
   const next=URL.createObjectURL(fileObj);
   try{
    const img=new Image();img.src=next;await img.decode();
    if(img.naturalWidth<1||img.naturalHeight<1||img.naturalWidth>8192||img.naturalHeight>8192)throw Error('Unsupported image dimensions');
-   clearArtURL();artURL=next;artBitmap=img;
+   if(revision!==uploadRevision||!body.isConnected){URL.revokeObjectURL(next);return}
+   clearArtURL();artURL=next;artBitmap=img;placedRevision=revision;
    editor.x=editor.y=0;editor.adjustment=0;editor.rotation=0;editor.selected=false;editor.mode='move';
    // The selected A4 frame location is independent from newly uploaded artwork.
    scale.value='0';scaleOut.textContent='0%';scale.disabled=false;remove.disabled=false;reset.disabled=false;
    // Precompute the new fitted bounds before showing the new source pixels.
        paintSelection();syncPricing();artImg.style.objectFit='contain';artImg.src=artURL;revealGuide();
+   // A decoded and painted garment image is the sole animation trigger.
+   void artImg.decode().then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))).then(()=>{
+    if(placedRevision===revision&&artURL===next&&artImg.naturalWidth&&print.getBoundingClientRect().width>0)workers.playSequence();
+   }).catch(()=>{});
    announce('Artwork loaded locally at 0% adjustment to the '+current.printSize+
     ' visual reference. Drag to position or use the signed resize slider.');
-  }catch{URL.revokeObjectURL(next);announce('The selected image could not be decoded.');}
-  file.value='';
+  }catch{URL.revokeObjectURL(next);if(revision===uploadRevision)announce('The selected image could not be decoded.');}
+  if(revision===uploadRevision)file.value='';
  });
  scale.addEventListener('input',()=>{
   editor.adjustment=Number(scale.value);
@@ -1113,7 +1161,21 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
  stage.addEventListener('transitionend',event=>{
   if(event.propertyName==='transform'&&mobileUI?.isMobile())printPosition();
  });
+ // Measure layout height, not the animated sticky header's transformed rect.
+ const viewportHeader=document.querySelector('#siteHeader');
+ let measuredHeader=0;
+ const fitWorktable=()=>{const h=viewportHeader?.offsetHeight||65;if(h!==measuredHeader){measuredHeader=h;body.style.setProperty('--cc-worktable-navbar-height',h+'px')}if(lastInfo&&!mobileUI?.isMobile())syncTransformTools(lastInfo)};
+ // The fit writes a layout custom property and transform-tool geometry. Keep
+ // those writes out of ResizeObserver delivery to prevent resize feedback.
+ let viewportFitFrame=0;
+ const scheduleViewportFit=()=>{if(!viewportFitFrame)viewportFitFrame=requestAnimationFrame(()=>{viewportFitFrame=0;fitWorktable()})};
+ const cancelViewportFit=()=>{if(viewportFitFrame)cancelAnimationFrame(viewportFitFrame);viewportFitFrame=0};
+ const viewportObserver=new ResizeObserver(scheduleViewportFit);
+ if(viewportHeader)viewportObserver.observe(viewportHeader);
+ viewportObserver.observe(stage);fitWorktable();
  const unload=()=>{
+  workers.destroy();
+  disposeFinalDecor();viewportObserver.disconnect();cancelViewportFit();
   if(placementFeedbackTimer!==null)clearTimeout(placementFeedbackTimer);
   if(guideTimer!==null)clearTimeout(guideTimer);
   document.removeEventListener('pointerdown',onOutsidePointer,true);
@@ -1188,16 +1250,33 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
  }
  // First paint and existing input listeners win over optional fine-layer
  // network/decodes. A bounded idle timeout avoids starving iOS Safari.
- const startHydration=()=>{if(body.isConnected)void hydrate()};
+ const restoreCartEdit=async()=>{
+  const id=new URLSearchParams(location.search).get('edit');if(!id)return;
+  let row;try{row=readArtistDemoBag(JSON.parse(sessionStorage.getItem(ARTIST_CART_STORAGE_KEY)||'[]')).find(r=>r.id===id)}catch{}
+  if(!row){announce('Customization is not in this browser session.');return}
+  try{
+   const saved=await readArtwork(id),s=row.selection;
+   if((s.front.hasArtwork&&!saved?.front?.original)||(s.back.hasArtwork&&!saved?.back?.original)){announce('Saved artwork has expired or is unavailable. Re-upload before updating this customization.');return}
+   for(const group of ['garment','size','color'])current=worktableReducer(current,{type:'select',group,value:s[group]});
+   for(const side of ['front','back']){
+    const a=saved?.[side],r=s[side],e={...r.editor,...a?.editor,selected:false,mode:'move'},preset=r.preset;
+    let url=null,bitmap=null;if(a?.original instanceof Blob){url=URL.createObjectURL(a.original);bitmap=new Image();bitmap.src=url;try{await bitmap.decode()}catch(error){URL.revokeObjectURL(url);throw error}}
+    storeSide(sideRecords,side,{url,bitmap,preset,editor:e});
+   }
+   restoreActiveSide();await queueGarmentVisual();syncPricing();addDemoBag.querySelectorAll('.cc-sketch-label,.cc-sketch-label-ink').forEach(n=>n.textContent='UPDATE CUSTOMIZATION');announce('Saved customization restored. Artwork stays on this browser.');
+  }catch(error){announce('Could not restore customization: '+String(error?.message||error).slice(0,100))}
+ };
+ const startHydration=()=>{if(body.isConnected){loadFinalDecor();void hydrate().then(restoreCartEdit)}};
  if(typeof window.requestIdleCallback==='function')
   window.requestIdleCallback(startHydration,{timeout:250});
  else setTimeout(startHydration,60);
  return {getState:()=>({...current,view}),getPricing:()=>calculateArtistPrice(selectionForPricing()),getOrderData:()=>buildArtistCustomization(selectionForPricing()),getPlacement:()=>({...editor,scale:1+editor.adjustment/100}),destroy:()=>{
+  workers.destroy();
   saveActiveSide();disposeSideRecords(sideRecords,url=>URL.revokeObjectURL(url));
   artURL=null;artBitmap=null;
   if(uploadAckTimer!==null)clearTimeout(uploadAckTimer);
   mobileUI?.destroy();
-  uploadObserver?.disconnect();document.removeEventListener('visibilitychange',syncUploadMotion);
-  window.removeEventListener('pagehide',unload);root.replaceChildren();
+  viewportObserver.disconnect();cancelViewportFit();uploadObserver?.disconnect();document.removeEventListener('visibilitychange',syncUploadMotion);
+  disposeFinalDecor();window.removeEventListener('pagehide',unload);root.replaceChildren();
  }};
 }
