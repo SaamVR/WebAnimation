@@ -12,3 +12,5 @@ test('coffeehouse retains its complete transparent silhouette without circle cli
 test('Prints lossless alpha originals retain exact source hashes',()=>{for(const [name,hash] of [['ppp-prints-tee.png','47a896b2e0b496b502e1ab73d42e5bf7a40abe0bcdcfb4565d182254ad1aba31'],['ppp-prints-patch.png','9e504e26eec1c795ca325c8f391a0e76b494cc5e1575a9a85c72ccc606a76e39']])assert.equal(createHash('sha256').update(readFileSync(new URL('../src/assets/about/'+name,import.meta.url))).digest('hex'),hash)});
 
 test('Worker 4 presentation uses 120 percent original sizing with independent bottom anchor',()=>{const css=readFileSync(new URL('../src/about-content.css',import.meta.url),'utf8');assert.ok(css.includes('left:-25.5%;top:auto;bottom:5.6%;width:156.96%'));assert.ok(css.includes('left:-10%;top:auto;bottom:4.73%;width:120%'));});
+
+test('wide desktop keeps the Worker 4 movement envelope left of editorial copy',()=>{const css=readFileSync(new URL('../src/about-content.css',import.meta.url),'utf8');assert.ok(css.includes('@media(min-width:1800px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-people-worker{left:-27.5%}}'));});

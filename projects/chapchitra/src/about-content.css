@@ -369,3 +369,6 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 /* Reserve the longest state description on narrow screens to prevent switching jumps. */
 @media(max-width:600px){.cc-about .ccab-ppp-caption p{min-height:4lh}}
 @media(max-width:350px){.cc-about .ccab-ppp-caption p{min-height:5lh}}
+
+/* Keep the enlarged drawing envelope clear of the capped wide-screen caption. */
+@media(min-width:1800px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-people-worker{left:-27.5%}}
