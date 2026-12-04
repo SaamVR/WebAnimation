@@ -67,3 +67,7 @@ This is a standalone creative portfolio demo. Its **12-color palette (2026-11-06
 ## Mandatory Windows F-drive-only development (owner directive, 2026-12-04)
 
 This supersedes every earlier Windows local installation path. All CHAPCHITRA local development assets, source, builds, snapshots, tooling, temporary files and QA evidence belong on F:. Use F:/CHAPCHITRA-FinalLocal-20261128/projects/chapchitra and F:/CHAPCHITRA-Local. Use the tracked scripts/local-review tools and docs/WINDOWS_F_DRIVE_LOCAL_REVIEW.md. Launch the existing canonical http://localhost:4173/ via F:/CHAPCHITRA-Local/start.cmd. No access, modification or deletion on other development drives; no permission expansion. Preserve F-drive rollback snapshots and verify the candidate before switching the listener. No Render, Vercel, online previews, or deployment-connected branch changes without fresh explicit owner authorization.
+
+## Mandatory artwork handling
+
+Follow the verified attachment-to-F-drive transfer procedure in docs/WINDOWS_F_DRIVE_LOCAL_REVIEW.md. Recover, transfer, verify, optimize where appropriate, integrate and visually validate all attached artwork. Do not declare completion until the new artwork is visible on canonical localhost. Never request manual movement before attempting authorized transfers and documenting any failure.
