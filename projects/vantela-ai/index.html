@@ -586,6 +586,12 @@ html{scroll-behavior:smooth;scroll-padding-top:24px;overflow-x:clip}body{margin:
 #hero .carousel .cc>div:first-child>b,#hero .carousel .cc>div:first-child>span:not(.tag):not([aria-hidden]){color:var(--hero-card-ink)!important}
 #hero .carousel .cc>div:first-child>.tag{background:#FFFFFF!important;color:#021D3D!important}
 </style>
+
+<style id="syntra-yellow-hero-background">
+/* Owner: one solid brand-yellow field, full bleed through the hero's lower edge.
+   Existing navy typography, white browser interior and all carousel cards remain intact. */
+#hero::before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:#F6BC17;z-index:-1;pointer-events:none}
+</style>
 </head><body><svg aria-hidden="true" height="0" style="position:absolute;overflow:hidden" width="0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="logo" viewbox="0 0 48 48"><path d="M4 7h13l8 20L34 7h10L29 42H18z" fill="#021d3d"></path><path d="M29 5h12l-7 14h-11z" fill="#03ddb3"></path></symbol>
 <symbol id="cursor" viewbox="0 0 100 100"><path d="M18 9L80 57 53 59 64 85 49 91 37 65 18 83Z" fill="#f6bc17" stroke="#021d3d" stroke-linejoin="round" stroke-width="5"></path></symbol>
