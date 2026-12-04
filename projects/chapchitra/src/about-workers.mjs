@@ -36,7 +36,7 @@ export function mountAboutWorkers(root){
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const desktop=window.matchMedia('(min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine)');
  const controller=new AbortController(),{signal}=controller;
- let disposed=false,frame=0;
+ let disposed=false,frame=0,initialized=false;
  const entries=ABOUT_WORKERS.map(spec=>{
   const slot=root.querySelector('[data-about-art="'+spec.id+'"]');
   const el=document.createElement('div');el.className='ccab-worker';el.setAttribute('aria-hidden','true');
@@ -50,14 +50,14 @@ export function mountAboutWorkers(root){
  const clear=e=>{if(e.timer)clearTimeout(e.timer);e.timer=0};
  const rest=e=>{clear(e);e.actor?.goToAndStop(0,true);e.idle?.show();e.el.dataset.workerState='rest'};
  const pause=e=>{clear(e);if(e.el.dataset.workerState==='playing'){e.actor.pause();e.el.dataset.workerState='paused'}};
- const active=e=>!disposed&&e.ready&&e.visible&&!document.hidden&&!motion.matches;
+ const active=e=>!disposed&&initialized&&e.ready&&e.visible&&!document.hidden&&!motion.matches;
  const start=e=>{
   if(!active(e)||e.timer)return;
   if(e.el.dataset.workerState==='paused'){e.actor.play();e.el.dataset.workerState='playing';return}
   if(!e.eligible)return;
   e.timer=setTimeout(()=>{e.timer=0;if(!active(e))return;e.eligible=false;e.idle?.hide();e.actor.stop();e.el.dataset.workerCycles='0';e.el.dataset.workerState='playing';e.actor.goToAndPlay(0,true)},e.spec.stagger);
  };
- const sync=e=>{if(motion.matches){rest(e);e.eligible=true}else if(active(e))start(e);else pause(e)};
+ const sync=e=>{if(!e.ready)return;if(motion.matches){rest(e);e.eligible=true}else if(active(e))start(e);else pause(e)};
  const observer=new IntersectionObserver(list=>{for(const item of list){const e=entries.find(x=>x.slot===item.target);if(!e)continue;const visible=item.isIntersecting&&item.intersectionRatio>=.05;if(!visible&&e.visible&&e.el.dataset.workerState==='rest')e.eligible=true;e.visible=visible;sync(e)}},{threshold:[0,.05]});
  for(const e of entries)observer.observe(e.slot);
  motion.addEventListener('change',()=>entries.forEach(sync),{signal});
@@ -74,9 +74,9 @@ export function mountAboutWorkers(root){
   if(e.spec.id==='art-01')e.idle=createWorker1RestingLeaf(actor);
   actor.addEventListener('loopComplete',()=>{e.el.dataset.workerCycles=String(Number(e.el.dataset.workerCycles)+1)});
   actor.addEventListener('complete',()=>{e.el.dataset.workerCycles=String(ABOUT_WORKER_CYCLES);rest(e);if(!e.visible)e.eligible=true});
-  e.ready=true;e.slot.dataset.artComplete='true';rest(e);sync(e);
+  e.ready=true;e.slot.dataset.artComplete='true';rest(e);
  }
- for(const e of entries)init(e).catch(error=>{if(!disposed){e.el.dataset.workerState='failed';e.actor?.destroy();console.error('About worker initialization failed',error)}});
+ Promise.all(entries.map(e=>init(e).catch(error=>{if(!disposed){e.el.dataset.workerState='failed';e.actor?.destroy();console.error('About worker initialization failed',error)}}))).then(()=>{if(!disposed){initialized=true;entries.forEach(sync)}});
  const destroy=()=>{if(disposed)return;disposed=true;controller.abort();observer.disconnect();resize.disconnect();if(frame)cancelAnimationFrame(frame);for(const e of entries){clear(e);e.idle?.destroy();e.actor?.destroy();e.el.remove()}};
  window.addEventListener('pagehide',event=>{if(!event.persisted)destroy();else entries.forEach(pause)},{signal});
  window.addEventListener('pageshow',()=>entries.forEach(sync),{signal});
