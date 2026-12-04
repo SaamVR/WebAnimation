@@ -4,7 +4,7 @@ export const PPP_DWELL_MS=11000;
 const sprite='/assets/about/ppp-buttons.svg';
 const icon=(path)=>'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="'+path+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export function pppNavigationMarkup(){
- const dots=PPP_NAMES.map((name,i)=>'<button type="button" data-ppp-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+name+'"><svg class="ccab-dot-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="'+sprite+'#ppp-'+(i===0?'active':'inactive')+'"/></svg><svg class="ccab-dot-progress" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="20" pathLength="100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="100" stroke-dashoffset="100"/></svg></button>').join('');
+ const dots=PPP_NAMES.map((name,i)=>'<button type="button" data-ppp-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+name+'"><svg class="ccab-dot-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use class="ccab-art-active" href="'+sprite+'#ppp-active"/><use class="ccab-art-inactive" href="'+sprite+'#ppp-inactive"/></svg><svg class="ccab-dot-progress" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="20" pathLength="100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="100" stroke-dashoffset="100"/></svg></button>').join('');
  return '<div class="ccab-ppp-nav" role="group" aria-label="Slideshow controls"><button class="ccab-ppp-arrow" type="button" data-ppp-step="-1" aria-label="Previous slide">'+icon('M15 5l-7 7 7 7')+'</button><div class="ccab-dots" role="group" aria-label="Choose a theme">'+dots+'</div><button class="ccab-ppp-arrow" type="button" data-ppp-step="1" aria-label="Next slide">'+icon('M9 5l7 7-7 7')+'</button><button class="ccab-ppp-play" type="button" aria-label="Pause slideshow" data-ppp-play><span class="ccab-pause-icon">'+icon('M9 5v14M15 5v14')+'</span><span class="ccab-play-icon">'+icon('M9 5l11 7-11 7z')+'</span></button></div>';
 }
 // Pure dwell clock. A completed People drawing and CNG loop boundary are gates,
@@ -56,7 +56,7 @@ export function mountPppCarousel(section,applySlide){
   if(manual)desc.setAttribute('aria-live','polite');
   if(next!==index){index=next;applySlide(index)}
   clock.reset();painted=-1;
-  dots.forEach((dot,n)=>{const active=n===index;dot.setAttribute('aria-pressed',String(active));dot.querySelector('use').setAttribute('href',sprite+'#ppp-'+(active?'active':'inactive'));dot.querySelector('.ccab-dot-progress circle').setAttribute('stroke-dashoffset','100')});
+  dots.forEach((dot,n)=>{const active=n===index;dot.setAttribute('aria-pressed',String(active));dot.querySelector('.ccab-dot-progress circle').setAttribute('stroke-dashoffset','100')});
   headings.forEach((h,n)=>{if(n===index)h.setAttribute('aria-current','true');else h.removeAttribute('aria-current')});
   paint(true);sync();
  }

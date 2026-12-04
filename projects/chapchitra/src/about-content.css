@@ -405,3 +405,6 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 @media(hover:hover) and (pointer:fine){.cc-about #street-story .ccab-dots button:hover:not(:active) .ccab-dot-art{transform:translateY(-2px);filter:drop-shadow(0 2px 1px #0002)}.cc-about #street-story [data-ppp-heading]:hover{color:var(--about-accent-text,var(--clay))}.cc-about #street-story .ccab-ppp-arrow:hover,.cc-about #street-story .ccab-ppp-play:not(:disabled):hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
 @media(min-width:1001px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-ppp-nav{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.cc-about #street-story .ccab-dot-art{transition:none}.cc-about #street-story .ccab-dot-progress{display:none}}
+
+/* Static external symbol references avoid browser invalidation on href mutation. */
+.cc-about #street-story .ccab-dots button[aria-pressed="true"] .ccab-art-inactive,.cc-about #street-story .ccab-dots button[aria-pressed="false"] .ccab-art-active{display:none}

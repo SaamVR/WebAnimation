@@ -23,7 +23,7 @@ test('master is exact and delivery preserves shared illustrated states',()=>{
  const delivery=read('../src/assets/about/ppp-buttons.svg');assert.equal(hash(delivery),'7909ad03ff9cc048961d14f7a8b72bf3685136067ccca2c1fe08c6fd00a0a033');
  assert.equal((delivery.toString().match(/id="ppp-shadow"/g)||[]).length,1);
  assert.ok(delivery.length<read('../artwork-sources/about/section-3-button-round.svg').length);
- const html=pppNavigationMarkup();assert.equal((html.match(/#ppp-active/g)||[]).length,1);assert.equal((html.match(/#ppp-inactive/g)||[]).length,2);
+ const html=pppNavigationMarkup();assert.equal((html.match(/#ppp-active/g)||[]).length,3);assert.equal((html.match(/#ppp-inactive/g)||[]).length,3);
  assert.match(html,/Previous slide/);assert.match(html,/Next slide/);assert.match(html,/Pause slideshow/);
  assert.equal((aboutMarkup().match(/data-ppp-heading=/g)||[]).length,3);
 });
