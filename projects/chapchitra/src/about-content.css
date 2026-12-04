@@ -347,7 +347,7 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 /* Section 3 owner artwork: exact independent shapes, no state-dependent layout. */
 .cc-about #street-story .ccab-ph[data-art-complete]::before,.cc-about #street-story .ccab-ph[data-art-complete]::after{display:none}
 .cc-about #street-story #big[data-ppp-theme="Places"]{overflow:visible}
-.cc-about #street-story #big[data-ppp-theme="Places"] img{inset:auto auto 0 0;width:100%;height:auto;object-fit:contain;object-position:left bottom;pointer-events:none}
+.cc-about #street-story #big[data-ppp-theme="Places"] img{inset:auto auto 0 0;width:116%;height:auto;object-fit:contain;object-position:left bottom;pointer-events:none}
 .cc-about #street-story #round[data-ppp-theme="People"] img{inset:12% 10% 8%;width:80%;height:80%;object-fit:contain}
 .cc-about #street-story #round[data-ppp-theme="Places"]{overflow:visible}
 .cc-about #street-story #round[data-ppp-theme="Places"] img{inset:0;width:100%;height:100%;object-fit:contain}
@@ -362,8 +362,8 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about #street-story .ccab-prints-forest{--c:#172419}
 .cc-about #street-story .ccab-prints-beige{--c:#d8cec2}
 .cc-about #street-story #big[data-ppp-theme="Prints"]{overflow:visible}
-.cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:7.5% auto auto 4%;width:110%;height:auto;object-fit:contain;pointer-events:none}
-.cc-about #street-story #round[data-ppp-theme="Prints"] img{inset:17.2%;width:65.6%;height:65.6%;object-fit:contain;pointer-events:none}
+.cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:7% auto auto 0;width:136%;height:auto;object-fit:contain;pointer-events:none}
+.cc-about #street-story #round[data-ppp-theme="Prints"] img{inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 @media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:50% auto auto 0;width:100%;transform:translateY(-50%)}}
 
 /* Reserve the longest state description on narrow screens to prevent switching jumps. */
@@ -372,3 +372,15 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 
 /* Keep the enlarged drawing envelope clear of the capped wide-screen caption. */
 @media(min-width:1800px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-people-worker{left:-27.5%}}
+
+/* Owner final artwork; fixed background geometry and independently placed CNG. */
+.cc-about #street-story .ccab-places-cng{position:absolute;left:50%;top:50%;width:112%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.cc-about #street-story .ccab-places-cng[hidden]{display:none!important}
+.cc-about #street-story .ccab-places-cng svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story #big[data-ppp-theme="Places"] img{width:100%}}
+/* Section 4 placeholder dimensions are physical pixels at reference DPR 1.25. */
+.cc-about .ccab-values [data-about-art="value-01"]{--c:#172419;width:min(70.5%,192px)}
+.cc-about .ccab-values [data-about-art="value-03"]{--c:#d8cec2;width:min(70.5%,192px)}
+.cc-about .ccab-values [data-about-art="value-03"] .ccab-value-person{fill:#293d2d}
+.cc-about .ccab-values [data-about-art="value-03"] .ccab-person-detail{stroke:#d8cec2}
+.cc-about .ccab-values [data-about-art="value-02"],.cc-about .ccab-values [data-about-art="value-04"]{--c:#8a503b;width:min(76.5%,208px);aspect-ratio:13/16}

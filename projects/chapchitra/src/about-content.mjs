@@ -1,4 +1,5 @@
 import {mountPeopleWorker} from './about-people-worker.mjs';
+import {mountPlacesCng,CNG_URL} from './about-places-cng.mjs';
 import {mountAboutWorkers} from './about-workers.mjs';
 // Original owner-approved template body, scoped to the About route.
 export const artworkManifest={
@@ -33,8 +34,8 @@ export const artworkManifest={
     "alt": "",
     "variants": {
       "People": null,
-      "Places": "/assets/about/ppp-places-storefront.png",
-      "Prints": "/assets/about/ppp-prints-tee.png"
+      "Places": "/assets/about/ppp-places-storefront-final.webp",
+      "Prints": "/assets/about/ppp-prints-tee-final.webp"
     }
   },
   "people-places-prints-round": {
@@ -43,9 +44,10 @@ export const artworkManifest={
     "alt": "",
     "variants": {
       "People": "/assets/about/ppp-people-portraits.png",
-      "Places": "/assets/about/ppp-places-coffeehouse.png",
-      "Prints": "/assets/about/ppp-prints-patch.png"
-    }
+      "Places": null,
+      "Prints": "/assets/about/ppp-prints-frog-final.webp"
+    },
+    "animations": {"Places": CNG_URL}
   },
   "value-01": {
     "label": "Icon 1\nCircle",
@@ -86,11 +88,12 @@ function installArtwork(el,theme='People'){
  const existing=el.querySelector('img');if(existing)existing.remove();
  const isPPP=el.dataset.aboutArt.startsWith('people-places-prints-');
  if(isPPP){el.dataset.pppTheme=theme;delete el.dataset.artComplete}
- if(entry){const img=document.createElement('img');img.src=entry;img.alt=isPPP?(theme==='Prints'?(el.id==='big'?'Yellow printed T-shirt with design, fabric and colour notes':'Illustrated stitched fabric patch'):el.id==='big'?'Illustrated CHAPCHITRA storefront':theme==='People'?'Illustrated portraits':'Illustrated coffeehouse gathering'):slot.alt;img.decoding='async';el.append(img);el.dataset.artComplete='true'}
+ if(entry){const img=document.createElement('img');img.src=entry;img.alt=isPPP?(theme==='Prints'?(el.id==='big'?'Yellow printed T-shirt with design, fabric and colour notes':'Bengali typography and frog illustration'):el.id==='big'?'Illustrated CHAPCHITRA storefront':theme==='People'?'Illustrated portraits':'Illustrated coffeehouse gathering'):slot.alt;img.decoding='async';el.append(img);el.dataset.artComplete='true'}
 }
 root.querySelectorAll('[data-about-art]').forEach(el=>installArtwork(el));
 mountAboutWorkers(root);
 const peopleWorker=mountPeopleWorker(root);
+const placesCng=mountPlacesCng(root);
 
 /* Use layout border-box measurements, not animated bounding rectangles.
    Device pixel ratio includes desktop page zoom. The label reports physical
@@ -152,6 +155,7 @@ dots.forEach((dot, i) => dot.addEventListener('click', () => {
   }
   dots.forEach(d => d.setAttribute('aria-pressed', d === dot));
   peopleWorker.select(name);
+  placesCng.select(name);
 }));
 
 /* reveal on scroll */
