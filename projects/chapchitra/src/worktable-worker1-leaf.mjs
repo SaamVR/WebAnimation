@@ -19,3 +19,27 @@ export function normalizeWorker1Leaf(data){
  data.assets.push({id,layers:children,w:data.w,h:data.h});
  return data;
 }
+
+// Clone the original botanical SVG group at frame zero. The dedicated clip
+// uses the original completed mask vertices, independent of the animated mask.
+// No second actor, frame seek, body movement or edited animation keyframes.
+export function createWorker1RestingLeaf(actor){
+ const leaf=actor.renderer.elements.find(e=>e?.data?.refId==='worker1-original-leaf-vector-precomp');
+ const base=leaf?.baseElement,mask=leaf?.maskManager?.viewData?.[0]?.elem;
+ const full=leaf?.data?.masksProperties?.[0]?.pt?.k?.find(k=>k.t===21)?.s?.[0];
+ if(!base||!mask||mask.parentNode?.localName!=='clipPath'||!full?.c||full.v?.length!==4)throw Error('Worker 1 resting leaf contract failed');
+ const clip=mask.parentNode.cloneNode(false),id=mask.parentNode.id+'-rest';
+ clip.id=id;
+ const path=mask.cloneNode(false);
+ path.removeAttribute('id');path.setAttribute('d','M'+full.v.map(v=>v.join(',')).join('L')+'Z');
+ clip.append(path);
+ const print=base.cloneNode(true);
+ print.removeAttribute('id');for(const el of print.querySelectorAll('[id]'))el.removeAttribute('id');
+ const layer=print.firstElementChild,reference=layer?.getAttribute('clip-path');
+ if(!reference?.includes(mask.parentNode.id))throw Error('Worker 1 resting leaf clip not found');
+ layer.setAttribute('clip-path',reference.replace(mask.parentNode.id,id));
+ print.setAttribute('opacity','1');print.setAttribute('data-worker1-resting-leaf','');print.setAttribute('aria-hidden','true');
+ print.style.display='none';print.style.pointerEvents='none';
+ mask.parentNode.parentNode.append(clip);base.parentNode.insertBefore(print,base.nextSibling);
+ return {show(){print.style.display='block'},hide(){print.style.display='none'},destroy(){print.remove();clip.remove()}};
+}

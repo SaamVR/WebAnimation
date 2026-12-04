@@ -37,7 +37,11 @@ function validate(snapshot){
   'One white SVG must render a downward V with dark space outside both slopes');
  // Measure the owner's desktop target in rendered viewport pixels, never merely in SVG units.
  if(snapshot.viewportWidth===1440&&snapshot.viewportHeight===900){
-  const ratio=snapshot.tipScreenY/snapshot.viewportHeight;
+  // deca897 removed the 34px announcement row without changing the
+  // approved 306px paper. Compare against that original reference coordinate.
+  assert.equal(snapshot.announcementCount,0,'Announcement must stay removed');
+  assert.ok(Math.abs(snapshot.paperHeight-306)<1,'Preserve approved paper height');
+  const ratio=(snapshot.tipScreenY+34)/snapshot.viewportHeight;
   assert.ok(ratio>=.44&&ratio<=.45,
    'Initial V tip must be 44–45% down the visible desktop viewport: '+ratio);
   assert.ok(snapshot.leftShoulderScreenY<=220&&snapshot.rightShoulderScreenY<=220,
@@ -111,6 +115,7 @@ async function sample(page){
    paperPathCount:tear?.querySelectorAll('path.hero01-paper-cut').length||0,
    headerBottomBorder:getComputedStyle(document.querySelector('#siteHeader')).borderBottomWidth,
    viewportWidth:innerWidth,viewportHeight:innerHeight,
+   announcementCount:document.querySelectorAll('#app > .announcement').length,
    paperHeight:edgeRect?.height,
    leftShoulderScreenY:screenY(leftEdgeY),
    rightShoulderScreenY:screenY(rightEdgeY),

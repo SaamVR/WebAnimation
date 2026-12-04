@@ -1165,12 +1165,17 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
  const viewportHeader=document.querySelector('#siteHeader');
  let measuredHeader=0;
  const fitWorktable=()=>{const h=viewportHeader?.offsetHeight||65;if(h!==measuredHeader){measuredHeader=h;body.style.setProperty('--cc-worktable-navbar-height',h+'px')}if(lastInfo&&!mobileUI?.isMobile())syncTransformTools(lastInfo)};
- const viewportObserver=new ResizeObserver(fitWorktable);
+ // The fit writes a layout custom property and transform-tool geometry. Keep
+ // those writes out of ResizeObserver delivery to prevent resize feedback.
+ let viewportFitFrame=0;
+ const scheduleViewportFit=()=>{if(!viewportFitFrame)viewportFitFrame=requestAnimationFrame(()=>{viewportFitFrame=0;fitWorktable()})};
+ const cancelViewportFit=()=>{if(viewportFitFrame)cancelAnimationFrame(viewportFitFrame);viewportFitFrame=0};
+ const viewportObserver=new ResizeObserver(scheduleViewportFit);
  if(viewportHeader)viewportObserver.observe(viewportHeader);
  viewportObserver.observe(stage);fitWorktable();
  const unload=()=>{
   workers.destroy();
-  disposeFinalDecor();viewportObserver.disconnect();
+  disposeFinalDecor();viewportObserver.disconnect();cancelViewportFit();
   if(placementFeedbackTimer!==null)clearTimeout(placementFeedbackTimer);
   if(guideTimer!==null)clearTimeout(guideTimer);
   document.removeEventListener('pointerdown',onOutsidePointer,true);
@@ -1271,7 +1276,7 @@ export async function mountWorktable(root,{manifestURL='/assets/worktable/manife
   artURL=null;artBitmap=null;
   if(uploadAckTimer!==null)clearTimeout(uploadAckTimer);
   mobileUI?.destroy();
-  viewportObserver.disconnect();uploadObserver?.disconnect();document.removeEventListener('visibilitychange',syncUploadMotion);
+  viewportObserver.disconnect();cancelViewportFit();uploadObserver?.disconnect();document.removeEventListener('visibilitychange',syncUploadMotion);
   disposeFinalDecor();window.removeEventListener('pagehide',unload);root.replaceChildren();
  }};
 }

@@ -15,9 +15,11 @@ test('three consecutive native cycles, finite repeat count and reset on new uplo
  assert.equal(WORKER_CYCLES,3);
  const js=String(await get('src/worktable-workers.mjs'));
  assert.match(js,/loop:WORKER_CYCLES-1,autoplay:false/);
- assert.match(js,/actor\.stop\(\);el\.dataset\.workerState='rest'/);
- assert.match(js,/rest\(\);\s*for\(const \{actor,el\} of actors\)\{el\.dataset\.workerState='playing';actor\.goToAndPlay\(0,true\)\}/);
+ assert.match(js,/if\(reset\)actor\.stop\(\);else actor\.goToAndStop\(0,true\);idle\?\.show\(\)/);
+ assert.match(js,/idle\?\.hide\(\);actor\.stop\(\);el\.dataset\.workerState='playing';actor\.goToAndPlay\(0,true\)/);
  assert.match(js,/actor\.setSpeed\(1\)/);
- assert.match(js,/addEventListener\('complete',\(\)=>\{if\(!disposed\)\{actor\.goToAndStop\(0,true\)/);
+ assert.match(js,/addEventListener\('complete',\(\)=>\{if\(!disposed\)showRest\(entry\)/);
  assert.doesNotMatch(js,/loop:true|setInterval\(/);
 });
+
+test('Worker 1 idle print is isolated from native playback and destroyed with its actor',async()=>{const js=String(await get('src/worktable-workers.mjs'));assert.match(js,/actors\[0\]\.idle=createWorker1RestingLeaf/);assert.match(js,/idle\?\.destroy\(\);actor\.destroy\(\)/);assert.match(js,/if\(motion\.matches\)\{revision\+\+;rest\(\)/)});

@@ -1,4 +1,4 @@
-import {normalizeWorker1Leaf} from './worktable-worker1-leaf.mjs';
+import {normalizeWorker1Leaf,createWorker1RestingLeaf} from './worktable-worker1-leaf.mjs';
 // Exact owner-supplied native-vector animation packages, resting frame 0.
 const specs=[
  {id:'worker-1',name:'Worker1_Brush_Presentation_VECTOR.json',sha256:'422f794a894b34d176a2f72a0b09fa389855da4a08549e75a632a50e6bb4239e',frames:120,bounds:[173,21,422,495],anchor:'left'},
@@ -44,7 +44,8 @@ export function mountWorktableWorkers(stage,targets){
  });
  let disposed=false,revision=0,actors=[],ready=false;
  const controller=new AbortController();
- const rest=()=>{for(const {actor,el} of actors){actor.stop();el.dataset.workerState='rest'}};
+ const showRest=({actor,el,idle},reset=false)=>{idle?.hide();if(reset)actor.stop();else actor.goToAndStop(0,true);idle?.show();el.dataset.workerState='rest'};
+ const rest=()=>{for(const entry of actors)showRest(entry,true)};
  const onMotion=()=>{if(motion.matches){revision++;rest()}};
  motion.addEventListener('change',onMotion);
  const onHidden=()=>{if(document.hidden){revision++;rest()}};
@@ -61,8 +62,8 @@ export function mountWorktableWorkers(stage,targets){
   if(disposed)return false;
   for(let i=0;i<data.length;i++){
    const el=hosts[i],actor=lottie.loadAnimation({container:el,renderer:'svg',loop:WORKER_CYCLES-1,autoplay:false,animationData:i===0?normalizeWorker1Leaf(data[i]):data[i],rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:false}});
-   actors.push({actor,el});actor.setSpeed(1);
-   actor.addEventListener('complete',()=>{if(!disposed){actor.goToAndStop(0,true);el.dataset.workerState='rest'}});
+   const entry={actor,el,idle:null};actors.push(entry);actor.setSpeed(1);
+   actor.addEventListener('complete',()=>{if(!disposed)showRest(entry)});
   }
   await Promise.all(actors.map(({actor})=>new Promise((resolve,reject)=>{
    if(actor.isLoaded){resolve();return}
@@ -70,8 +71,9 @@ export function mountWorktableWorkers(stage,targets){
    controller.signal.addEventListener('abort',()=>reject(Error('Disposed')),{once:true});
   })));
   if(disposed)return false;
+  actors[0].actor.goToAndStop(0,true);actors[0].idle=createWorker1RestingLeaf(actors[0].actor);
   ready=true;rest();stage.dataset.workersReady='true';return true;
- })().catch(error=>{if(!disposed){stage.dataset.workersReady='failed';console.error('Worker SVG initialization failed:',error);for(const {actor} of actors)actor.destroy();actors=[]}return false});
+ })().catch(error=>{if(!disposed){stage.dataset.workersReady='failed';console.error('Worker SVG initialization failed:',error);for(const {actor,idle} of actors){idle?.destroy();actor.destroy()}actors=[]}return false});
  return {
   async playSequence(){
    const ticket=++revision;
@@ -80,10 +82,9 @@ export function mountWorktableWorkers(stage,targets){
    // Latest successfully placed upload restarts the same three actors. Each
    // has its own native frame clock, wraps continuously twice, and resets
    // independently on completion. stop() resets native playCount on re-upload.
-   rest();
-   for(const {actor,el} of actors){el.dataset.workerState='playing';actor.goToAndPlay(0,true)}
+   for(const {actor,el,idle} of actors){idle?.hide();actor.stop();el.dataset.workerState='playing';actor.goToAndPlay(0,true)}
    stage.dataset.workerSequence=String((Number(stage.dataset.workerSequence)||0)+1);
   },
-  destroy(){if(disposed)return;disposed=true;revision++;controller.abort();motion.removeEventListener('change',onMotion);document.removeEventListener('visibilitychange',onHidden);for(const {actor} of actors)actor.destroy();actors=[];for(const el of hosts)el.remove()}
+  destroy(){if(disposed)return;disposed=true;revision++;controller.abort();motion.removeEventListener('change',onMotion);document.removeEventListener('visibilitychange',onHidden);for(const {actor,idle} of actors){idle?.destroy();actor.destroy()}actors=[];for(const el of hosts)el.remove()}
  };
 }

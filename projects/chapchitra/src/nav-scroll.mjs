@@ -18,14 +18,16 @@ export function mountScrollNavbar(header,doc=document,view=window){
  if(!header||header.hasAttribute('data-cc-scroll-nav'))return ()=>{};
  const search=header.querySelector('#searchPanel'),menu=header.querySelector('#mobileNav'),root=doc.documentElement;
  const state=createNavScrollState(view.scrollY),controller=new AbortController(),{signal}=controller;
- let frame=0,mode='pinned',lastY=view.scrollY,maxY=Infinity,keyboard=false,disposed=false;
+ let frame=0,mode='pinned',lastY=view.scrollY,keyboard=false,disposed=false;
  let holds=0,restoreHidden=false,revealReady=null;
- const measure=()=>{maxY=Math.max(0,root.scrollHeight-root.clientHeight)};
- const y=()=>Math.max(0,Math.min(view.scrollY,maxY));
+ // Read the current scroll range only when consuming a scroll position.
+ // Observing both HTML and BODY causes WebKit resize-loop notifications when
+ // bag hydration changes their heights; no layout notification is needed.
+ const y=()=>Math.max(0,Math.min(view.scrollY,Math.max(0,root.scrollHeight-root.clientHeight)));
  const pinned=()=>!search?.hidden||!menu?.hidden||root.classList.contains('c02-pending')||
   (header.contains(doc.activeElement)&&(keyboard||doc.activeElement?.matches(':focus-visible')));
  const set=next=>{if(next===mode)return;mode=next;header.dataset.ccScrollNav=next};
- header.dataset.ccScrollNav=mode;measure();
+ header.dataset.ccScrollNav=mode;
  function update(){frame=0;if(disposed||holds)return;const current=y();const next=state.step(current,{pinned:pinned()});lastY=current;
   if(next==='hidden')set('hidden');else if(next==='pinned')set('pinned');else if(mode==='hidden')set('visible');
  }
@@ -34,14 +36,13 @@ export function mountScrollNavbar(header,doc=document,view=window){
  function sync(){if(pinned())force();else schedule()}
  const observer=new MutationObserver(sync);for(const el of [search,menu])if(el)observer.observe(el,{attributes:true,attributeFilter:['hidden']});
  observer.observe(root,{attributes:true,attributeFilter:['class']});
- const resize=new ResizeObserver(()=>{measure();schedule()});resize.observe(root);if(doc.body)resize.observe(doc.body);
  view.addEventListener('scroll',schedule,{passive:true,signal});
- view.addEventListener('resize',()=>{measure();schedule()},{passive:true,signal});
+ view.addEventListener('resize',schedule,{passive:true,signal});
  doc.addEventListener('keydown',e=>{if(e.key==='Tab'){keyboard=true;force()}},{capture:true,signal});
  doc.addEventListener('pointerdown',()=>{keyboard=false},{capture:true,passive:true,signal});
  header.addEventListener('focusin',()=>{if(keyboard||doc.activeElement?.matches(':focus-visible')||pinned())force()},{signal});
  header.addEventListener('focusout',schedule,{signal});
- view.addEventListener('pageshow',()=>{measure();force()},{signal});
+ view.addEventListener('pageshow',force,{signal});
  bagHolds.set(header,()=>{
   if(disposed)return {ready:Promise.resolve(false),wasHidden:false,release(){}};
   if(holds++===0){
@@ -57,7 +58,7 @@ export function mountScrollNavbar(header,doc=document,view=window){
    revealReady=null;restoreHidden=false;
   }};
  });
- function destroy(){disposed=true;bagHolds.delete(header);controller.abort();observer.disconnect();resize.disconnect();if(frame)view.cancelAnimationFrame(frame);delete header.dataset.ccScrollNav}
+ function destroy(){disposed=true;bagHolds.delete(header);controller.abort();observer.disconnect();if(frame)view.cancelAnimationFrame(frame);delete header.dataset.ccScrollNav}
  view.addEventListener('pagehide',e=>{if(e.persisted)force();else destroy()},{signal});
  return destroy;
 }

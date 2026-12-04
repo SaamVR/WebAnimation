@@ -13,7 +13,7 @@
 .cc-about a{color:inherit}
 .cc-about :focus-visible{outline:3px solid var(--clay);outline-offset:3px}
 .cc-about h1,.cc-about h2,.cc-about h3{font-family:var(--serif);font-weight:450;font-variation-settings:"opsz" 144;text-transform:uppercase;letter-spacing:-.02em;line-height:1.04}
-.cc-about{max-width:1440px;margin-inline:auto;border-inline:1px solid var(--line);overflow:clip}
+.cc-about{max-width:none;margin-inline:auto;overflow:clip}
 
 
 
@@ -57,7 +57,7 @@
 @keyframes ccab-spin{to{transform:rotate(1turn)}}
 
 /* 01 mosaic opening */
-.cc-about .ccab-hero{display:grid;grid-template-columns:22fr 60fr 18fr;padding:var(--pad);padding-bottom:calc(var(--pad) + 64px)}
+.cc-about .ccab-hero{display:grid;grid-template-columns:22fr 60fr 18fr;padding:var(--pad) 0 0}
 .cc-about .ccab-hero>div{display:flex;flex-direction:column;min-width:0}
 .cc-about .ccab-cell{border:1px solid var(--line);margin:-1px 0 0 -1px}
 .cc-about .ccab-hero-left .ccab-top{position:relative;flex:1;min-height:340px;display:flex;padding-right:14%}
@@ -72,8 +72,7 @@
 .cc-about .ccab-hero-bottom{display:grid;grid-template-columns:.45fr 1.25fr 1.3fr}
 .cc-about .ccab-vert{display:grid;place-items:center;padding:16px 0}
 .cc-about .ccab-vert span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.42em;font-size:.78rem;font-weight:600;color:var(--about-accent-text)}
-.cc-about .ccab-bowl-cell{position:relative;padding:0 8% 88px}
-.cc-about .ccab-bowl-cell .ccab-badge{position:absolute;left:50%;bottom:-64px;translate:-50% 0;z-index:2}
+.cc-about .ccab-bowl-cell{position:relative;padding:0 8%}
 .cc-about .ccab-intro{padding:var(--pad) calc(var(--pad)*.8);font-size:.95rem}
 .cc-about .ccab-intro .ccab-duo{margin-bottom:14px}
 .cc-about .ccab-hero-right{position:relative;padding-left:12%}
@@ -81,32 +80,18 @@
 .cc-about .ccab-hero-right .ccab-badge{position:absolute;left:0;top:6%;width:clamp(72px,6vw,96px);--b:var(--forest)}
 
 /* 02 statement */
-.cc-about .ccab-statement{text-align:center;padding:clamp(80px,11vw,170px) var(--pad);border-top:1px solid var(--line)}
+.cc-about .ccab-statement{text-align:center;padding:clamp(38px,5vw,76px) var(--pad) clamp(80px,11vw,170px);border-top:0}
 .cc-about .ccab-statement h2{font-size:clamp(2rem,4.8vw,4.4rem);max-width:12em;margin-inline:auto}
 .cc-about .ccab-statement p{max-width:58ch;margin:28px auto 0}
 .cc-about .ccab-statement p.ccab-last{font-family:var(--serif);font-size:1.45rem;color:var(--about-accent-text);line-height:1.4}
 
 /* 03 People Places Prints */
-.cc-about .ccab-ppp{border-top:1px solid var(--line)}
-.cc-about .ccab-ppp>header{display:grid;grid-template-columns:2fr 3fr;border-bottom:1px solid var(--line)}
-.cc-about .ccab-ppp>header p{padding:var(--pad);align-self:end;color:var(--about-accent-text);font-weight:600}
-.cc-about .ccab-ppp>header h2{padding:var(--pad);border-left:1px solid var(--line);font-size:clamp(2.1rem,5vw,4.6rem);text-align:right}
-.cc-about .ccab-ppp-grid{display:grid;grid-template-columns:2fr 3fr}
-.cc-about .ccab-ppp-big{grid-row:span 2;padding:var(--pad) var(--pad) var(--pad) 0;margin-left:var(--pad);border-right:1px solid var(--line)}
-.cc-about .ccab-ppp-big .ccab-ph{aspect-ratio:1/1.9}
-.cc-about .ccab-orbit-cell{display:grid;place-items:center;padding:var(--pad)}
-.cc-about .ccab-orbit{position:relative;width:min(100%,460px);aspect-ratio:1;display:grid;place-items:center}
-.cc-about .ccab-orbit>.ccab-ph{width:50%}
-.cc-about .ccab-orbit .ccab-inner{inset:12%;width:76%;height:76%}
-.cc-about .ccab-orbit .ccab-halo{position:absolute;width:58%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%}
-.cc-about .ccab-ppp-caption{display:grid;grid-template-columns:1fr 1.4fr;border-top:1px solid var(--line);grid-column:2;min-height:230px}
-.cc-about .ccab-ppp-caption h3{display:grid;place-items:center;font-size:clamp(2rem,3.6vw,3.4rem);border-right:1px solid var(--line);padding:var(--pad) 10px}
-.cc-about .ccab-ppp-caption>div{display:grid;align-content:center;justify-items:center;text-align:center;padding:var(--pad)}
-.cc-about .ccab-ppp-caption p{max-width:38ch;min-height:5em}
+.cc-about .ccab-orbit>.ccab-ph{width:calc(100% * 2 / 3)}
+.cc-about .ccab-orbit .ccab-halo{position:absolute;width:76.666667%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%}
 .cc-about .ccab-dots{display:flex;margin-top:12px}
 .cc-about .ccab-dots button{width:32px;height:32px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.cc-about .ccab-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--clay);opacity:.45}
-.cc-about .ccab-dots button[aria-pressed="true"]::before{opacity:1;box-shadow:0 0 0 4px var(--cream),0 0 0 5px var(--clay)}
+
+
 
 /* 04 values */
 .cc-about .ccab-values{border-top:1px solid var(--line);padding-top:clamp(64px,8vw,120px)}
@@ -170,14 +155,9 @@
   .cc-about{border:0}
 
 .cc-about .ccab-hero-bottom{grid-template-columns:48px 1fr}
-.cc-about .ccab-intro{grid-column:1/-1;padding-top:84px}
+.cc-about .ccab-intro{grid-column:1/-1}
 .cc-about .ccab-hero-left .ccab-top{min-height:260px}
 .cc-about .ccab-hero-right .ccab-half-left{min-height:0}
-.cc-about .ccab-ppp>header,.cc-about .ccab-ppp-grid,.cc-about .ccab-ppp-caption{grid-template-columns:1fr}
-.cc-about .ccab-ppp>header h2{border:0;text-align:left;padding-top:0}
-.cc-about .ccab-ppp-big{grid-row:auto;border:0;margin:0;padding:var(--pad) 18% var(--pad) 0}
-.cc-about .ccab-ppp-caption{grid-column:1}
-.cc-about .ccab-ppp-caption h3{border:0}
 .cc-about .ccab-orbit .ccab-ring text{font-size:17px}
 .cc-about .ccab-value-list{grid-template-columns:1fr}
 .cc-about .ccab-value-list li{border-right:0}
@@ -199,3 +179,229 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about .ccab-title h1{max-width:100%}
 @media(max-width:700px){.cc-about .ccab-title h1{font-size:clamp(2rem,9vw,2.6rem)}.cc-about .ccab-edit-title h2{font-size:clamp(1.8rem,7.6vw,2rem)}.cc-about .ccab-hero-left .ccab-circle::after{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.cc-about.cc-about-js .ccab-rise .ccab-line>span{transform:none}.cc-about.cc-about-js .ccab-grow{opacity:1;scale:1}}
+
+/* The original story badge now belongs to the second section's normal flow. */
+.cc-about .ccab-story-badge{width:clamp(145.6px,12.6vw,190.4px);margin:0 auto clamp(24px,3vw,44px);--b:var(--clay)}
+.cc-about #t2{scroll-margin-top:calc(var(--ccab-opening-top,82px) + 18px)}
+/* Fit desktop mosaic to the opening viewport, preserving the original tracks.
+   Touch and narrow screens retain natural flow. */
+@media (min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero{height:calc(100svh - var(--ccab-opening-top,82px));min-height:440px;grid-template-rows:minmax(0,1fr);padding-block:clamp(14px,2.8vh,32px) 0}
+ .cc-about .ccab-hero>div{min-height:0}
+ .cc-about .ccab-hero-left .ccab-top{min-height:0;flex:1 1 0}
+ .cc-about .ccab-hero-left>.ccab-cell:last-child{flex:none}
+ .cc-about .ccab-quote{padding:clamp(12px,2.5vh,28px) calc(var(--pad)*.7);font-size:clamp(1rem,min(1.3vw,2.5vh),1.3rem)}
+ .cc-about .ccab-title{min-height:0;padding:clamp(12px,2.5vh,32px) var(--pad)}
+ .cc-about .ccab-title h1{font-size:clamp(2.2rem,min(6.2vw,12.8vh),5.8rem)}
+ .cc-about .ccab-hero-bottom{flex:none}
+ .cc-about .ccab-intro{padding:clamp(12px,2vh,28px) calc(var(--pad)*.8);font-size:clamp(.84rem,2.1vh,.95rem);line-height:1.55}
+ .cc-about .ccab-intro .ccab-duo{margin-bottom:clamp(5px,1.2vh,14px)}
+ .cc-about .ccab-hero-right .ccab-half-left{min-height:0}
+}
+
+/* Full bleed is exclusive to the opening mosaic. Keep the approved width
+   of section 02 and all later sections, including their original side framing. */
+.cc-about>section:not(.ccab-hero){width:calc(100% - 2px);max-width:1438px;margin-inline:auto}
+.cc-about .ccab-hero-left>.ccab-cell{border-left:0;margin-left:0}
+.cc-about .ccab-hero-left .ccab-half-right,.cc-about .ccab-hero-left .ccab-dome{border-left:0}
+.cc-about .ccab-hero-left>.ccab-cell:last-child,.cc-about .ccab-hero-left .ccab-dome,.cc-about .ccab-hero-bottom>.ccab-cell{border-bottom:0}
+.cc-about .ccab-hero-right{border-right:0;border-bottom:0}
+.cc-about .ccab-hero-right .ccab-half-left{border-right:0;border-bottom:0}
+@media(max-width:1000px){
+ .cc-about .ccab-hero-mid>.ccab-title,.cc-about .ccab-hero-bottom>.ccab-cell:first-child{border-left:0;margin-left:0}
+ .cc-about .ccab-hero-bottom>.ccab-cell{border-bottom:1px solid var(--line)}
+ .cc-about .ccab-hero-mid>.ccab-title,.cc-about .ccab-hero-bottom>.ccab-cell:last-child{border-right:0}
+}
+@media(max-width:700px){
+ .cc-about>section:not(.ccab-hero){width:100%}
+ .cc-about .ccab-hero-bottom>.ccab-intro{border-left:0;margin-left:0}
+}
+/* Owner's IMG_2350 composition: desktop-only free placement on the fitted
+   opening stage. The original DOM, placeholder IDs, artwork reveals and
+   semantic reading order remain intact. Touch and small screens retain grid. */
+@media (min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero{position:relative;container-type:size;display:block;padding:0;isolation:isolate}
+ .cc-about .ccab-hero>div,.cc-about .ccab-hero .ccab-top,.cc-about .ccab-hero-left>.ccab-cell:last-child,.cc-about .ccab-hero-bottom,.cc-about .ccab-bowl-cell{display:contents}
+ .cc-about .ccab-hero .ccab-cell{margin:0;border:0}
+ .cc-about .ccab-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:
+   linear-gradient(var(--line),var(--line)) 29% 3%/1px 59% no-repeat,
+   linear-gradient(var(--line),var(--line)) 82% 3%/1px 59% no-repeat,
+   linear-gradient(var(--line),var(--line)) 61.7% 62%/53% 1px no-repeat,
+   linear-gradient(var(--line),var(--line)) 35% bottom/1px 38% no-repeat,
+   linear-gradient(var(--line),var(--line)) 56.5% bottom/1px 38% no-repeat,
+   linear-gradient(var(--line),var(--line)) 0 3%/100% 1px no-repeat}
+ .cc-about .ccab-hero [data-about-art]{position:absolute;min-height:0;margin:0}
+ /* Owner geometry: 1900 x 797.5 measured reference hero; physical screen centre coordinates mapped to section-relative anchors. */
+ .cc-about .ccab-hero .ccab-hero-left [data-about-art="art-01"]{left:0;top:2.70%;width:15%;height:77.743%;border-left:0}
+ .cc-about .ccab-hero .ccab-hero-left [data-about-art="art-02"]{left:13.1579%;right:auto;top:1.5723%;width:min(10.5263cqw,25.1572cqh);height:auto;aspect-ratio:1;z-index:2}
+ .cc-about .ccab-hero [data-about-art="art-03"]{left:8.1579%;bottom:0;width:min(23.6842cqw,56.6038cqh);height:auto;aspect-ratio:45/22;border-bottom:0;border-left:1px solid var(--line)}
+ .cc-about .ccab-hero [data-about-art="art-04"]{left:36.3%;top:62%;width:min(19.7vw,48cqh);height:auto;aspect-ratio:2/1}
+ .cc-about .ccab-hero [data-about-art="art-05"]{right:0;top:0;width:18.1579%;height:99.6865%;border-right:0;border-bottom:0}
+ .cc-about .ccab-hero .ccab-title{position:absolute;left:31.4%;top:11.5%;width:43%;height:auto;padding:0;align-items:flex-start}
+ .cc-about .ccab-hero .ccab-title h1{width:100%;font-size:clamp(2rem,min(6.2vw,12.8cqh),5.8rem)}
+ .cc-about .ccab-hero .ccab-quote{position:absolute;left:15.7%;top:54%;width:12.8%;padding:0;font-size:clamp(.82rem,min(1.3vw,2.8cqh),1.3rem);line-height:1.32;z-index:3}
+ .cc-about .ccab-hero .ccab-quote small{margin-top:clamp(4px,1cqh,10px);font-size:clamp(.65rem,1.8cqh,.8rem)}
+ .cc-about .ccab-hero .ccab-vert{position:absolute;left:32.4%;top:65.5%;width:2.6%;height:32%;padding:0}
+ .cc-about .ccab-hero .ccab-vert span{font-size:clamp(.62rem,2cqh,.78rem)}
+ .cc-about .ccab-hero .ccab-intro{position:absolute;left:58.1%;top:69%;width:25.5%;padding:0;font-size:clamp(.78rem,min(1.05vw,2.4cqh),.95rem);line-height:1.5;z-index:3}
+ .cc-about .ccab-hero .ccab-intro .ccab-duo{display:flex;margin-bottom:clamp(5px,1.5cqh,14px)}
+ .cc-about .ccab-hero .ccab-hero-right .ccab-badge{left:78%;top:5.7%;width:clamp(86.4px,7.2vw,115.2px);z-index:4}
+}
+
+
+/* Section 04: stable replaceable geometric art slots. Original ring
+   animation and grid are reused; only the fallback graphic is new. */
+.cc-about .ccab-values .ccab-value-person{position:absolute;inset:18%;width:64%;height:64%;fill:var(--color-gallery-white);pointer-events:none}
+.cc-about .ccab-values [data-about-art="value-01"]{--c:var(--color-press-green)}
+.cc-about .ccab-values [data-about-art="value-03"]{--c:var(--color-terracotta)}
+.cc-about .ccab-values [data-about-art="value-03"] .ccab-person-detail{stroke:var(--color-terracotta)}
+.cc-about .ccab-values .ccab-ph:has(.ccab-value-person)::after{display:none}
+.cc-about .ccab-values .ccab-ph:has(img) .ccab-value-person{display:none}
+.cc-about .ccab-values .ccab-pointed-arch,.cc-about .ccab-values .ccab-inverted-arch{width:min(76%,230px);aspect-ratio:4/5}
+.cc-about .ccab-values .ccab-pointed-arch{clip-path:polygon(0 100%,0 46%,1% 40%,3% 34%,6% 28%,10% 23%,15% 18%,21% 13.5%,28% 9.4%,35% 5.8%,43% 2.5%,50% 0,57% 2.5%,65% 5.8%,72% 9.4%,79% 13.5%,85% 18%,90% 23%,94% 28%,97% 34%,99% 40%,100% 46%,100% 100%)}
+.cc-about .ccab-values .ccab-inverted-arch{border-radius:0 0 50% 50% / 0 0 40% 40%}
+
+/* IMG_2356–2358: desktop spacing only; keep the approved mobile flow. */
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-statement{padding-bottom:180px}
+}
+@media(min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero .ccab-quote{left:13.3%;top:60%}
+}
+
+/* Measurement labels are overlays, never layout inputs. Original pseudo
+   content retains the approved intrinsic sizing without visible old numbers. */
+.cc-about .ccab-ph[data-rendered-label]::before{content:attr(data-label);visibility:hidden;white-space:pre-line;font-size:.76rem;line-height:1.5;font-weight:500;padding:8px 12px;pointer-events:none}
+.cc-about .ccab-hero-left .ccab-circle[data-rendered-label]::before{padding:0;white-space:nowrap}
+.cc-about .ccab-ph[data-rendered-label]::after{content:attr(data-rendered-label);position:absolute;inset:0;display:grid;place-content:center;white-space:pre-line;pointer-events:none}
+.cc-about .ccab-values .ccab-ph[data-rendered-label]:has(.ccab-value-person)::before{display:none}
+.cc-about .ccab-values .ccab-ph[data-rendered-label]:has(.ccab-value-person)::after{display:grid;place-content:end center;inset:0 0 6%;padding:0;line-height:1.18}
+.cc-about .ccab-ph[data-rendered-label]:has(img)::before,.cc-about .ccab-ph[data-rendered-label]:has(img)::after{display:none}
+.cc-about .ccab-hero{position:relative}
+.cc-about .ccab-hero::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line);z-index:5;pointer-events:none}
+
+.cc-about .ccab-hero-left .ccab-circle[data-compact-art-label]::after{font-size:var(--ccab-label-size);line-height:1.2;padding:0}
+
+/* Final owner hero illustrations: art geometry and editorial grid unchanged. */
+.cc-about .ccab-hero [data-art-complete]::after{display:none!important}
+.cc-about .ccab-hero [data-about-art="art-02"] img{inset:8% 17.25%;width:65.5%;height:84%;object-fit:contain}
+.cc-about .ccab-hero [data-about-art="art-03"] img{inset:auto 2.1% 0;width:95.8%;height:95.9%;object-fit:contain;object-position:center bottom}
+.cc-about .ccab-hero [data-about-art="art-04"] img{inset:5% 12.8% auto;width:74.4%;height:84%;object-fit:contain}
+.cc-about .ccab-hero [data-about-worker]{overflow:visible}
+.cc-about .ccab-hero .ccab-worker{position:absolute;pointer-events:none;overflow:visible;max-width:none;display:block}
+.cc-about .ccab-hero .ccab-worker svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+@media (min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about .ccab-hero [data-about-worker]{z-index:1}
+}
+
+/* Asset 13 owner composition: 1886 x 880 reference, anchored to the left.
+   All desktop geometry scales together against width and useful viewport height.
+   At the owner 1536 x 703 / DPR 1.25 profile this is a 550 x 880 physical
+   half-circle and a 400 x 400 physical centre disc. The owner correction
+   uses one outer text ring, the existing outline, and the same theme switch. */
+.cc-about>section.ccab-ppp{width:100%;max-width:none;margin:0 auto;position:relative;border:0}
+.cc-about .ccab-ppp>header{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 var(--pad) 16px;border:0}
+.cc-about .ccab-ppp>header h2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:clamp(4px,1vw,14px);padding:0;font-size:clamp(1.4rem,5vw,4.2rem);text-align:center}
+.cc-about .ccab-ppp>header h2>.ccab-line:first-child{text-align:left}
+.cc-about .ccab-ppp>header h2>.ccab-line:last-child{text-align:right}
+.cc-about .ccab-ppp>header p{color:var(--about-accent-text);font-size:clamp(1rem,1.35vw,1.2rem);font-weight:600;text-align:left}
+.cc-about .ccab-ppp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,40px);padding:0 var(--pad) var(--pad) 0}
+.cc-about .ccab-ppp-big{grid-column:1;grid-row:1;min-width:0;padding:0;margin:0;border:0}
+.cc-about .ccab-ppp-big .ccab-ph{width:min(100%,440px);aspect-ratio:550/880;border-left:0}
+.cc-about .ccab-orbit-cell{grid-column:2;grid-row:1;display:grid;place-items:center;min-width:0;padding:0}
+.cc-about .ccab-orbit{position:relative;width:min(100%,460px);aspect-ratio:1;display:grid;place-items:center}
+.cc-about .ccab-ppp-caption{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;min-height:0;padding:0 var(--pad);border:0}
+.cc-about .ccab-ppp-caption>div{display:flex;flex-direction:column;align-items:center;width:100%;padding:0}
+.cc-about .ccab-ppp-caption p{max-width:42ch;min-height:0}
+.cc-about .ccab-ppp-caption h3{font-size:clamp(2rem,4vw,3.4rem);padding:10px 0 0;border:0}
+.cc-about .ccab-ppp-caption .ccab-dots{margin-top:16px}
+@media(max-width:600px){
+ .cc-about .ccab-ppp-grid{grid-template-columns:minmax(0,1fr);gap:24px;padding-right:0}
+ .cc-about .ccab-ppp-big{grid-column:1;grid-row:1}
+ .cc-about .ccab-ppp-big .ccab-ph{width:min(64%,280px)}
+ .cc-about .ccab-ppp-caption{grid-column:1;grid-row:2}
+ .cc-about .ccab-orbit-cell{grid-column:1;grid-row:3;padding:0 var(--pad)}
+ .cc-about .ccab-orbit{width:min(100%,420px)}
+}
+@media(max-width:350px){
+ .cc-about .ccab-ppp>header h2{grid-template-columns:1fr;gap:0;text-align:left;font-size:2rem}
+ .cc-about .ccab-ppp>header h2>.ccab-line:last-child{text-align:left}
+}
+@media(min-width:1001px) and (min-height:560px) and (hover:hover) and (pointer:fine){
+ .cc-about>section.ccab-ppp{--ppp-u:min(calc(100vw / 1886),calc((100svh + 1px) / 880));height:calc(880 * var(--ppp-u));scroll-margin-top:0;isolation:isolate}
+ .cc-about .ccab-ppp>header{position:absolute;left:43.25%;right:0;top:1%;padding:0 clamp(12px,1.5vw,24px) 0 0;gap:calc(14 * var(--ppp-u));z-index:1}
+ .cc-about .ccab-ppp>header h2{font-size:min(4.1vw,calc(76 * var(--ppp-u)));white-space:nowrap;gap:calc(30 * var(--ppp-u))}
+ .cc-about .ccab-ppp>header p{font-size:clamp(.9rem,calc(25 * var(--ppp-u)),1.3rem)}
+ .cc-about .ccab-ppp-grid{display:contents}
+ .cc-about .ccab-ppp-big{position:absolute;inset:0 auto 0 0;width:calc(550 * var(--ppp-u))}
+ .cc-about .ccab-ppp-big .ccab-ph{width:100%;height:100%;aspect-ratio:550/880;border-radius:0 100% 100% 0/0 50% 50% 0}
+ .cc-about .ccab-ppp-caption{position:absolute;left:46.7%;top:51.7%;transform:translateX(-50%);width:min(25.5%,calc(480 * var(--ppp-u)));padding:0;z-index:1}
+ .cc-about .ccab-ppp-caption p{font-size:clamp(.82rem,calc(19 * var(--ppp-u)),1.2rem);max-width:none;min-height:calc(120 * var(--ppp-u));line-height:1.65}
+ .cc-about .ccab-ppp-caption .ccab-dots{margin-top:0}
+ .cc-about .ccab-ppp-caption h3{font-size:min(3.6vw,calc(62 * var(--ppp-u)));padding:calc(15 * var(--ppp-u)) 0 0}
+ .cc-about .ccab-orbit-cell{position:absolute;left:max(calc(1470 * var(--ppp-u)),77.3%);top:calc(505 * var(--ppp-u));transform:translate(-50%,-50%);width:calc(600 * var(--ppp-u));padding:0}
+ .cc-about .ccab-orbit{width:100%;max-width:none}
+}
+
+/* Section 3 owner artwork: exact independent shapes, no state-dependent layout. */
+.cc-about #street-story .ccab-ph[data-art-complete]::before,.cc-about #street-story .ccab-ph[data-art-complete]::after{display:none}
+.cc-about #street-story #big[data-ppp-theme="Places"]{overflow:visible}
+.cc-about #street-story #big[data-ppp-theme="Places"] img{inset:auto auto 0 0;width:116%;height:auto;object-fit:contain;object-position:left bottom;pointer-events:none}
+.cc-about #street-story #round[data-ppp-theme="People"] img{inset:12% 10% 8%;width:80%;height:80%;object-fit:contain}
+.cc-about #street-story #round[data-ppp-theme="Places"]{overflow:visible}
+.cc-about #street-story #round[data-ppp-theme="Places"] img{inset:0;width:100%;height:100%;object-fit:contain}
+
+.cc-about #street-story #big[data-ppp-theme="People"]{overflow:visible}
+.cc-about #street-story .ccab-people-worker{position:absolute;left:-25.5%;top:auto;bottom:5.6%;width:156.96%;aspect-ratio:1;pointer-events:none;transform:scaleX(-1);overflow:visible}
+.cc-about #street-story .ccab-people-worker[hidden]{display:none!important}
+.cc-about #street-story .ccab-people-worker svg{display:block;width:100%;height:100%;pointer-events:none}
+@media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story .ccab-people-worker{left:-10%;top:auto;bottom:4.73%;width:120%}}
+
+/* Prints owner composition: fixed shape geometry; independent transparent art. */
+.cc-about #street-story .ccab-prints-forest{--c:#172419}
+.cc-about #street-story .ccab-prints-beige{--c:var(--color-warm-beige)}
+.cc-about #street-story .ccab-prints-mushroom{--c:var(--color-mushroom-gray)}
+.cc-about #street-story #big[data-ppp-theme="Prints"]{overflow:visible}
+.cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:7% auto auto 0;width:136%;height:auto;object-fit:contain;pointer-events:none}
+.cc-about #street-story #round[data-ppp-theme="Prints"] img{inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:50% auto auto 0;width:100%;transform:translateY(-50%)}}
+
+/* Reserve the longest state description on narrow screens to prevent switching jumps. */
+@media(max-width:600px){.cc-about .ccab-ppp-caption p{min-height:4lh}}
+@media(max-width:350px){.cc-about .ccab-ppp-caption p{min-height:5lh}}
+
+/* Keep the enlarged drawing envelope clear of the capped wide-screen caption. */
+@media(min-width:1800px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-people-worker{left:-27.5%}}
+
+/* Owner final artwork; fixed background geometry and independently placed CNG. */
+.cc-about #street-story .ccab-places-cng{position:absolute;left:50%;top:50%;width:112%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.cc-about #street-story .ccab-places-cng[hidden]{display:none!important}
+.cc-about #street-story .ccab-places-cng svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story #big[data-ppp-theme="Places"] img{width:100%}}
+/* Section 4 placeholder dimensions are physical pixels at reference DPR 1.25. */
+.cc-about .ccab-values [data-about-art="value-01"]{--c:#172419;width:min(70.5%,192px)}
+.cc-about .ccab-values [data-about-art="value-03"]{--c:#d8cec2;width:min(70.5%,192px)}
+.cc-about .ccab-values [data-about-art="value-03"] .ccab-value-person{fill:#293d2d}
+.cc-about .ccab-values [data-about-art="value-03"] .ccab-person-detail{stroke:#d8cec2}
+.cc-about .ccab-values [data-about-art="value-02"],.cc-about .ccab-values [data-about-art="value-04"]{--c:#8a503b;width:min(76.5%,208px);aspect-ratio:13/16}
+
+/* Section 3 illustrated navigation; original button paths shared by three uses. */
+.cc-about #street-story{touch-action:pan-y pinch-zoom}
+.cc-about #street-story .ccab-ppp-nav{position:relative;display:flex;align-items:center;justify-content:center;gap:0;margin-top:16px;max-width:100%;color:var(--text-primary)}
+.cc-about #street-story .ccab-ppp-nav .ccab-dots{margin:0;gap:0}
+.cc-about #street-story .ccab-ppp-nav button{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;background:none;border:0;border-radius:50%;padding:0;color:inherit;cursor:pointer;touch-action:manipulation}
+.cc-about #street-story .ccab-dot-art{width:32px;height:32px;display:block;transition:transform .16s ease,filter .16s ease;pointer-events:none}
+.cc-about #street-story [data-ppp-heading]{font:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;display:inline-block}
+.cc-about #street-story button:focus-visible{outline:2px solid var(--text-primary);outline-offset:-2px}
+.cc-about #street-story .ccab-ppp-nav button:active .ccab-dot-art{transform:translateY(2px);filter:none}
+@media(hover:hover) and (pointer:fine){.cc-about #street-story .ccab-dots button:hover:not(:active) .ccab-dot-art{transform:translateY(-2px);filter:drop-shadow(0 2px 1px #0002)}.cc-about #street-story [data-ppp-heading]:hover{color:var(--about-accent-text,var(--clay))}.cc-about #street-story .ccab-ppp-arrow:hover{background:color-mix(in srgb,currentColor 8%,transparent)}}
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){.cc-about #street-story .ccab-ppp-nav{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.cc-about #street-story .ccab-dot-art{transition:none}}
+
+/* Static external symbol references avoid browser invalidation on href mutation. */
+.cc-about #street-story .ccab-dots button[aria-pressed="true"] .ccab-art-inactive,.cc-about #street-story .ccab-dots button[aria-pressed="false"] .ccab-art-active{display:none}
+
+/* Out-of-flow pause control: visible only during keyboard focus, no sixth visible button. */
+.cc-about #street-story .ccab-ppp-nav .ccab-ppp-play{position:absolute;left:50%;top:-32px;transform:translateX(-50%);width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border-radius:4px}
+.cc-about #street-story .ccab-ppp-nav .ccab-ppp-play:focus-visible{width:max-content;height:auto;min-height:28px;padding:4px 9px;clip-path:none;overflow:visible;background:var(--cream);color:var(--text-primary);z-index:2}
