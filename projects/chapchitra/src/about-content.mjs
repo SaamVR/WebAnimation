@@ -1,3 +1,4 @@
+import {mountAboutWorkers} from './about-workers.mjs';
 // Original owner-approved template body, scoped to the About route.
 export const artworkManifest={
   "art-01": {
@@ -7,18 +8,18 @@ export const artworkManifest={
   },
   "art-02": {
     "label": "Art 2",
-    "asset": null,
-    "alt": ""
+    "asset": "/assets/about/botanical.png",
+    "alt": "Botanical leaf illustration"
   },
   "art-03": {
     "label": "Art 3\nDome · 800 × 460",
-    "asset": null,
-    "alt": ""
+    "asset": "/assets/about/architecture.png",
+    "alt": "Architectural illustration"
   },
   "art-04": {
     "label": "Art 4\nBowl · 800 × 400",
-    "asset": null,
-    "alt": ""
+    "asset": "/assets/about/tools.png",
+    "alt": "Illustrated printmaking tools"
   },
   "art-05": {
     "label": "Art 5\nTall half circle\n500 × 1400",
@@ -82,9 +83,10 @@ function installArtwork(el,theme='People'){
  const slot=artworkManifest[el.dataset.aboutArt];if(!slot)return;
  const entry=slot.variants?.[theme]||slot.asset;
  const existing=el.querySelector('img');if(existing)existing.remove();
- if(entry){const img=document.createElement('img');img.src=entry;img.alt=slot.alt;el.append(img)}
+ if(entry){const img=document.createElement('img');img.src=entry;img.alt=slot.alt;img.decoding='async';el.append(img);el.dataset.artComplete='true'}
 }
 root.querySelectorAll('[data-about-art]').forEach(el=>installArtwork(el));
+mountAboutWorkers(root);
 
 /* Use layout border-box measurements, not animated bounding rectangles.
    Device pixel ratio includes desktop page zoom. The label reports physical
