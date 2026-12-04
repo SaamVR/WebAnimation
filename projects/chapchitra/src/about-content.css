@@ -360,7 +360,8 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 
 /* Prints owner composition: fixed shape geometry; independent transparent art. */
 .cc-about #street-story .ccab-prints-forest{--c:#172419}
-.cc-about #street-story .ccab-prints-beige{--c:#d8cec2}
+.cc-about #street-story .ccab-prints-beige{--c:var(--color-warm-beige)}
+.cc-about #street-story .ccab-prints-mushroom{--c:var(--color-mushroom-gray)}
 .cc-about #street-story #big[data-ppp-theme="Prints"]{overflow:visible}
 .cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:7% auto auto 0;width:136%;height:auto;object-fit:contain;pointer-events:none}
 .cc-about #street-story #round[data-ppp-theme="Prints"] img{inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
