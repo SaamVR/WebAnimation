@@ -353,10 +353,10 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about #street-story #round[data-ppp-theme="Places"] img{inset:0;width:100%;height:100%;object-fit:contain}
 
 .cc-about #street-story #big[data-ppp-theme="People"]{overflow:visible}
-.cc-about #street-story .ccab-people-worker{position:absolute;left:11.45%;top:12.3%;width:130.8%;aspect-ratio:1;pointer-events:none;transform:scaleX(-1);overflow:visible}
+.cc-about #street-story .ccab-people-worker{position:absolute;left:-25.5%;top:auto;bottom:5.6%;width:156.96%;aspect-ratio:1;pointer-events:none;transform:scaleX(-1);overflow:visible}
 .cc-about #street-story .ccab-people-worker[hidden]{display:none!important}
 .cc-about #street-story .ccab-people-worker svg{display:block;width:100%;height:100%;pointer-events:none}
-@media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story .ccab-people-worker{left:0;top:auto;bottom:5%;width:100%}}
+@media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story .ccab-people-worker{left:-10%;top:auto;bottom:4.73%;width:120%}}
 
 /* Prints owner composition: fixed shape geometry; independent transparent art. */
 .cc-about #street-story .ccab-prints-forest{--c:#172419}
