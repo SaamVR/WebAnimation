@@ -34,7 +34,7 @@ export const artworkManifest={
     "variants": {
       "People": null,
       "Places": "/assets/about/ppp-places-storefront.png",
-      "Prints": null
+      "Prints": "/assets/about/ppp-prints-tee.png"
     }
   },
   "people-places-prints-round": {
@@ -44,7 +44,7 @@ export const artworkManifest={
     "variants": {
       "People": "/assets/about/ppp-people-portraits.png",
       "Places": "/assets/about/ppp-places-coffeehouse.png",
-      "Prints": null
+      "Prints": "/assets/about/ppp-prints-patch.png"
     }
   },
   "value-01": {
@@ -86,7 +86,7 @@ function installArtwork(el,theme='People'){
  const existing=el.querySelector('img');if(existing)existing.remove();
  const isPPP=el.dataset.aboutArt.startsWith('people-places-prints-');
  if(isPPP){el.dataset.pppTheme=theme;delete el.dataset.artComplete}
- if(entry){const img=document.createElement('img');img.src=entry;img.alt=isPPP?(el.id==='big'?'Illustrated CHAPCHITRA storefront':theme==='People'?'Illustrated portraits':'Illustrated coffeehouse gathering'):slot.alt;img.decoding='async';el.append(img);el.dataset.artComplete='true'}
+ if(entry){const img=document.createElement('img');img.src=entry;img.alt=isPPP?(theme==='Prints'?(el.id==='big'?'Yellow printed T-shirt with design, fabric and colour notes':'Illustrated stitched fabric patch'):el.id==='big'?'Illustrated CHAPCHITRA storefront':theme==='People'?'Illustrated portraits':'Illustrated coffeehouse gathering'):slot.alt;img.decoding='async';el.append(img);el.dataset.artComplete='true'}
 }
 root.querySelectorAll('[data-about-art]').forEach(el=>installArtwork(el));
 mountAboutWorkers(root);
@@ -138,7 +138,7 @@ window.addEventListener('pagehide',e=>{if(!e.persisted){openingObserver?.disconn
 const themes = [
   ['People','The individuals, characters, artists and everyday encounters that inspire what we create.','forest','clay'],
   ['Places','The streets, landscapes, cultural memories and familiar corners of Bengal that shape our visual language.','clay','sage'],
-  ['Prints','Where imagination takes physical form, turning original artwork into something you can wear.','sage','forest']
+  ['Prints','Where imagination takes physical form, turning original artwork into something you can wear.','prints-beige','prints-forest']
 ];
 const dots = root.querySelectorAll('.ccab-dots button');
 dots.forEach((dot, i) => dot.addEventListener('click', () => {
@@ -147,7 +147,7 @@ dots.forEach((dot, i) => dot.addEventListener('click', () => {
   root.querySelector('#desc').textContent = text;
   for (const [id, colour, shape] of [['round', round, 'Circle\n600 × 600'], ['big', big, 'Large half circle\n700 × 1330']]) {
     const el = root.querySelector('#'+id);
-    el.classList.remove('ccab-forest','ccab-clay','ccab-sage'); el.classList.add('ccab-'+colour);
+    el.classList.remove('ccab-forest','ccab-clay','ccab-sage','ccab-prints-beige','ccab-prints-forest'); el.classList.add('ccab-'+colour);
     el.dataset.label = name + '\n' + shape; installArtwork(el,name); measureArt(el);
   }
   dots.forEach(d => d.setAttribute('aria-pressed', d === dot));

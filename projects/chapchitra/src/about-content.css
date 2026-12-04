@@ -357,3 +357,11 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about #street-story .ccab-people-worker[hidden]{display:none!important}
 .cc-about #street-story .ccab-people-worker svg{display:block;width:100%;height:100%;pointer-events:none}
 @media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story .ccab-people-worker{left:0;top:auto;bottom:5%;width:100%}}
+
+/* Prints owner composition: fixed shape geometry; independent transparent art. */
+.cc-about #street-story .ccab-prints-forest{--c:#172419}
+.cc-about #street-story .ccab-prints-beige{--c:#d8cec2}
+.cc-about #street-story #big[data-ppp-theme="Prints"]{overflow:visible}
+.cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:7.5% auto auto 4%;width:116%;height:auto;object-fit:contain;pointer-events:none}
+.cc-about #street-story #round[data-ppp-theme="Prints"] img{inset:9%;width:82%;height:82%;object-fit:contain;pointer-events:none}
+@media(max-width:1000px),(hover:none),(pointer:coarse){.cc-about #street-story #big[data-ppp-theme="Prints"] img{inset:50% auto auto 0;width:100%;transform:translateY(-50%)}}
