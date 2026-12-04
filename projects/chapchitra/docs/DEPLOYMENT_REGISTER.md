@@ -1,6 +1,6 @@
 # CHAPCHITRA cumulative development and deployment register
 
-Last updated 2026-11-28. Current authorization: development, GitHub saves, Windows localhost only. NO online preview or deployment.
+Last updated 2026-12-04. Single authorized Render deployment completed and verified. Current authorization: development, GitHub saves, Windows localhost only. NO additional online preview or deployment.
 
 | Status | Work | Immutable checkpoint / source |
 |---|---|---|
@@ -9,7 +9,7 @@ Last updated 2026-11-28. Current authorization: development, GitHub saves, Windo
 | Development completed; owner review pending; NOT approved for deployment | Artist's Edit three exact miniature Lottie workers; 343 native tests, 10/10 playback cases; WebKit frame pacing remains below target | PR #173; implementation c3da7e08478d28e5109a4fedab44d0e5942aa848; Windows performance report |
 | Development in local review; NOT approved for deployment | Artist's Edit three-cycle miniature worker playback, native finite repeats at original speed; no customization changes | PR #173; current branch HEAD; playback QA required |
 | Owner-approved awaiting deployment | None newly authorized for deployment | Explicit scoped approval required |
-| Render | No deployment authorized; keep linked branch unchanged while auto-deploy is enabled | deploy/chapchitra-render-review; verify service and deployed SHA before future authorized deploy |
+| Render | Authorized consolidated deployment completed; no further deployment authorized | c8012aa0cd9fe4744082bd5d5263ee9415d4fd8a; dep-dc90uu15efls73aop900; keep linked branch unchanged |
 
 Stable Vercel URL: https://chapchitra-motion-demo-git-feature-chapchitra-wor-bf5ac1-samvrc.vercel.app/
 Routine review: http://localhost:4173/ (Windows). Use actual screenshots and MP4 evidence, never new online preview builds.
@@ -43,3 +43,12 @@ Future handoffs: read both AGENTS.md and UNIFIED_STAGING_WORKFLOW.md, this regis
 - Run 47227074269 at 6c72a26453425b82182686bf1a7b1b65343d851a: scope/build, C02 and C08 passed; combined gate failed at legacy C03 mobile PDP flight assumption and Hero01 pre-announcement-removal absolute position. Pricing 93/93, two-sided 54/54, mobile/navbar/footer and owner refinement checks passed. Do not discard historical failure.
 - Test-only correction e940e5a6e1609519de46efe14cf5ea39e1f6c7ab (development), 648276db238c4ab39357d85cb342ef5c637a5e29 (PR 177): C03 full flight lifecycle on visible mobile catalog cards, offscreen PDP acknowledgment/no camera scroll checks; Hero01 compensates exact removed 34px announcement while preserving 306px paper and all artwork, animation and navigation assertions. No runtime edits relative to local publication. Local C03 89 passed, one iPad cleanup timeout; isolated iPad retry 18/18 clean (historical failure retained). Hero01 all 5 profiles passed. Exact candidate CI run 47229724946 scope/native/build passed; remaining mandatory jobs pending at this checkpoint. Branch protection remains active.
 - Only difference between integration/development application trees is this register. Render current live 4d92d78c66b88f60f3795fc706a0e5c1deea423c, dep-dc71n1cipgvc73aelbvg (pre-merge baseline). Merge only after exact-head full applicable gate passes. No second deploy; verify Render API, release SHA, runtime hashes, geometry and browser functionality after automatic deploy. Then revert to localhost-only development.
+
+## 2026-12-04 - Consolidated Render release completed
+
+- Final navbar correction: b47721baf3ca47e1d0dd7bc37a4c4958ab1f90a6 development; 105da5a3e0d4ade4af73fe840bf70ca5edb6a561 exact PR candidate. Read live scroll range on consumption instead of nested root/body ResizeObservers; preserves approved navbar behavior. Focused native tests passed 4/4. Final native/build 355/355.
+- Exact mandatory GitHub Actions run https://github.com/SaamVR/WebAnimation/actions/runs/47230240286: all four applicable jobs SUCCESS (scope/native/build; combined browser; C08 exact timing; C02). Unrelated isolated favorites job conditionally skipped by existing workflow. Browser log: pricing/storage 93/93, two-sided 54/54, C03 101/101, footer 251/251, owner refinement 73/73, Hero01 5 profiles, C05 pass. Earlier failures retained above; no bypass or changed protection.
+- PR #177 merged after gates passed: c8012aa0cd9fe4744082bd5d5263ee9415d4fd8a. Existing Render service srv-dbmu3ubbc2fs73auj78g auto-deployed once, dep-dc90uu15efls73aop900, live 2026-12-04T00:55:45.524Z. No redundant manual deployment.
+- Hosted verification of exact live SHA: 12/12 routes HTTP 200/noindex, 50/50 protected hashes, release manifest SHA verified, 6/6 About geometry browser profiles. Evidence F:/CHAPCHITRA-F-ARTIFACTS/BrowserStorageFinal-20261204/release-105da5a/render-verification-c8012aa0cd9f.json. All verified profiles zero page errors/network writes. Physical iPad not tested; checkout remains simulated, not real order acceptance.
+- Windows localhost synchronized to b47721baf3ca47e1d0dd7bc37a4c4958ab1f90a6; application tree matches merge apart from deployment register, protected hashes checked, 14/14 post-publication smoke, rollback retained. Prior pricing/geometry evidence and exact final CI retained without relabeling source. Local proof F:/CHAPCHITRA-F-ARTIFACTS/BrowserStorageFinal-20261204/release-105da5a/published-proof.json.
+- DISPOSITION: RELEASE COMPLETE; single-use owner authorization consumed. Return to localhost-only development and safe GitHub development branches. No new Render deployment, Vercel publication, online preview, production/main change or protected deployment-branch update unless separately owner authorized. Record this entry on development branch only.
