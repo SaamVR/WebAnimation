@@ -92,13 +92,20 @@ body[data-page="checkout"] #siteHeader .nav-left,body[data-page="checkout"] #sit
  .cc-buy-confirm[data-c07-finished="true"] .cc-buy-grid{animation:none}
 }
 
-/* C07 review: reserve a full, uncropped square beside the success copy on wide screens. */
+/* C07 owner review: center the full, uncropped animation between the success
+   copy and demo notice on tablet/desktop. Mobile retains its approved DOM flow. */
 .cc-buy-success-copy{min-width:0}
-@media(min-width:900px){
- .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=active],.cc-buy-confirm .cc-buy-success-heading[data-c07-layout=settled]{display:grid;max-width:1100px;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,34vw,416px));align-items:center;column-gap:18px;transition:grid-template-columns .32s cubic-bezier(.22,.61,.36,1),column-gap .32s ease}
- .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=active] #packing-animation-slot{--c07-size:clamp(300px,34vw,416px);margin:0;justify-self:center}
- .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=settled]{grid-template-columns:minmax(0,1fr) 0px;column-gap:0}
- .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=settled] .cc-buy-success-copy{max-width:780px;margin:auto}
- .cc-buy-confirm #packing-animation-slot[data-c07-state=complete]{width:0;max-height:0}
+@media(min-width:761px){
+ .cc-buy-confirm .cc-buy-success-heading{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;
+  max-width:780px;row-gap:0;
+ }
+ .cc-buy-confirm .cc-buy-success-heading .cc-buy-success-copy{display:contents}
+ .cc-buy-confirm .cc-buy-success-heading .eyebrow{grid-area:1/1}
+ .cc-buy-confirm .cc-buy-success-heading h1{grid-area:2/1}
+ .cc-buy-confirm .cc-buy-success-copy p:not(.eyebrow):not(.cc-buy-muted):not(.cc-buy-reference){grid-area:3/1}
+ .cc-buy-confirm #packing-animation-slot{grid-area:4/1;--c07-size:clamp(280px,min(36vw,45vh),400px);margin:0 auto}
+ .cc-buy-confirm .cc-buy-success-heading .cc-buy-muted{grid-area:5/1}
+ .cc-buy-confirm .cc-buy-success-heading .cc-buy-reference{grid-area:6/1;margin-top:6px;margin-bottom:12px!important}
+ .cc-buy-confirm #packing-animation-slot[data-c07-state="complete"]{max-height:0;margin:0 auto}
 }
-@media(prefers-reduced-motion:reduce){.cc-buy-confirm .cc-buy-success-heading[data-c07-layout]{transition:none}}
