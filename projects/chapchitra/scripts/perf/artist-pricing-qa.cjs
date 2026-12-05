@@ -88,7 +88,9 @@ async function open(p){
    const tagPage=p=>{p.__ccProfile=id;p.on('console',m=>{if(m.text().startsWith('CC_RESIZE_DIAGNOSTIC '))console.error(id,m.text())});return p};
    let p=tagPage(await ctx.newPage());await open(p); await exerciseStorage(p,id);
    record(id+' price below wooden stage',await p.evaluate(()=>{const a=document.querySelector('.cc-worktable-price');return !document.querySelector('.cc-worktable-stage').contains(a)}));
-   record(id+' no horizontal overflow',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+   const overflow=await p.evaluate(()=>{const width=innerWidth,scrollWidth=document.documentElement.scrollWidth;const offenders=[...document.querySelectorAll('body *')].map(e=>({e,r:e.getBoundingClientRect()})).filter(({r})=>r.width>0&&(r.right>width+2||r.left< -2)).sort((a,b)=>Math.max(b.r.right-width,-b.r.left)-Math.max(a.r.right-width,-a.r.left)).slice(0,15).map(({e,r})=>({tag:e.tagName,id:e.id,className:String(e.className?.baseVal??e.className),left:r.left,right:r.right,width:r.width,position:getComputedStyle(e).position,overflow:getComputedStyle(e).overflow}));return {width,scrollWidth,clientWidth:document.documentElement.clientWidth,visualViewport:visualViewport?.width,fonts:document.fonts.status,offenders}}); 
+   record(id+' no horizontal overflow',overflow.scrollWidth<=overflow.width+2,overflow);
+   if(overflow.scrollWidth>overflow.width+2)await p.screenshot({path:path.join(dir,id+'-overflow.png'),fullPage:true});
    await total(p,'৳450');await sel(p,'printSize','A3');await total(p,'৳450');
    await upload(p,'front.png');await total(p,'৳650');await sel(p,'printSize','A4');await total(p,'৳550');
    await turn(p,'back');await total(p,'৳550');await sel(p,'printSize','A3');
