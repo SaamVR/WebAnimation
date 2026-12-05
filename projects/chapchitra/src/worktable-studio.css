@@ -916,6 +916,15 @@
 .cc-worktable-price-action .cc-manual-art-button .cc-sketch-copy{
  width:calc(100% - 16px);max-width:calc(100% - 16px);white-space:normal;
 }
+/* WebKit can expose the unshifted absolute text plane as scrollable overflow
+   inside native grid buttons. Center by layout insets, not X translation;
+   keep the same face-relative vertical anchor and original press depth. */
+.cc-worktable-upload-row .cc-manual-art-button.cc-sketch .cc-sketch-copy,
+.cc-worktable-price-action .cc-manual-art-button.cc-sketch .cc-sketch-copy{
+ left:8px;right:8px;width:auto;max-width:none;
+ transform:translateY(-50%) translateY(var(--cc-long-press,var(--cc-press-depth,0px)));
+}
+
 @media(min-width:1101px){
  .cc-worktable-rail{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,1.05fr) minmax(0,.76fr)}
  .cc-worktable-field{padding-inline:16px}
