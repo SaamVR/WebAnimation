@@ -47,15 +47,8 @@ body[data-page="checkout"] #siteHeader .nav-left,body[data-page="checkout"] #sit
 .cc-buy-confirm .cc-buy-totals{margin-bottom:6px}
 .cc-buy-confirm .cc-buy-summary .cc-buy-muted{margin-bottom:0}
 .cc-buy-confirm .cc-buy-grid>div>p{margin-bottom:6px}
-.cc-buy-confirm[data-confirmation-enter="ready"] .cc-buy-success-mark{animation:cc-confirm-mark .42s cubic-bezier(.22,.61,.36,1) both}
-.cc-buy-confirm[data-confirmation-enter="ready"] .cc-buy-success-heading>:not(.cc-buy-success-mark){animation:cc-confirm-copy .38s .12s ease-out both}
-.cc-buy-confirm[data-confirmation-enter="ready"] .cc-buy-grid{animation:cc-confirm-copy .4s .2s ease-out both}
-@keyframes cc-confirm-mark{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
-@keyframes cc-confirm-copy{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.cc-buy-confirm .cc-buy-grid{grid-template-columns:1fr}.cc-buy-confirm .cc-buy-success-heading h1{font-size:clamp(30px,8vw,40px)}}
-@media(prefers-reduced-motion:reduce){.cc-buy-confirm[data-confirmation-enter="ready"] *{animation:none!important}}
 
-@media(prefers-reduced-motion:no-preference){.cc-buy-confirm[data-confirmation-enter="pending"] .cc-buy-success-heading,.cc-buy-confirm[data-confirmation-enter="pending"] .cc-buy-grid{visibility:hidden}}
 
 :root[data-theme="dark"] .cc-buy-confirm .cc-buy-success-heading .eyebrow{color:var(--color-warm-beige)}
 @media(min-width:761px) and (max-height:800px){
@@ -72,4 +65,47 @@ body[data-page="checkout"] #siteHeader .nav-left,body[data-page="checkout"] #sit
 .cc-buy-confirm .cc-buy-totals>div{padding:2px 0}
 .cc-buy-confirm .cc-buy-totals .cc-buy-total{margin-top:3px;padding-top:5px}
 .cc-buy-confirm .cc-buy-summary .cc-buy-muted{font-size:11px;line-height:1.35}
+}
+
+
+/* C07: owner-exact square export. Order status and detail controls stay visible. */
+.cc-buy-confirm #packing-animation-slot{
+ --c07-size:clamp(240px,32vw,344px);
+ position:relative;display:grid;place-items:center;width:clamp(86px,12vh,108px);
+ max-height:108px;aspect-ratio:1;margin:8px auto 0;overflow:visible;
+ transition:max-height .32s cubic-bezier(.22,.61,.36,1),margin .32s ease;
+}
+.cc-buy-confirm #packing-animation-slot[data-c07-fresh="true"],
+.cc-buy-confirm #packing-animation-slot[data-c07-state="fallback"]{width:min(100%,var(--c07-size));max-height:var(--c07-size)}
+#packing-animation-slot .cc-c07-check{width:clamp(86px,12vh,108px);height:auto;display:block}
+#packing-animation-slot .cc-c07-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none;visibility:hidden}
+#packing-animation-slot .cc-c07-stage>svg,#packing-animation-slot .cc-c07-stage>img{display:block;width:100%;height:100%;object-fit:contain}
+#packing-animation-slot[data-c07-state="playing"] .cc-c07-stage,#packing-animation-slot[data-c07-state="fallback"] .cc-c07-stage{visibility:visible}
+#packing-animation-slot[data-c07-state="playing"] .cc-c07-check,#packing-animation-slot[data-c07-state="fallback"] .cc-c07-check,#packing-animation-slot[data-c07-state="complete"] .cc-c07-check{visibility:hidden}
+.cc-buy-confirm #packing-animation-slot[data-c07-state="complete"]{max-height:0;margin:0 auto;overflow:hidden}
+.cc-buy-confirm #packing-animation-slot[data-c07-state="check"]{width:clamp(86px,12vh,108px);max-height:108px}
+.cc-buy-confirm[data-c07-finished="true"] .cc-buy-grid{animation:cc-c07-settle .32s cubic-bezier(.22,.61,.36,1) both}
+@keyframes cc-c07-settle{from{transform:translateY(4px)}to{transform:none}}
+@media(max-width:760px){.cc-buy-confirm #packing-animation-slot{--c07-size:clamp(220px,72vw,280px)}}
+@media(prefers-reduced-motion:reduce){
+ .cc-buy-confirm #packing-animation-slot{transition:none}
+ .cc-buy-confirm[data-c07-finished="true"] .cc-buy-grid{animation:none}
+}
+
+/* C07 owner review: center the full, uncropped animation between the success
+   copy and demo notice on tablet/desktop. Mobile retains its approved DOM flow. */
+.cc-buy-success-copy{min-width:0}
+@media(min-width:761px){
+ .cc-buy-confirm .cc-buy-success-heading{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;
+  max-width:780px;row-gap:0;
+ }
+ .cc-buy-confirm .cc-buy-success-heading .cc-buy-success-copy{display:contents}
+ .cc-buy-confirm .cc-buy-success-heading .eyebrow{grid-area:1/1}
+ .cc-buy-confirm .cc-buy-success-heading h1{grid-area:2/1}
+ .cc-buy-confirm .cc-buy-success-copy p:not(.eyebrow):not(.cc-buy-muted):not(.cc-buy-reference){grid-area:3/1}
+ .cc-buy-confirm #packing-animation-slot{grid-area:4/1;--c07-size:clamp(280px,min(36vw,45vh),400px);margin:0 auto}
+ .cc-buy-confirm .cc-buy-success-heading .cc-buy-muted{grid-area:5/1}
+ .cc-buy-confirm .cc-buy-success-heading .cc-buy-reference{grid-area:6/1;margin-top:6px;margin-bottom:12px!important}
+ .cc-buy-confirm #packing-animation-slot[data-c07-state="complete"]{max-height:0;margin:0 auto}
 }

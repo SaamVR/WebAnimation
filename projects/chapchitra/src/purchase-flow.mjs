@@ -4,6 +4,11 @@ import {sketchButton} from './handdrawn-buttons.mjs';
 import {shirtSilhouette} from './components.mjs';
 import {readArtwork} from './purchase-artwork.mjs';
 export const PREFS='chapchitra-purchase-demo-v1',ORDER='chapchitra-demo-order-v1',COUPON='DEMO10';
+// Only successfully stored demo orders may arm C07. Consume before the first paint.
+const C07_PENDING='chapchitra-c07-pending-order-v1';
+export function armPackingPlayback(reference,storage){try{if(typeof reference==='string'&&reference)(storage??globalThis.sessionStorage).setItem(C07_PENDING,reference)}catch{}}
+export function consumePackingPlayback(reference,storage){try{const s=storage??globalThis.sessionStorage;if(!reference||s.getItem(C07_PENDING)!==reference)return false;s.removeItem(C07_PENDING);return true}catch{return false}}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,d)=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')??d}catch{return d}};
 export function prefs(){const p=read(PREFS,{});return {coupon:p?.coupon===COUPON?COUPON:'',notes:typeof p?.notes==='string'?p.notes.slice(0,500):'',qty:p?.qty&&typeof p.qty==='object'?p.qty:{}}}
@@ -55,19 +60,18 @@ export function checkoutErrors(fields,rows){
 export function validate(fields,rows){const errors=checkoutErrors(fields,rows);if(Object.keys(errors).length)throw Error(Object.values(errors)[0]);return true}
 export function makeOrder(f,rows,p,reference){validate(f,rows);return {schema:1,reference,rows,totals:totals(rows,p.coupon),delivery:{name:f.first.trim()+' '+f.last.trim(),address:f.address.trim(),area:f.area.trim(),district:f.district,postcode:f.postcode?.trim()||''},payment:f.payment,notes:f.notes?.slice(0,500)||''}}
 export const readOrder=()=>{const o=read(ORDER,null);return o?.schema===1&&typeof o.reference==='string'&&Array.isArray(o.rows)&&o.totals&&o.delivery?o:null};
-// Stable replacement mount for the owner-supplied Lottie asset.
-export function confirmationSuccessMarkup(reference){return '<header class="cc-buy-heading cc-buy-success-heading"><div id="packing-animation-slot" class="cc-buy-success-mark" data-animation-slot="order-confirmation" role="img" aria-label="Order placed successfully"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49" fill="var(--color-press-green,#293D2D)"/><path d="M27 51 43 67 74 35" fill="none" stroke="#F6F7F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="eyebrow">CHAPCHITRA · DEMONSTRATION</p><h1>Order Placed Successfully!</h1><p>Thank you for shopping with CHAPCHITRA.</p><p class="cc-buy-muted">This is a demonstration order. No payment was processed and no commercial order or delivery was created.</p><p class="cc-buy-reference">Demo reference · '+esc(reference)+'</p></header>'}
-export function confirmationMarkup(o){if(!o)return '<section class="wrap cc-buy">'+title('Order confirmation','No demonstration order has been placed.')+btn('Continue shopping',{href:'/shop/'})+'</section>';return '<section class="wrap cc-buy cc-buy-confirm" data-confirmation-enter="pending">'+confirmationSuccessMarkup(o.reference)+'<div class="cc-buy-grid"><div><h2>Delivery information</h2><p>'+esc(o.delivery.name)+'<br>'+esc(o.delivery.address)+'<br>'+esc(o.delivery.area)+', '+esc(o.delivery.district)+' '+esc(o.delivery.postcode)+'<br>Bangladesh</p><p>Payment: '+esc(({cod:'Cash on Delivery',bkash:'bKash',online:'Online payment'})[o.payment])+' (simulated)</p>'+btn('Continue shopping',{href:'/shop/'})+'</div><aside class="cc-buy-summary"><h2>Order summary</h2><div class="cc-buy-summary-items" role="region" tabindex="0" aria-label="Ordered products">' +o.rows.map(r=>row(r,true)).join('')+'</div>'+totalMarkup(o.totals)+'</aside></div></section>'}
-// Route layout and fonts settle before the confirmation entrance.
-export async function mountConfirmation(root,view=window){
+// The order status is visible immediately, before decorative media loads.
+export function confirmationSuccessMarkup(reference,playC07=false){return '<header class="cc-buy-heading cc-buy-success-heading" data-c07-layout="'+(playC07?'active':'compact')+'"><div class="cc-buy-success-copy"><p class="eyebrow">CHAPCHITRA · DEMONSTRATION</p><h1>Order Placed Successfully!</h1><p>Thank you for shopping with CHAPCHITRA.</p><p class="cc-buy-muted">This is a demonstration order. No payment was processed and no commercial order or delivery was created.</p><p class="cc-buy-reference">Demo reference · '+esc(reference)+'</p></div><div id="packing-animation-slot" class="cc-buy-success-mark" data-animation-slot="order-confirmation" data-c07-fresh="'+(playC07?'true':'false')+'" data-c07-state="'+(playC07?'loading':'idle')+'" role="img" aria-label="Order placed successfully"><svg class="cc-c07-check" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="49" fill="var(--color-press-green,#293D2D)"/><path d="M27 51 43 67 74 35" fill="none" stroke="#F6F7F5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="cc-c07-stage" aria-hidden="true"></div></div></header>'}
+export function confirmationMarkup(o,playC07=false){if(!o)return '<section class="wrap cc-buy">'+title('Order confirmation','No demonstration order has been placed.')+btn('Continue shopping',{href:'/shop/'})+'</section>';return '<section class="wrap cc-buy cc-buy-confirm" data-confirmation-enter="static">'+confirmationSuccessMarkup(o.reference,playC07)+'<div class="cc-buy-grid"><div><h2>Delivery information</h2><p>'+esc(o.delivery.name)+'<br>'+esc(o.delivery.address)+'<br>'+esc(o.delivery.area)+', '+esc(o.delivery.district)+' '+esc(o.delivery.postcode)+'<br>Bangladesh</p><p>Payment: '+esc(({cod:'Cash on Delivery',bkash:'bKash',online:'Online payment'})[o.payment])+' (simulated)</p>'+btn('Continue shopping',{href:'/shop/'})+'</div><aside class="cc-buy-summary"><h2>Order summary</h2><div class="cc-buy-summary-items" role="region" tabindex="0" aria-label="Ordered products">' +o.rows.map(r=>row(r,true)).join('')+'</div>'+totalMarkup(o.totals)+'</aside></div></section>'}
+// Success information never waits for fonts, decorative media or C07.
+export function mountConfirmation(root,view=window){
  const panel=root.querySelector('.cc-buy-confirm');if(!panel)return;
- const top=()=>view.scrollTo({top:0,left:0,behavior:'instant'});top();
- const sheet=root.ownerDocument.querySelector('link[href="/purchase-flow.css"]');
- if(sheet&&!sheet.sheet)await new Promise(done=>{sheet.addEventListener('load',done,{once:true});sheet.addEventListener('error',done,{once:true});view.setTimeout(done,1500)});
- await root.ownerDocument.fonts?.ready;
- await new Promise(done=>view.requestAnimationFrame(()=>view.requestAnimationFrame(done)));
- if(!panel.isConnected)return;top();
- panel.dataset.confirmationEnter=view.matchMedia('(prefers-reduced-motion: reduce)').matches?'static':'ready';
+ view.scrollTo({top:0,left:0,behavior:'instant'});
+ panel.dataset.confirmationEnter='static';
+ const slot=panel.querySelector('#packing-animation-slot');
+ if(slot)void import('/motion/c07/confirmation.mjs').then(m=>m.mountC07(slot,panel,view)).catch(()=>{
+  slot.dataset.c07State='check';slot.dataset.c07Fresh='false';slot.closest('header').dataset.c07Layout='compact';
+ });
 }
 export function mountCheckout(root,getRows,onSubmit){
  const form=root.querySelector('#purchaseCheckout');if(!form)return;

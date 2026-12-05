@@ -1,4 +1,4 @@
-import {bagMarkup,renderBag,checkoutMarkup,confirmationMarkup,prefs,qtyFor,rowsFor,PREFS,ORDER,COUPON,makeOrder,readOrder,mountCheckout,mountConfirmation,hydratePreviews} from './purchase-flow.mjs';
+import {bagMarkup,renderBag,checkoutMarkup,confirmationMarkup,prefs,qtyFor,rowsFor,PREFS,ORDER,COUPON,makeOrder,readOrder,mountCheckout,mountConfirmation,hydratePreviews,armPackingPlayback,consumePackingPlayback} from './purchase-flow.mjs';
 import {saveArtwork,removeArtwork,pruneArtwork} from './purchase-artwork.mjs';
 import {aboutMarkup,mountAbout} from './about-content.mjs';
 import { journalEditorial, articleEditorial } from './journal-editorial.mjs';
@@ -706,6 +706,7 @@ async function boot(){
   return pageTop(kicker,title,description)+'<section class="wrap route-content empty-panel"><p>'+secondary+'</p>'+sketchButton({label:'Explore Samples',variant:'compact',tone:'forest',href:'/shop/'})+'</section>';
  }
  function mainPage(){
+  const confirmationOrder=route==='confirmation'?readOrder():null;
   switch(route){
    case 'home':return home();
    case 'shop':return shop();
@@ -718,7 +719,7 @@ async function boot(){
    case 'account':return emptyRoute('GUEST MODE','Your Account','Authentication has not been integrated, so every visitor is treated as logged out.','There is no login, customer profile, notification bell or order history in this structural demo.');
    case 'bag':return bag();
    case 'checkout':return checkoutMarkup(purchaseRows(),purchasePrefs);
-   case 'confirmation':return confirmationMarkup(readOrder());
+   case 'confirmation':return confirmationMarkup(confirmationOrder,!!confirmationOrder&&consumePackingPlayback(confirmationOrder.reference));
    default:return emptyRoute('NOT FOUND','Page unavailable','The destination was not found.','Return to the demo storefront.');
   }
  }
@@ -1053,8 +1054,9 @@ async function boot(){
    const rows=purchaseRows(),ref='CC-DEMO-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)).slice(0,8).toUpperCase();
    const order=makeOrder(fields,rows,purchasePrefs,ref);sessionStorage.setItem(ORDER,JSON.stringify(order));
    demoBag.clear();artistDemoBag=[];persistDemoBag();sessionStorage.removeItem(ARTIST_CART_STORAGE_KEY);sessionStorage.removeItem(PREFS);
-   location.assign('/order-confirmation/');
+   armPackingPlayback(order.reference);location.assign('/order-confirmation/');
   });
+  if(route==='checkout'&&app.querySelector('#purchaseCheckout'))void import('/motion/c07/confirmation.mjs').then(m=>m.scheduleC07Preload(window)).catch(()=>{});
   if(route==='confirmation'){void hydratePreviews(app);void mountConfirmation(app)}
  // Global delegation (no card flicker from full grid rebuild except explicit favorite interaction).
  document.addEventListener('click',e=>{const btn=e.target.closest('[data-favorite]');if(btn)updateFav(btn.dataset.favorite)});
