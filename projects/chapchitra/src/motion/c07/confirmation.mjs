@@ -74,7 +74,8 @@ export async function mountC07(slot,panel,view=window){
  if(!stage)return;
  const fresh=slot.dataset.c07Fresh==='true', media=view.matchMedia('(prefers-reduced-motion: reduce)');
  let actor,initTimer,playTimer,poster,active=true,started=false,terminal=false;
- const setState=value=>{slot.dataset.c07State=value};
+ const heading=slot.closest('.cc-buy-success-heading');
+ const setState=value=>{slot.dataset.c07State=value;if(heading)heading.dataset.c07Layout=value==='complete'?'settled':value==='check'?'compact':'active'};
  const cleanupActor=()=>{
   view.clearTimeout(initTimer);view.clearTimeout(playTimer);
   if(actor){const old=actor;actor=null;try{old.destroy()}catch{}}
@@ -115,10 +116,10 @@ export async function mountC07(slot,panel,view=window){
    if(!active||terminal||started||!actor||!slot.isConnected)return;
    if(media.matches){showPoster('reduced-motion');return}
    if(actor.totalFrames!==132||actor.frameRate!==30){fail();return}
-   view.clearTimeout(initTimer);started=true;
+   view.clearTimeout(initTimer);
    slot.dataset.c07InitMs=String(Math.round(now()-t0));
    slot.dataset.c07Frames='132';slot.dataset.c07Fps='30';slot.dataset.c07Plays='1';
-   actor.goToAndStop(0,true);setState('playing');playStart=now();previous=playStart;
+   actor.goToAndStop(0,true);setState('playing');playStart=now();previous=playStart;started=true;
    actor.play();playTimer=view.setTimeout(fail,15000);
   };
   actor.addEventListener('DOMLoaded',begin);

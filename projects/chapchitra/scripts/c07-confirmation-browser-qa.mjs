@@ -54,11 +54,11 @@ async function submitOrder(p,submit){
  return o.reference;
 }
 async function profile(browser,name,{width,height,theme='light',reduced=false,failAsset=false,record=false,negative=false}){
- const r={name,width,height,theme,reduced,failAsset,engine:browser.browserType().name(),browserVersion:browser.version(),status:'FAIL',errors:[],missing:[],writes:[],requests:[],console:[]};
+ const r={name,width,height,theme,reduced,failAsset,engine:browser.browserType().name(),browserVersion:browser.version(),status:'FAIL',errors:[],missing:[],writes:[],requests:[],console:[],consoleDetails:[]};
  const ctx=await browser.newContext({viewport:{width,height},hasTouch:width<1000,isMobile:width<600,colorScheme:theme,reducedMotion:reduced?'reduce':'no-preference',serviceWorkers:'block',...(record?{recordVideo:{dir:out,size:{width:Math.min(width,960),height:Math.round(height*Math.min(width,960)/width)}}}:{})});
  const p=await ctx.newPage(), video=p.video();
  p.on('pageerror',e=>r.errors.push(e.message));
- p.on('console',m=>{if(m.type()==='error')r.console.push(m.text())});
+ p.on('console',m=>{if(m.type()==='error'){r.console.push(m.text());r.consoleDetails.push({page:p.url(),message:m.text(),source:m.location()})}});
  p.on('request',req=>{const u=new URL(req.url());if(!['GET','HEAD','OPTIONS'].includes(req.method()))r.writes.push(req.method()+' '+u.pathname);if([asset,runtime,poster].includes(u.pathname))r.requests.push({path:u.pathname,document:new URL(p.url()||origin).pathname})});
  p.on('response',res=>{if(res.url().startsWith(origin)&&res.status()>=400&&!res.url().endsWith('/favicon.ico'))r.missing.push([res.status(),res.url()])});
  if(failAsset)await ctx.route('**/assets/c07/chapchitra-c07.json',route=>route.abort('failed'));
@@ -102,6 +102,7 @@ async function profile(browser,name,{width,height,theme='light',reduced=false,fa
    assert.equal(await p.locator(stage+' svg').count(),0);
    assert.equal(r.requests.filter(x=>x.path===asset).length,1);r.refreshNoReplay=true;
    await p.getByRole('link',{name:'Continue shopping',exact:true}).click({timeout:90000});await p.waitForURL('**/shop/',{timeout:90000});
+   await p.locator('#siteHeader').waitFor({timeout:90000});await p.locator('#shopProducts .product-card').first().waitFor({timeout:90000});
    await p.goBack({waitUntil:'domcontentloaded',timeout:90000});
    await p.getByRole('heading',{name:'Order Placed Successfully!',exact:true}).waitFor({timeout:90000});
    assert.equal(await p.locator(stage+' svg').count(),0);r.backNoReplay=true;
@@ -134,6 +135,9 @@ async function visual(browser){
   const c=await startCheckout(p,{prefetch:true});await submitOrder(p,c.submit);
   await p.locator(slot+'[data-c07-state="playing"]').waitFor({timeout:90000});
   const actual=await p.evaluate(frames=>{const s=document.querySelector('#packing-animation-slot .cc-c07-stage');const a=window.lottie.getRegisteredAnimations().find(a=>a.wrapper===s||a.renderer?.svgElement?.parentNode===s);if(!a)throw Error('Integrated Lottie actor missing');a.pause();return frames.map(f=>{a.goToAndStop(f,true);const svg=s.querySelector('svg').cloneNode(true);svg.setAttribute('width','512');svg.setAttribute('height','512');svg.removeAttribute('style');return new XMLSerializer().serializeToString(svg)})},frames);
+  // Capture embedded-image frames in the live actor document, where Lottie's image resources remain valid.
+  await p.evaluate(()=>{const s=document.querySelector('#packing-animation-slot .cc-c07-stage');document.body.append(s);s.style.cssText='position:fixed!important;inset:0!important;width:512px!important;height:512px!important;visibility:visible!important;display:block!important;overflow:hidden!important;background:transparent!important;z-index:999999!important';s.querySelector('svg').style.cssText='width:512px;height:512px;display:block';document.documentElement.style.setProperty('background','transparent','important');document.body.style.setProperty('background','transparent','important');for(const child of document.body.children)if(child!==s)child.style.setProperty('display','none','important')});
+  const live={};for(const f of [93,111,125,130,131]){await p.evaluate(async f=>{const s=document.querySelector('.cc-c07-stage');const a=window.lottie.getRegisteredAnimations().find(a=>a.wrapper===s||a.renderer?.svgElement?.parentNode===s);a.goToAndStop(f,true);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},f);live[f]=await p.screenshot({omitBackground:true})}
   await p.close();
   const ref=await ctx.newPage({reducedMotion:'reduce'});await ref.emulateMedia({reducedMotion:'reduce'});await ref.goto(pathToFileURL(reference).href);
   const originals=await ref.evaluate(frames=>frames.map(f=>{const svg=renderFrame(f).cloneNode(true);svg.setAttribute('width','512');svg.setAttribute('height','512');return new XMLSerializer().serializeToString(svg)}),frames);await ref.close();
@@ -141,7 +145,7 @@ async function visual(browser){
   const png=async(svg)=>{await capture.setContent('<!doctype html><html><head><style>html,body{margin:0;padding:0;background:transparent}svg{display:block;width:512px;height:512px}</style></head><body>'+svg+'</body></html>',{waitUntil:'load'});return capture.screenshot({omitBackground:true})};
   const cells=[],scores=[],tile=170,cols=4,rowH=tile*2+28;
   for(let i=0;i<frames.length;i++){
-   const f=frames[i],a=await png(actual[i]),b=await png(originals[i]);
+   const f=frames[i],a=live[f]||await png(actual[i]),b=await png(originals[i]);
    const ar=await sharp(a).ensureAlpha().raw().toBuffer(),br=await sharp(b).ensureAlpha().raw().toBuffer(),s=score(ar,br);scores.push({frame:f,...s});
    await writeFile(join(out,'frame-'+String(f).padStart(3,'0')+'-integrated.png'),a);
    const x=(i%cols)*tile,y=Math.floor(i/cols)*rowH;

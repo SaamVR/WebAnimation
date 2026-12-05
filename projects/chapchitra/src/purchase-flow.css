@@ -91,3 +91,14 @@ body[data-page="checkout"] #siteHeader .nav-left,body[data-page="checkout"] #sit
  .cc-buy-confirm #packing-animation-slot{transition:none}
  .cc-buy-confirm[data-c07-finished="true"] .cc-buy-grid{animation:none}
 }
+
+/* C07 review: reserve a full, uncropped square beside the success copy on wide screens. */
+.cc-buy-success-copy{min-width:0}
+@media(min-width:900px){
+ .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=active],.cc-buy-confirm .cc-buy-success-heading[data-c07-layout=settled]{display:grid;max-width:1100px;grid-template-columns:minmax(0,1fr) minmax(0,clamp(300px,34vw,416px));align-items:center;column-gap:18px;transition:grid-template-columns .32s cubic-bezier(.22,.61,.36,1),column-gap .32s ease}
+ .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=active] #packing-animation-slot{--c07-size:clamp(300px,34vw,416px);margin:0;justify-self:center}
+ .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=settled]{grid-template-columns:minmax(0,1fr) 0px;column-gap:0}
+ .cc-buy-confirm .cc-buy-success-heading[data-c07-layout=settled] .cc-buy-success-copy{max-width:780px;margin:auto}
+ .cc-buy-confirm #packing-animation-slot[data-c07-state=complete]{width:0;max-height:0}
+}
+@media(prefers-reduced-motion:reduce){.cc-buy-confirm .cc-buy-success-heading[data-c07-layout]{transition:none}}
