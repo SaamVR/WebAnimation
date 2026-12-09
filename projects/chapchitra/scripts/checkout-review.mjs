@@ -36,7 +36,7 @@ try{
     await page.waitForURL('**/checkout/');
     const form=page.locator('#purchaseCheckout'),submit=form.locator('button[type="submit"]');
     await form.locator('[name="fullName"]').waitFor();
-    assert.deepEqual(await form.locator('fieldset legend').allTextContents(),['Contact & delivery','Payment method']);
+    assert.deepEqual(await form.locator('fieldset legend').allTextContents(),['Contact Details','Payment method']);
     assert.deepEqual(await form.locator('input:not([type=radio]),select,textarea').evaluateAll(es=>es.map(e=>e.name)),['fullName','country','phone','email','district','area','address']);
     assert.equal(await form.locator('[name="country"]').inputValue(),'Bangladesh');
     assert.equal(await form.locator('[name="country"]').getAttribute('readonly'),'');
