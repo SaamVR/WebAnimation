@@ -37,3 +37,19 @@ test('full name is trimmed and removed inputs cannot override fixed defaults',()
  const o=makeOrder({...f,fullName:'  Demo Name  ',shipping:'express',billing:'different',postcode:'9999',notes:'injected'},rows,p,'CC-DEMO-1234');
  assert.equal(o.delivery.name,'Demo Name');assert.equal(o.shipping,'demo');assert.equal(o.billing,'same');assert.equal(o.delivery.postcode,'');assert.equal(o.notes,p.notes);
 });
+
+test('checkout header is simplified and coupon uses the original Compact component',()=>{
+ const html=checkoutMarkup(rows,p);
+ assert.doesNotMatch(html,/CHAPCHITRA · DEMONSTRATION|Preview only\.|Contact &amp; delivery/);
+ assert.match(html,/<h1>Checkout<\/h1>/);assert.match(html,/<legend>Contact Details<\/legend>/);
+ assert.match(html,/Demonstration only\. Use fictional contact details/);
+ const bag=bagMarkup();assert.match(bag,/cc-compact-artwork cc-buy-coupon-button/);assert.match(bag,/compact-button-forest\.svg/);
+ assert.doesNotMatch(bag,/cc-sketch--inline/);
+});
+test('tab draft preserves bounded visible values only and rejects unsupported payment and district',async()=>{
+ const {checkoutDraftFields}=await import('../src/purchase-flow.mjs');
+ const d=checkoutDraftFields({...f,phone:'123',area:'x'.repeat(110),country:'Other',card:'not stored',terms:'on'});
+ assert.deepEqual(d,{fullName:'Demo Customer',phone:'123',district:'Dhaka',area:'x'.repeat(100),address:'Demo address',payment:'bkash'});
+ assert.deepEqual(checkoutDraftFields({district:'wrong',payment:'real',notes:'x'}),{});
+ assert.deepEqual(checkoutDraftFields(null),{});
+});
