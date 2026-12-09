@@ -31,6 +31,10 @@ const read=async(page,selector)=>page.locator(selector+' svg.cc-owner-toggle-svg
   clipStyle:getComputedStyle(day).clipPath,
   svgBox:svg.getBoundingClientRect().toJSON(),
   buttonBox:svg.closest('button').getBoundingClientRect().toJSON(),
+  actionBoxes:[...document.querySelectorAll('#app > .site-header .nav-actions .nav-icon:not(.cc-theme-toggle)')].filter(el=>el.getBoundingClientRect().width>0).map(el=>{
+   const r=el.getBoundingClientRect(),disk=getComputedStyle(el,'::before');
+   return {x:r.x,y:r.y,width:r.width,height:r.height,diskWidth:disk.width,diskHeight:disk.height,diskColor:disk.backgroundColor};
+  }),
   sliderTransform:svg.querySelector('[data-toggle-role=slider]').getAttribute('transform'),
   sliderBaseFill:getComputedStyle(svg.querySelector('[id$="sliding-circle-inside-fill"] g > path')).fill,
   sliderGrainFill:getComputedStyle(svg.querySelector('[id$="sliding-circle-inside-fill"] > g:nth-child(2)')).fill,
@@ -142,19 +146,28 @@ for(const profile of profiles){
    assert(end.artworkInk===(theme==='dark'?'rgb(41, 61, 45)':'rgb(138, 80, 59)'),
     'reversed illustrator ink palette wrong: '+end.artworkInk);
    // Outer Illustrator geometry must stay fixed *inside its own control*.
-   // The approved desktop/tablet theme changes the size of OTHER nav icon
-   // hitboxes, shifting the whole nav action group by exactly 12px.
-   // Requiring unchanged viewport X confuses that preexisting layout with
-   // movement of the artwork; enforce both constraints independently.
+   // Approved 51689c486: light/dark nav action hitboxes are invariant;
+   // dark 36px Cream optical disks do not change their layout geometry.
+   // Enforce both the whole row position and the original pill geometry.
    const localX=(frame)=>frame.svgBox.x-frame.buttonBox.x;
    assert(Math.abs(localX(start)-localX(end))<0.8&&
     Math.abs(start.svgBox.width-end.svgBox.width)<0.8,
     'Illustrator pill shifted or scaled relative to its unchanged button');
-   const expectedGroupDelta=profile.width<=430?0:(theme==='dark'?-12:12);
+   const expectedGroupDelta=0;
    const groupDelta=end.buttonBox.x-start.buttonBox.x;
    assert(Math.abs(groupDelta-expectedGroupDelta)<1,
     'Theme-specific approved navbar action geometry changed: '+
      JSON.stringify({observed:groupDelta,expected:expectedGroupDelta}));
+   if(profile.width>430){
+    assert(start.actionBoxes.length===4&&end.actionBoxes.length===4,'four desktop/tablet actions required');
+    for(let i=0;i<4;i++){
+     const a=start.actionBoxes[i],b=end.actionBoxes[i];
+     assert(['x','y','width','height'].every(key=>Math.abs(a[key]-b[key])<1),'approved action hitbox moved or resized across theme');
+     assert(a.width>=43.5&&a.height>=43.5,'approved 44px action hitbox lost');
+     const dark=theme==='dark'?a:b;
+     assert(dark.diskWidth==='36px'&&dark.diskHeight==='36px'&&dark.diskColor==='rgb(244, 235, 228)','approved dark Cream optical disk changed');
+    }
+   }
    assert(await button.getAttribute('aria-pressed')===(theme==='dark'?'false':'true'),'ARIA state not updated');
    await capture(page,profile.name+'-'+theme+'-finished-navbar');
    await button.click();
@@ -222,7 +235,16 @@ async function installDeterministicFrameAdvance(page){
     window.requestAnimationFrame=callback=>{
      pending.push(callback);return 0x70000000+(++sequence);
     };
-    document.querySelector(sel).click();
+    // Freeze the test clock only for the synchronous controller call.
+    // A slow WebKit layout flush must not shift startedAt relative to the
+    // deterministic 150ms sample. Restore the real clock before painting.
+    const clockDescriptor=Object.getOwnPropertyDescriptor(performance,'now');
+    Object.defineProperty(performance,'now',{configurable:true,value:()=>origin});
+    try{document.querySelector(sel).click();}
+    finally{
+     if(clockDescriptor)Object.defineProperty(performance,'now',clockDescriptor);
+     else delete performance.now;
+    }
    },
    frameAt,
    release(){

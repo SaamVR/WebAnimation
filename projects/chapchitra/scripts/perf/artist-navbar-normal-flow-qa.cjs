@@ -287,7 +287,7 @@ async function run(browser,engine,width,height){
  const stagingPush=process.env.GITHUB_REF==='refs/heads/deploy/chapchitra-render-review';
  if(process.env.GITHUB_HEAD_REF==='feature/chapchitra-illustrated-theme-toggle-20261123'||
     process.env.GITHUB_HEAD_REF==='feature/chapchitra-dark-slider-cream-circular-bag-badge-20261123'||
-    stagingPush){
+    process.env.GITHUB_BASE_REF==='deploy/chapchitra-render-review'||stagingPush){
   const {spawnSync}=require('node:child_process');
   const pathQA=path.resolve(__dirname,'../illustrated-theme-toggle-browser-qa.mjs');
   const publicRoot='https://chapchitra-webanimation.onrender.com';
