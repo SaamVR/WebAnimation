@@ -467,4 +467,6 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 @media(min-width:1001px) and (hover:hover) and (pointer:fine){
  .cc-about #values{--values-composition:min(336px,100%)}
  .cc-about #values .ccab-shape{height:auto;min-height:0}
+ /* Reserve the internal divider width on the final card without drawing an outside border. */
+ .cc-about #values .ccab-value-list li:last-child{padding-right:11px}
 }
