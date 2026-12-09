@@ -114,3 +114,44 @@ body[data-page="checkout"] #siteHeader .nav-left,body[data-page="checkout"] #sit
  .cc-buy-confirm .cc-buy-demo-disclosure p:last-child{margin-bottom:0;font-weight:600}
  .cc-buy-confirm #packing-animation-slot[data-c07-state="complete"]{max-height:0;margin:0 auto}
 }
+
+/* Owner review: bag composition, scoped to the bag. The original product
+   column stays at its approved desktop width while the summary moves up. */
+.cc-buy-bag .cc-buy-bag-main{min-width:0}
+.cc-buy-bag .cc-buy-heading{margin:0 0 28px}
+.cc-buy-bag .cc-buy-heading h1{font-size:clamp(28.8px,4vw,51.2px);margin:0 0 8px}
+.cc-buy-bag .cc-buy-heading p{font-size:12px;margin:0}
+.cc-buy-bag{padding-top:clamp(24px,2.3vw,34px)}
+@media(min-width:1200px){
+ .cc-buy.cc-buy-bag{width:min(1320px,calc(100% - 80px));max-width:1320px}
+ .cc-buy-bag .cc-buy-grid{grid-template-columns:minmax(0,718px) minmax(0,402px);gap:clamp(56px,calc(100% - 1120px),200px);justify-content:space-between}
+}
+@media(max-width:760px){
+ .cc-buy-bag .cc-buy-heading h1{font-size:32px}
+}
+/* Exact approved dark palette; scope excludes confirmation and other routes. */
+:root[data-theme="dark"] :is(.cc-buy-bag,.cc-buy-checkout) .cc-buy-summary{
+ background:var(--color-walnut);
+ color:var(--color-cream);
+}
+:root[data-theme="dark"] .cc-buy-checkout .cc-buy-radio:has(:checked){
+ background:var(--color-terracotta);
+ color:var(--color-cream);
+ border-color:var(--border-subtle);
+}
+/* The existing long forest and neutral Illustrator exports have identical
+   geometry, differing only in paint tokens. Reuse the neutral poster before
+   hydration and its exact original four colors on the same vector artwork
+   after hydration. CSS theme switching preserves the native submit element,
+   original press/hover controller and unchanged light-mode artwork. */
+:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"]{
+ --cc-label:var(--color-graphite);
+ --cc-ink:var(--theme-header);
+}
+:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-fallback{
+ content:url("/assets/long/long-button-neutral.svg?long=final-1");
+}
+:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st0{fill:var(--color-terracotta)!important}
+:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st1{fill:#E4E3DE!important}
+:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st2{fill:var(--color-mushroom-gray)!important}
+:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st3{fill:var(--color-graphite)!important}
