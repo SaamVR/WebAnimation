@@ -21,6 +21,7 @@ async function run(browser,name,width,height,theme){
   await p.waitForURL('**/checkout/');const form=p.locator('#purchaseCheckout');
   // Baseline capture may run against the older approved form; both versions
   // place the same name and empty postcode in the confirmation fixture.
+  await form.waitFor({timeout:60000});
   const legacy=mode==='baseline'&&await form.locator('[name="first"]').count()===1;
   const fields={...(legacy?{first:'Demo',last:'Customer'}:{fullName:'Demo Customer'}),phone:'01712345678',email:'demo@example.test',area:'Demo area',address:'Fictional demo address'};
   for(const [n,v] of Object.entries(fields))await form.locator('[name="'+n+'"]').fill(v);
