@@ -47,7 +47,7 @@ async function submitOrder(p,submit){
  assert.equal(await heading.evaluate(e=>getComputedStyle(e).visibility),'visible');
  assert.ok(await p.getByRole('heading',{name:'Delivery information',exact:true}).isVisible());
  assert.ok(await p.getByRole('link',{name:'Continue shopping',exact:true}).isVisible());
- assert.ok(await p.getByText('This is a demonstration order. No payment was processed and no commercial order or delivery was created.',{exact:true}).isVisible());
+ const disclosure=p.getByText('This is a demonstration order. No payment was processed and no commercial order or delivery was created.',{exact:true}).filter({visible:true});assert.equal(await disclosure.count(),1);assert.ok(await disclosure.isVisible());
  assert.equal(await p.evaluate(()=>sessionStorage.getItem('chapchitra-c07-pending-order-v1')),null);
  const o=await p.evaluate(()=>JSON.parse(sessionStorage.getItem('chapchitra-demo-order-v1')));
  assert.ok(o.reference.startsWith('CC-DEMO-'));assert.equal(o.payment,'cod');assert.equal(await p.evaluate(()=>JSON.parse(sessionStorage.getItem('chapchitra-session-demo-bag-v1')||'[]').length),0);

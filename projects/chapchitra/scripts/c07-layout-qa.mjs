@@ -28,8 +28,14 @@ async function run(browser,name,width,height,theme){
   const geometry=await p.evaluate(layout);
   assert.equal(geometry.theme,theme);assert.ok(geometry.scroll<=width+1);const [label,h1,thanks,slot,notice,ref,grid,delivery,summary]=geometry.rects;
   assert.ok(Math.abs(slot[2]-slot[3])<1,'square canvas');assert.ok(Math.abs(slot[0]+slot[2]/2-width/2)<1,'centered on page');
-  if(width>760){const ordered=[label,h1,thanks,slot,notice,ref,grid];for(let i=1;i<ordered.length;i++)assert.ok(ordered[i][1]>=ordered[i-1][1]+ordered[i-1][3]-.5,'desktop vertical sequence '+i);assert.ok(summary[0]>delivery[0]+delivery[2]-1&&Math.abs(delivery[1]-summary[1])<2,'two-column order details')}
-  else{assert.ok(slot[1]>=ref[1]+ref[3]-.5,'approved mobile order');assert.ok(summary[1]>=delivery[1]+delivery[3]-.5,'mobile details stacked')}
+  if(width>760){
+   assert.ok([label,notice,ref].every(r=>r[2]===0&&r[3]===0),'demo text must not appear in desktop hero');
+   const ordered=[h1,thanks,slot,grid];for(let i=1;i<ordered.length;i++)assert.ok(ordered[i][1]>=ordered[i-1][1]+ordered[i-1][3]-.5,'desktop vertical sequence '+i);
+   const prior=Math.max(280,Math.min(width*.36,height*.45,400));assert.ok(Math.abs(slot[2]-prior*1.2)<.1,'desktop animation is 120% of prior size');
+   assert.ok(summary[0]>delivery[0]+delivery[2]-1&&Math.abs(delivery[1]-summary[1])<2,'two-column order details');
+   const disclosure=p.locator('.cc-buy-demo-disclosure');assert.ok(await disclosure.isVisible());const b=await disclosure.boundingBox();assert.ok(b.y>=grid[1]+grid[3]-.5,'demo disclosure below order details');
+  }
+  else{assert.equal(await p.locator('.cc-buy-demo-disclosure').isVisible(),false);assert.ok(slot[1]>=ref[1]+ref[3]-.5,'approved mobile order');assert.ok(summary[1]>=delivery[1]+delivery[3]-.5,'mobile details stacked')}
   await p.screenshot({path:join(out,name+'-frame111.png'),mask:[p.locator('.cc-buy-reference')],animations:'disabled'});
   const item={name,status:'PASS',geometry};
   if(width<=760&&mode==='verify'){

@@ -92,20 +92,23 @@ body[data-page="checkout"] #siteHeader .nav-left,body[data-page="checkout"] #sit
  .cc-buy-confirm[data-c07-finished="true"] .cc-buy-grid{animation:none}
 }
 
-/* C07 owner review: center the full, uncropped animation between the success
-   copy and demo notice on tablet/desktop. Mobile retains its approved DOM flow. */
+/* C07 owner review: clean centered desktop/tablet hero, with the full original
+   canvas at 120% of the previous responsive size. Mobile retains its approved flow.
+   Demo disclosure/reference remain available below the desktop order details. */
 .cc-buy-success-copy{min-width:0}
+.cc-buy-confirm .cc-buy-demo-disclosure{display:none}
 @media(min-width:761px){
  .cc-buy-confirm .cc-buy-success-heading{
   display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start;
   max-width:780px;row-gap:0;
  }
  .cc-buy-confirm .cc-buy-success-heading .cc-buy-success-copy{display:contents}
- .cc-buy-confirm .cc-buy-success-heading .eyebrow{grid-area:1/1}
- .cc-buy-confirm .cc-buy-success-heading h1{grid-area:2/1}
- .cc-buy-confirm .cc-buy-success-copy p:not(.eyebrow):not(.cc-buy-muted):not(.cc-buy-reference){grid-area:3/1}
- .cc-buy-confirm #packing-animation-slot{grid-area:4/1;--c07-size:clamp(280px,min(36vw,45vh),400px);margin:0 auto}
- .cc-buy-confirm .cc-buy-success-heading .cc-buy-muted{grid-area:5/1}
- .cc-buy-confirm .cc-buy-success-heading .cc-buy-reference{grid-area:6/1;margin-top:6px;margin-bottom:12px!important}
+ .cc-buy-confirm .cc-buy-success-heading :is(.eyebrow,.cc-buy-muted,.cc-buy-reference){display:none}
+ .cc-buy-confirm .cc-buy-success-heading h1{grid-area:1/1}
+ .cc-buy-confirm .cc-buy-success-copy p:not(.eyebrow):not(.cc-buy-muted):not(.cc-buy-reference){grid-area:2/1}
+ .cc-buy-confirm #packing-animation-slot{grid-area:3/1;--c07-size:clamp(336px,min(43.2vw,54vh),480px);margin:0 auto}
+ .cc-buy-confirm .cc-buy-demo-disclosure{display:block;max-width:880px;margin:18px auto 0;font-size:12px;color:var(--text-secondary);text-align:center}
+ .cc-buy-confirm .cc-buy-demo-disclosure p{margin:0 0 4px}
+ .cc-buy-confirm .cc-buy-demo-disclosure p:last-child{margin-bottom:0;font-weight:600}
  .cc-buy-confirm #packing-animation-slot[data-c07-state="complete"]{max-height:0;margin:0 auto}
 }
