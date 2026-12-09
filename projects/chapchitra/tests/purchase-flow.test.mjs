@@ -1,10 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {rowsFor,totals,validate,makeOrder,bagMarkup,checkoutMarkup,confirmationMarkup} from '../src/purchase-flow.mjs';import {catalog} from '../src/catalog.mjs';
 const side={hasArtwork:true,preset:'A4',editor:{x:0,y:0,adjustment:0,rotation:0}},p={coupon:'DEMO10',notes:'Demo note',qty:{custom_example123:2}};
 const rows=rowsFor(catalog,new Map([['study-001~M~red',2]]),[{id:'custom_example123',selection:{garment:'regular',size:'L',color:'blue',front:side,back:{...side,hasArtwork:false}}}],p);
-const f={first:'Demo',last:'Customer',phone:'01700000000',country:'Bangladesh',district:'Dhaka',area:'Demo area',address:'Demo address',payment:'bkash',billing:'same',shipping:'demo',terms:'on'};
+const f={fullName:'Demo Customer',phone:'01700000000',country:'Bangladesh',district:'Dhaka',area:'Demo area',address:'Demo address',payment:'bkash'};
 test('purchase rows are repriced and coupon arithmetic is deterministic',()=>{assert.equal(rows.length,2);assert.equal(rows[0].unit,450);assert.equal(rows[1].unit,550);assert.equal(rows[1].qty,2);assert.deepEqual(totals(rows,p.coupon),{subtotal:2000,discount:200,delivery:0,total:1800});assert.equal(totals(rows,'fake').discount,0)});
-test('purchase validation rejects missing consent, incorrect number and empty bag',()=>{assert.equal(validate(f,rows),true);assert.throws(()=>validate({...f,terms:''},rows));assert.throws(()=>validate({...f,phone:'123'},rows));assert.throws(()=>validate({...f,billing:'different'},rows));assert.throws(()=>validate(f,[]))});
-test('purchase pages are explicit demo; no payment credentials and packing placeholder',()=>{assert.match(bagMarkup(),/Shopping Bag/);const html=checkoutMarkup(rows,p);for(const label of ['Cash on Delivery','bKash','Online payment','Billing address','Place demo order','Edit shopping bag'])assert.ok(html.includes(label));assert.doesNotMatch(html,/name="(?:card|cvv|pin|password)"/);const o=makeOrder(f,rows,p,'CC-DEMO-1234');assert.equal(o.totals.total,1800);assert.match(confirmationMarkup(o),/packing-animation-slot/);assert.match(confirmationMarkup(o),/CC-DEMO-1234/);assert.doesNotMatch(confirmationMarkup(o),/01700000000/)});
+test('simplified purchase validation requires name, phone, delivery and payment but not removed fields',()=>{assert.equal(validate(f,rows),true);assert.throws(()=>validate({...f,fullName:' '},rows));assert.throws(()=>validate({...f,phone:'123'},rows));assert.throws(()=>validate({...f,payment:'real'},rows));assert.throws(()=>validate(f,[]))});
+test('purchase pages are explicit demo; no payment credentials and packing placeholder',()=>{assert.match(bagMarkup(),/Shopping Bag/);const html=checkoutMarkup(rows,p);for(const label of ['Cash on Delivery','bKash','Online payment','Full name','Place demo order','Edit shopping bag'])assert.ok(html.includes(label));assert.doesNotMatch(html,/name="(?:card|cvv|pin|password|first|last|postcode|shipping|billing|billingAddress|notes|terms)"/);assert.doesNotMatch(html,/Shipping method|Billing address|Order notes|I agree to the demonstration terms/);assert.match(html,/cc-buy-wide">Full name \*<input name="fullName" required/);const o=makeOrder(f,rows,p,'CC-DEMO-1234');assert.equal(o.totals.total,1800);assert.equal(o.delivery.name,'Demo Customer');assert.equal(o.delivery.postcode,'');assert.equal(o.shipping,'demo');assert.equal(o.billing,'same');assert.equal(o.notes,'Demo note');assert.match(confirmationMarkup(o),/Demo Customer/);assert.match(confirmationMarkup(o),/packing-animation-slot/);assert.match(confirmationMarkup(o),/CC-DEMO-1234/);assert.doesNotMatch(confirmationMarkup(o),/01700000000/)});
 
 test('Bangladesh phone normalizes national, international, spaced, Bengali and 00880 formats',async()=>{
  const {normalizeBangladeshPhone}=await import('../src/purchase-flow.mjs');
@@ -13,8 +13,8 @@ test('Bangladesh phone normalizes national, international, spaced, Bengali and 0
 });
 test('field errors are specific and all simulated methods can create orders',async()=>{
  const {checkoutErrors}=await import('../src/purchase-flow.mjs');
- const errors=checkoutErrors({...f,first:' ',last:'',phone:'123',email:'bad',district:'',area:'',address:'',billing:'different',terms:''},rows);
- for(const name of ['first','last','phone','email','district','area','address','billingAddress','terms'])assert.ok(errors[name],name);
+ const errors=checkoutErrors({...f,fullName:' ',phone:'123',email:'bad',district:'',area:'',address:''},rows);
+ for(const name of ['fullName','phone','email','district','area','address'])assert.ok(errors[name],name);
  for(const payment of ['cod','bkash','online'])for(const phone of ['01712345678','+8801712345678']){
   const fields={...f,payment,phone};assert.deepEqual(checkoutErrors(fields,rows),{});assert.equal(makeOrder(fields,rows,p,'CC-DEMO-1234').payment,payment)
  }
@@ -23,4 +23,17 @@ test('confirmation has owner exact copy and independently replaceable Press Gree
  const html=confirmationMarkup(makeOrder(f,rows,p,'CC-DEMO-1234'));
  for(const x of ['Order Placed Successfully!','Thank you for shopping with CHAPCHITRA.','data-animation-slot="order-confirmation"','--color-press-green,#293D2D','No payment was processed'])assert.ok(html.includes(x),x);
  assert.doesNotMatch(html,/PACKING ANIMATION|Artwork pending/);
+});
+
+test('legacy schema-one stored orders keep their original name and postcode without migration',async()=>{
+ const {readOrder,ORDER}=await import('../src/purchase-flow.mjs');
+ const old={schema:1,reference:'CC-DEMO-OLD',rows,totals:totals(rows,p.coupon),delivery:{name:'Legacy Customer',address:'Old demo address',area:'Demo area',district:'Dhaka',postcode:'1200'},payment:'online',notes:'Old note'};
+ const original=Object.getOwnPropertyDescriptor(globalThis,'sessionStorage');
+ Object.defineProperty(globalThis,'sessionStorage',{configurable:true,value:{getItem:key=>key===ORDER?JSON.stringify(old):null}});
+ try{assert.deepEqual(readOrder(),old);assert.match(confirmationMarkup(readOrder()),/Legacy Customer/);assert.match(confirmationMarkup(readOrder()),/Dhaka 1200/)}
+ finally{if(original)Object.defineProperty(globalThis,'sessionStorage',original);else delete globalThis.sessionStorage}
+});
+test('full name is trimmed and removed inputs cannot override fixed defaults',()=>{
+ const o=makeOrder({...f,fullName:'  Demo Name  ',shipping:'express',billing:'different',postcode:'9999',notes:'injected'},rows,p,'CC-DEMO-1234');
+ assert.equal(o.delivery.name,'Demo Name');assert.equal(o.shipping,'demo');assert.equal(o.billing,'same');assert.equal(o.delivery.postcode,'');assert.equal(o.notes,p.notes);
 });

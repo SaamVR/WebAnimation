@@ -19,8 +19,12 @@ async function run(browser,name,width,height,theme){
   await p.waitForFunction(()=>JSON.parse(sessionStorage.getItem('chapchitra-session-demo-bag-v1')||'[]').length>0);
   await p.goto(origin+'/bag/');await p.getByRole('link',{name:'Proceed to checkout',exact:true}).click({timeout:60000});
   await p.waitForURL('**/checkout/');const form=p.locator('#purchaseCheckout');
-  for(const [n,v] of Object.entries({first:'Demo',last:'Customer',phone:'01712345678',email:'demo@example.test',area:'Demo area',address:'Fictional demo address',postcode:'1200'}))await form.locator('[name="'+n+'"]').fill(v);
-  await form.locator('[name="district"]').selectOption('Dhaka');await form.locator('[name="terms"]').check();
+  // Baseline capture may run against the older approved form; both versions
+  // place the same name and empty postcode in the confirmation fixture.
+  const legacy=mode==='baseline'&&await form.locator('[name="first"]').count()===1;
+  const fields={...(legacy?{first:'Demo',last:'Customer'}:{fullName:'Demo Customer'}),phone:'01712345678',email:'demo@example.test',area:'Demo area',address:'Fictional demo address'};
+  for(const [n,v] of Object.entries(fields))await form.locator('[name="'+n+'"]').fill(v);
+  await form.locator('[name="district"]').selectOption('Dhaka');if(legacy)await form.locator('[name="terms"]').check();
   await p.waitForFunction(()=>sessionStorage.getItem('chapchitra-c07-prefetch-75059b1acb217101')?.length===345157,null,{timeout:30000});
   await form.locator('button[type=submit]').click();await p.waitForURL('**/order-confirmation/');
   await p.locator(s+'[data-c07-state="playing"]').waitFor({timeout:30000});
