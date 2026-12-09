@@ -73,7 +73,7 @@ export function mountCheckout(root,getRows,onSubmit){
  const form=root.querySelector('#purchaseCheckout');if(!form)return;
  if(form.dataset.checkoutMounted)return;form.dataset.checkoutMounted='true';
  const status=root.querySelector('#purchaseFormStatus'),submit=form.querySelector('button[type="submit"]');
- let attempted=false,submitting=false;
+ let attempted=false,submitting=false,lastValidatedFields='';
  function syncOptions(){
   root.querySelector('#purchasePaymentHelp').textContent=({cod:'Simulated cash on delivery. Nothing is charged.',bkash:'Simulated bKash. No account or PIN required.',online:'Simulated online payment. No card details required.'})[form.elements.payment.value]||'Select a simulated payment method.';
  }
@@ -94,6 +94,7 @@ export function mountCheckout(root,getRows,onSubmit){
  }
  function check({focus=false}={}){
   clearErrors();const fields=Object.fromEntries(new FormData(form)),errors=checkoutErrors(fields,getRows());
+  lastValidatedFields=JSON.stringify(fields);
   const email=form.elements.email;if(email.value.trim()&&email.validity.typeMismatch)errors.email='Enter a valid email address or leave this field blank.';
   let firstInvalid=null;
   // DOM order defines the first field, not the order of error discovery.
@@ -111,8 +112,12 @@ export function mountCheckout(root,getRows,onSubmit){
   if(focus&&firstInvalid){firstInvalid.focus({preventScroll:true});firstInvalid.scrollIntoView({block:'center',inline:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
   return {fields,errors};
  }
- form.addEventListener('change',()=>{syncOptions();if(attempted)check()});
- form.addEventListener('input',()=>{if(attempted)check()});
+ // Text input already validates on input. A subsequent blur/change with the
+ // same values must not remove and reinsert error elements during pointerdown
+ // on the illustrated submit button (WebKit can lose that click).
+ function checkChanged(){if(attempted&&JSON.stringify(Object.fromEntries(new FormData(form)))!==lastValidatedFields)check()}
+ form.addEventListener('change',()=>{syncOptions();checkChanged()});
+ form.addEventListener('input',checkChanged);
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(submitting)return;attempted=true;syncOptions();
   const {fields,errors}=check({focus:true});if(Object.keys(errors).length)return;
