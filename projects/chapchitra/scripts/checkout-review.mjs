@@ -55,7 +55,8 @@ try{
     await submit.click();await page.waitForURL('**/order-confirmation/',{timeout:20000});
     await page.getByRole('heading',{name:'Order Placed Successfully!',exact:true}).waitFor();
     assert.ok(await page.getByText('Thank you for shopping with CHAPCHITRA.',{exact:true}).isVisible());
-    assert.ok(await page.locator('[data-animation-slot="order-confirmation"] svg circle').isVisible());
+    await page.locator('#packing-animation-slot[data-c07-state="fallback"] img').waitFor({state:'visible'});
+    assert.ok(await page.locator('#packing-animation-slot img').evaluate(img=>img.complete&&img.naturalWidth===512&&img.src.endsWith('/completed-package.png')));
     assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('chapchitra-demo-order-v1')).payment),payment);
     assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('chapchitra-session-demo-bag-v1')||'[]').length),0);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'confirmation viewport overflow');

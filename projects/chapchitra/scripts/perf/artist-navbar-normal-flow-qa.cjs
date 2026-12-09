@@ -252,13 +252,42 @@ async function run(browser,engine,width,height){
   }
  }
 
+ // Consolidated About Us candidate: add a required portable browser gate without
+ // weakening any existing navbar, storage, pricing or animation assertions.
+ {
+  const {spawnSync}=require('node:child_process');
+  const aboutQA=path.resolve(__dirname,'about-consolidated-qa.cjs');
+  const isStage=process.env.GITHUB_REF==='refs/heads/deploy/chapchitra-render-review';
+  // Candidate is always checked first. The live check below is only on staging push.
+  const runAbout=(root,folder)=>{
+   const result=spawnSync(process.execPath,[aboutQA],{
+    cwd:path.resolve(__dirname,'../..'),
+    env:{...process.env,CC_ABOUT_QA_ROOT:root,CC_ABOUT_QA_OUT:path.resolve(folder)},
+    encoding:'utf8',stdio:'inherit',timeout:9*60*1000
+   });
+   if(result.error||result.status!==0){console.error('Consolidated About Us QA failed',result.error?.message||result.status);process.exitCode=2;}
+  };
+  runAbout(origin,'perf-results/shared-stage-about');
+  if(isStage){
+   const sha=process.env.GITHUB_SHA||'';
+   const live='https://chapchitra-webanimation.onrender.com';
+   let confirmed=false;
+   for(let attempt=0;attempt<72;attempt++){
+    try{const response=await fetch(live+'/releases/'+sha+'/release.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(response.ok&&(await response.json()).sourceSHA===sha){confirmed=true;break}}catch{}
+    await new Promise(done=>setTimeout(done,4000));
+   }
+   if(!confirmed){console.error('About Us exact live release marker unavailable',sha);process.exitCode=2;}
+   else runAbout(live,'perf-results/shared-stage-about-live');
+  }
+ }
+
  // C09 Illustrator toggle: strict native browser test in PR149; on the
  // STAGING PUSH the same test must use the PUBLIC Render URL, not localhost.
  // Wait until the live release marker proves Render deployed this exact SHA.
  const stagingPush=process.env.GITHUB_REF==='refs/heads/deploy/chapchitra-render-review';
  if(process.env.GITHUB_HEAD_REF==='feature/chapchitra-illustrated-theme-toggle-20261123'||
     process.env.GITHUB_HEAD_REF==='feature/chapchitra-dark-slider-cream-circular-bag-badge-20261123'||
-    stagingPush){
+    process.env.GITHUB_BASE_REF==='deploy/chapchitra-render-review'||stagingPush){
   const {spawnSync}=require('node:child_process');
   const pathQA=path.resolve(__dirname,'../illustrated-theme-toggle-browser-qa.mjs');
   const publicRoot='https://chapchitra-webanimation.onrender.com';
