@@ -14,6 +14,7 @@ try{
  if(process.env.CC_CHECKOUT_SHA){const h=await (await fetch(host+'/_cc_local_health')).json();assert.equal(h.sha,process.env.CC_CHECKOUT_SHA)}
  for(const [device,width,height] of [['desktop',1440,900],['tablet-portrait',834,1194],['tablet-landscape',1194,834],['mobile',390,844]]){
   for(const payment of ['cod','bkash','online']){
+   if(process.env.CC_CHECKOUT_CASES&&!process.env.CC_CHECKOUT_CASES.split(',').includes(device+'-'+payment))continue;
    const theme=payment==='bkash'?'dark':'light';
    const engine=device.startsWith('tablet')?wk:browser;
    const context=await engine.newContext({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',hasTouch:device!=='desktop',serviceWorkers:'block'});
@@ -40,6 +41,8 @@ try{
     assert.equal(await form.locator('[name="country"]').inputValue(),'Bangladesh');
     assert.equal(await form.locator('[name="country"]').getAttribute('readonly'),'');
     assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),theme);
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.cc-buy-fields')).display==='grid');
+    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
     const layout=await form.locator('.cc-buy-fields').evaluate(e=>{const box=n=>{const r=e.querySelector('[name="'+n+'"]').closest('label').getBoundingClientRect();return [r.x,r.y,r.width,r.height]};return {width:e.getBoundingClientRect().width,name:box('fullName'),country:box('country'),phone:box('phone'),email:box('email'),district:box('district'),area:box('area'),address:box('address')}});
     for(const n of ['name','country','address'])assert.ok(Math.abs(layout[n][2]-layout.width)<1,n+' full width');
     if(width>760){assert.ok(Math.abs(layout.phone[1]-layout.email[1])<1&&Math.abs(layout.district[1]-layout.area[1])<1,'paired fields');}else{assert.ok(layout.email[1]>layout.phone[1]&&layout.area[1]>layout.district[1],'mobile stacked fields');}
@@ -83,5 +86,5 @@ try{
    await writeFile(out+'/report.json',JSON.stringify(report,null,2));
   }
  }
- assert.equal(report.length,12);assert.ok(report.every(x=>x.result==='PASS'),'Checkout browser gate failed');
+ assert.equal(report.length,process.env.CC_CHECKOUT_CASES?process.env.CC_CHECKOUT_CASES.split(',').length:12);assert.ok(report.every(x=>x.result==='PASS'),'Checkout browser gate failed');
 }finally{await browser?.close();await wk?.close();server?.kill()}
