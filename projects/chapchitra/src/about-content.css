@@ -405,3 +405,47 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 /* Out-of-flow pause control: visible only during keyboard focus, no sixth visible button. */
 .cc-about #street-story .ccab-ppp-nav .ccab-ppp-play{position:absolute;left:50%;top:-32px;transform:translateX(-50%);width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border-radius:4px}
 .cc-about #street-story .ccab-ppp-nav .ccab-ppp-play:focus-visible{width:max-content;height:auto;min-height:28px;padding:4px 9px;clip-path:none;overflow:visible;background:var(--cream);color:var(--text-primary);z-index:2}
+
+
+/* Section 04 owner review: full bleed, 120% of the previous rendered
+   desktop art border boxes (reference DPR 1.25), and natural vertical flow.
+   The legacy column measure retains the exact responsive scaling basis;
+   the extra horizontal room is for the art and its spinning text rings. */
+.cc-about>section#values{
+ width:100%;max-width:none;margin-inline:0;
+ scroll-margin-top:var(--ccab-opening-top,82px);
+}
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about>section#values{
+  --values-old-inner:calc(min(25vw - .5px,359.5px) - 2 * var(--pad) - 1px);
+  --values-ring-size:min(348px,calc(1.2 * var(--values-old-inner)));
+  --values-arch-width:min(249.6px,calc(.918 * var(--values-old-inner)));
+  padding:24px 0 0;
+ }
+ .cc-about #values>h2{margin:0}
+ .cc-about #values .ccab-value-list{
+  grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 0;padding:0;
+ }
+ .cc-about #values .ccab-value-list li{
+  min-width:0;padding:22px min(10px,1vw) 18px;align-items:center;
+ }
+ .cc-about #values .ccab-shape{
+  width:100%;height:auto;min-height:max(var(--values-ring-size),calc(var(--values-arch-width) * 16 / 13));
+ }
+ .cc-about #values .ccab-seal{width:min(100%,var(--values-ring-size))}
+ .cc-about #values :is([data-about-art="value-01"],[data-about-art="value-03"]){
+  width:min(70.5%,230.4px);
+ }
+ .cc-about #values :is([data-about-art="value-02"],[data-about-art="value-04"]){
+  width:min(100%,var(--values-arch-width));aspect-ratio:13/16;
+ }
+ .cc-about #values .ccab-value-list li:last-child{
+  --values-arch-width:min(249.6px,calc(.918 * (var(--values-old-inner) + 1px)));
+ }
+ .cc-about #values .ccab-value-list h3{
+  width:min(100%,var(--values-old-inner));min-height:2.08em;margin-top:14px;
+ }
+ .cc-about #values .ccab-value-list p{
+  max-width:min(28ch,var(--values-old-inner));margin:10px auto 0;
+ }
+}
