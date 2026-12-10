@@ -123,6 +123,13 @@ jobs:
           CC_QA_ROOT: http://127.0.0.1:4272
           CC_QA_OUT: perf-results/shared-stage-navbar
         run: node scripts/perf/artist-navbar-normal-flow-qa.cjs
+      - name: Section 4 native Lottie playback and responsive review
+        if: ${{ hashFiles('projects/chapchitra/scripts/about-section4-browser-qa.mjs') != '' }}
+        working-directory: projects/chapchitra
+        env:
+          CC_QA_ROOT: http://127.0.0.1:4272
+          CC_QA_OUT: perf-results/shared-stage-section4
+        run: node scripts/about-section4-browser-qa.mjs
       - name: Browser report and screenshot retention
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
