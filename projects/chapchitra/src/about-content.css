@@ -482,11 +482,23 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about #street-story .ccab-ppp-subtitle{position:absolute;bottom:100%;left:0;width:100%;font-size:clamp(.9rem,calc(25 * var(--ppp-u)),1.3rem)}
 }
 
-/* Section 4 Art 1/2 only: keep original slot geometry, ring and palette. */
+/* Section 4 Art 1/2/4 only: keep original slot geometry, ring and palette. */
 .cc-about #values [data-value-motion] .ccab-value-person{display:none}
 .cc-about #values [data-value-motion] .ccab-value-final,
 .cc-about #values [data-value-motion] .ccab-value-lottie{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
-.cc-about #values [data-value-motion] .ccab-value-lottie{opacity:0}
+.cc-about #values [data-value-motion] .ccab-value-lottie{opacity:0;transition:opacity .18s ease;z-index:1}
 .cc-about #values [data-value-motion] .ccab-value-lottie[data-visible]{opacity:1}
-.cc-about #values [data-value-motion] .ccab-value-final[aria-hidden="true"]{visibility:hidden}
+.cc-about #values [data-value-motion] .ccab-value-final[aria-hidden="true"]{visibility:hidden;transition:visibility 0s .18s}
 .cc-about #values [data-value-motion] .ccab-value-lottie svg{display:block;width:100%;height:100%}
+
+/* Paint the existing breathing spaces, not new layout height or dividers.
+   Top: exact existing 20px external margin. Bottom: the first 20px of
+   Artist's Edit's already reserved upper area, masking adjacent colour. */
+.cc-about>section#values,.cc-about>section#values+section.ccab-edit{position:relative}
+.cc-about>section#values::before,.cc-about>section#values+section.ccab-edit::before{content:"";position:absolute;inset-inline:0;height:20px;background:var(--color-gallery-white);pointer-events:none;z-index:2}
+.cc-about>section#values::before{top:-21px}
+.cc-about>section#values+section.ccab-edit::before{top:-1px}
+@media(prefers-reduced-motion:reduce){
+ .cc-about #values [data-value-motion] .ccab-value-lottie,
+ .cc-about #values [data-value-motion] .ccab-value-final{transition:none}
+}
