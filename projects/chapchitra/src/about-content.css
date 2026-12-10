@@ -481,3 +481,12 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 @media(min-width:1001px) and (hover:hover) and (pointer:fine){
  .cc-about #street-story .ccab-ppp-subtitle{position:absolute;bottom:100%;left:0;width:100%;font-size:clamp(.9rem,calc(25 * var(--ppp-u)),1.3rem)}
 }
+
+/* Section 4 Art 1/2 only: keep original slot geometry, ring and palette. */
+.cc-about #values [data-value-motion] .ccab-value-person{display:none}
+.cc-about #values [data-value-motion] .ccab-value-final,
+.cc-about #values [data-value-motion] .ccab-value-lottie{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.cc-about #values [data-value-motion] .ccab-value-lottie{opacity:0}
+.cc-about #values [data-value-motion] .ccab-value-lottie[data-visible]{opacity:1}
+.cc-about #values [data-value-motion] .ccab-value-final[aria-hidden="true"]{visibility:hidden}
+.cc-about #values [data-value-motion] .ccab-value-lottie svg{display:block;width:100%;height:100%}
