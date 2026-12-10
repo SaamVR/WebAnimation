@@ -97,8 +97,8 @@
 .cc-about .ccab-values{border-top:1px solid var(--line);padding-top:clamp(64px,8vw,120px)}
 .cc-about .ccab-values>h2{text-align:center;font-size:clamp(2rem,4.2vw,3.8rem);padding-inline:var(--pad)}
 .cc-about .ccab-value-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
-.cc-about .ccab-value-list li{padding:var(--pad);text-align:center;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.cc-about .ccab-value-list li:last-child{border:0}
+.cc-about .ccab-value-list li{padding:var(--pad);padding-right:calc(var(--pad) + 1px);text-align:center;display:flex;flex-direction:column}
+.cc-about .ccab-value-list li:last-child{padding-right:var(--pad)}
 .cc-about .ccab-shape{height:320px;display:grid;place-items:center}
 .cc-about .ccab-seal{position:relative;width:min(100%,290px);aspect-ratio:1;display:grid;place-items:center}
 .cc-about .ccab-seal>.ccab-ph{width:68%}
@@ -146,7 +146,7 @@
 .cc-about .ccab-hero{grid-template-columns:1fr 1fr}
 .cc-about .ccab-hero>.ccab-hero-mid{grid-column:1/-1;order:-1}
 .cc-about .ccab-value-list{grid-template-columns:1fr 1fr}
-.cc-about .ccab-value-list li{border-bottom:1px solid var(--line)}
+.cc-about .ccab-value-list li:not(:last-child){padding-bottom:calc(var(--pad) + 1px)}
 .cc-about .ccab-edit,.cc-about .ccab-closing{grid-template-columns:1fr}
 .cc-about .ccab-edit-left{border:0}
 .cc-about .ccab-closing>div+div{border-left:0;border-top:1px solid var(--line)}
@@ -160,7 +160,7 @@
 .cc-about .ccab-hero-right .ccab-half-left{min-height:0}
 .cc-about .ccab-orbit .ccab-ring text{font-size:17px}
 .cc-about .ccab-value-list{grid-template-columns:1fr}
-.cc-about .ccab-value-list li{border-right:0}
+.cc-about .ccab-value-list li{padding-right:var(--pad)}
 }
 @media (prefers-reduced-motion:reduce){
 
@@ -467,6 +467,6 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 @media(min-width:1001px) and (hover:hover) and (pointer:fine){
  .cc-about #values{--values-composition:min(336px,100%)}
  .cc-about #values .ccab-shape{height:auto;min-height:0}
- /* Reserve the internal divider width on the final card without drawing an outside border. */
- .cc-about #values .ccab-value-list li:last-child{padding-right:11px}
+ /* Preserve the approved content geometry after removing the former dividers. */
+ .cc-about #values .ccab-value-list li{padding-right:11px}
 }
