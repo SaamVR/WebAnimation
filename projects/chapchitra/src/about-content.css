@@ -470,3 +470,6 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  /* Preserve the approved content geometry after removing the former dividers. */
  .cc-about #values .ccab-value-list li{padding-right:11px}
 }
+
+/* Owner review: external spacing only; the About page supplies the theme background. */
+.cc-about>section#street-story+section#values{margin-top:20px}
