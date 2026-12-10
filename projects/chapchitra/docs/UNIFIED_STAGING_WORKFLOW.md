@@ -1,5 +1,10 @@
 # CHAPCHITRA — unified staging and contributor workflow
 
+## Current controlling owner instruction — 2026-12-10
+
+**Read and follow [DEVELOPMENT_APPROVAL_DEPLOYMENT_RULE.md](operations/DEVELOPMENT_APPROVAL_DEPLOYMENT_RULE.md) before all CHAPCHITRA work.** It supersedes earlier conflicting approval, development and deployment procedures below. Approved development is consolidated on `development/chapchitra-approved`, which is non-deploying. Develop and publish immediately to localhost for review; owner **Approved** authorizes integration into that approved branch, not Render. Only a separate explicit **Deploy to Render** or equivalent authorizes one consolidated staging publication. Reuse valid evidence, run proportionate checks, preserve enforced repository/security protections and all approved work. Earlier deployment gate wording and dates below are historical where inconsistent with this controlling instruction. Include the rule in every handoff.
+
+
 ## Mandatory owner deployment gate — 2026-11-28 (supersedes earlier preview/redeploy guidance)
 
 **NO ONLINE PREVIEW OR DEPLOYMENT WITHOUT EXPLICIT OWNER AUTHORIZATION.** Applies to CHAPCHITRA on Vercel and Render. Routine development, GitHub commits and Windows localhost QA are allowed; online builds, previews, deploys and promotion are not. A build or Git merge is not approval. Prevent automatic hosting builds; verify Git deployment/preview settings before pushing or merging a connected branch. If settings cannot be verified or disabled, keep hosting-connected branches unchanged and use an isolated non-deploying development branch. App vercel.json disables Git deployment; project settings must be verified separately. Render auto-deploy must be disabled before touching its linked branch. Never alter unrelated services.

@@ -250,8 +250,8 @@ test('session-only demo bag supports simulated orders without real commerce',asy
  assert.match(app,/case 'confirmation':return confirmationMarkup/);
  assert.match(app,/sessionStorage\.setItem\(ORDER,JSON\.stringify\(order\)\)/);
  const purchase=await read('src/purchase-flow.mjs');
- assert.match(purchase,/no real order, charge or delivery is created/i);
- assert.match(purchase,/No payment credentials requested/);
+ assert.match(purchase,/Demonstration only\. Use fictional contact details\. No real order, payment or delivery; no payment credentials requested\./i);
+ assert.match(purchase,/no payment credentials requested/i);
  assert.doesNotMatch(purchase,/name="(?:card|cvv|pin|password)"/);
  assert.doesNotMatch(app,/localStorage\.setItem\(demoBagKey/);
 });

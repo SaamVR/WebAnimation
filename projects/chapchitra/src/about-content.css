@@ -97,8 +97,8 @@
 .cc-about .ccab-values{border-top:1px solid var(--line);padding-top:clamp(64px,8vw,120px)}
 .cc-about .ccab-values>h2{text-align:center;font-size:clamp(2rem,4.2vw,3.8rem);padding-inline:var(--pad)}
 .cc-about .ccab-value-list{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
-.cc-about .ccab-value-list li{padding:var(--pad);text-align:center;border-right:1px solid var(--line);display:flex;flex-direction:column}
-.cc-about .ccab-value-list li:last-child{border:0}
+.cc-about .ccab-value-list li{padding:var(--pad);padding-right:calc(var(--pad) + 1px);text-align:center;display:flex;flex-direction:column}
+.cc-about .ccab-value-list li:last-child{padding-right:var(--pad)}
 .cc-about .ccab-shape{height:320px;display:grid;place-items:center}
 .cc-about .ccab-seal{position:relative;width:min(100%,290px);aspect-ratio:1;display:grid;place-items:center}
 .cc-about .ccab-seal>.ccab-ph{width:68%}
@@ -146,7 +146,7 @@
 .cc-about .ccab-hero{grid-template-columns:1fr 1fr}
 .cc-about .ccab-hero>.ccab-hero-mid{grid-column:1/-1;order:-1}
 .cc-about .ccab-value-list{grid-template-columns:1fr 1fr}
-.cc-about .ccab-value-list li{border-bottom:1px solid var(--line)}
+.cc-about .ccab-value-list li:not(:last-child){padding-bottom:calc(var(--pad) + 1px)}
 .cc-about .ccab-edit,.cc-about .ccab-closing{grid-template-columns:1fr}
 .cc-about .ccab-edit-left{border:0}
 .cc-about .ccab-closing>div+div{border-left:0;border-top:1px solid var(--line)}
@@ -160,7 +160,7 @@
 .cc-about .ccab-hero-right .ccab-half-left{min-height:0}
 .cc-about .ccab-orbit .ccab-ring text{font-size:17px}
 .cc-about .ccab-value-list{grid-template-columns:1fr}
-.cc-about .ccab-value-list li{border-right:0}
+.cc-about .ccab-value-list li{padding-right:var(--pad)}
 }
 @media (prefers-reduced-motion:reduce){
 
@@ -405,3 +405,79 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 /* Out-of-flow pause control: visible only during keyboard focus, no sixth visible button. */
 .cc-about #street-story .ccab-ppp-nav .ccab-ppp-play{position:absolute;left:50%;top:-32px;transform:translateX(-50%);width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border-radius:4px}
 .cc-about #street-story .ccab-ppp-nav .ccab-ppp-play:focus-visible{width:max-content;height:auto;min-height:28px;padding:4px 9px;clip-path:none;overflow:visible;background:var(--cream);color:var(--text-primary);z-index:2}
+
+
+/* Section 04 owner review: full bleed, 120% of the previous rendered
+   desktop art border boxes (reference DPR 1.25), and natural vertical flow.
+   The legacy column measure retains the exact responsive scaling basis;
+   the extra horizontal room is for the art and its spinning text rings. */
+.cc-about>section#values{
+ width:100%;max-width:none;margin-inline:0;
+ scroll-margin-top:var(--ccab-opening-top,82px);
+}
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about>section#values{
+  --values-old-inner:calc(min(25vw - .5px,359.5px) - 2 * var(--pad) - 1px);
+  --values-composition:min(336px,100%);
+  padding:24px 0 0;
+ }
+ .cc-about #values>h2{margin:0}
+ .cc-about #values .ccab-value-list{
+  grid-template-columns:repeat(4,minmax(0,1fr));margin:30px 0 0;padding:0;
+ }
+ .cc-about #values .ccab-value-list li{
+  min-width:0;padding:14px min(10px,1vw) 18px;align-items:center;
+ }
+ .cc-about #values .ccab-value-list h3{
+  width:min(100%,var(--values-old-inner));min-height:2.08em;margin-top:14px;
+ }
+ .cc-about #values .ccab-value-list p{
+  max-width:min(28ch,var(--values-old-inner));margin:10px auto 0;
+ }
+}
+
+/* Final owner reference: 420 physical px / 380 physical px at DPR 1.25.
+   Each square uses real layout dimensions, and the circle is 380/420 of it.
+   On touch and narrow layouts retain the existing column count and flow. */
+.cc-about #values{--values-composition:min(290px,100%)}
+.cc-about #values .ccab-shape{width:100%;min-width:0}
+.cc-about #values .ccab-seal,
+.cc-about #values :is([data-about-art="value-02"],[data-about-art="value-04"]){
+ width:var(--values-composition);aspect-ratio:1;flex:none;
+}
+.cc-about #values :is([data-about-art="value-01"],[data-about-art="value-03"]){
+ width:calc(100% * 380 / 420);aspect-ratio:1;
+}
+.cc-about #values [data-about-art="value-01"]{--c:var(--color-terracotta)}
+.cc-about #values [data-about-art="value-02"]{--c:var(--color-mushroom-gray)}
+.cc-about #values [data-about-art="value-03"]{--c:var(--color-deep-forest)}
+.cc-about #values [data-about-art="value-04"]{--c:var(--color-walnut)}
+.cc-about #values [data-about-art="value-03"] .ccab-value-person{fill:var(--color-gallery-white)}
+.cc-about #values [data-about-art="value-03"] .ccab-person-detail{stroke:var(--color-deep-forest)}
+/* Smooth sampled cubic shoulders with a precise central apex, mirrored for
+   the lower point. No transforms or changes to the art slot itself. */
+.cc-about #values .ccab-pointed-arch{border-radius:0;clip-path:polygon(50% 0%,47.129% 0.964%,44.33% 1.979%,41.603% 3.045%,38.951% 4.16%,36.374% 5.324%,33.874% 6.535%,31.452% 7.792%,29.109% 9.094%,26.847% 10.44%,24.667% 11.829%,22.569% 13.259%,20.557% 14.73%,18.629% 16.241%,16.789% 17.791%,15.037% 19.377%,13.375% 21%,11.803% 22.658%,10.324% 24.35%,8.938% 26.075%,7.646% 27.832%,6.451% 29.62%,5.353% 31.437%,4.353% 33.283%,3.453% 35.156%,2.654% 37.056%,1.958% 38.981%,1.365% 40.93%,0.877% 42.902%,0.495% 44.897%,0.221% 46.912%,0.055% 48.946%,0% 51%,0% 100%,100% 100%,100% 51%,99.945% 48.946%,99.779% 46.912%,99.505% 44.897%,99.123% 42.902%,98.635% 40.93%,98.042% 38.981%,97.346% 37.056%,96.547% 35.156%,95.647% 33.283%,94.647% 31.437%,93.549% 29.62%,92.354% 27.832%,91.062% 26.075%,89.676% 24.35%,88.197% 22.658%,86.625% 21%,84.963% 19.377%,83.211% 17.791%,81.371% 16.241%,79.443% 14.73%,77.431% 13.259%,75.333% 11.829%,73.153% 10.44%,70.891% 9.094%,68.548% 7.792%,66.126% 6.535%,63.626% 5.324%,61.049% 4.16%,58.397% 3.045%,55.67% 1.979%,52.871% 0.964%,50% 0%)}
+.cc-about #values .ccab-inverted-arch{border-radius:0;clip-path:polygon(50% 100%,47.129% 99.036%,44.33% 98.021%,41.603% 96.955%,38.951% 95.84%,36.374% 94.676%,33.874% 93.465%,31.452% 92.208%,29.109% 90.906%,26.847% 89.56%,24.667% 88.171%,22.569% 86.741%,20.557% 85.27%,18.629% 83.759%,16.789% 82.209%,15.037% 80.623%,13.375% 79%,11.803% 77.342%,10.324% 75.65%,8.938% 73.925%,7.646% 72.168%,6.451% 70.38%,5.353% 68.563%,4.353% 66.717%,3.453% 64.844%,2.654% 62.944%,1.958% 61.019%,1.365% 59.07%,0.877% 57.098%,0.495% 55.103%,0.221% 53.088%,0.055% 51.054%,0% 49%,0% 0%,100% 0%,100% 49%,99.945% 51.054%,99.779% 53.088%,99.505% 55.103%,99.123% 57.098%,98.635% 59.07%,98.042% 61.019%,97.346% 62.944%,96.547% 64.844%,95.647% 66.717%,94.647% 68.563%,93.549% 70.38%,92.354% 72.168%,91.062% 73.925%,89.676% 75.65%,88.197% 77.342%,86.625% 79%,84.963% 80.623%,83.211% 82.209%,81.371% 83.759%,79.443% 85.27%,77.431% 86.741%,75.333% 88.171%,73.153% 89.56%,70.891% 90.906%,68.548% 92.208%,66.126% 93.465%,63.626% 94.676%,61.049% 95.84%,58.397% 96.955%,55.67% 98.021%,52.871% 99.036%,50% 100%)}
+/* Measurement metadata remains available for QA; no measurement annotations
+   are rendered in this owner composition. */
+.cc-about #values .ccab-ph[data-rendered-label]::before,
+.cc-about #values .ccab-ph[data-rendered-label]::after{display:none}
+.cc-about #values .ccab-ring{overflow:hidden}
+.cc-about #values .ccab-ring text{font-size:16px;letter-spacing:0}
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about #values{--values-composition:min(336px,100%)}
+ .cc-about #values .ccab-shape{height:auto;min-height:0}
+ /* Preserve the approved content geometry after removing the former dividers. */
+ .cc-about #values .ccab-value-list li{padding-right:11px}
+}
+
+/* Owner review: external spacing only; the About page supplies the theme background. */
+.cc-about>section#street-story+section#values{margin-top:20px}
+
+/* Owner-approved Section 3 corrections: keep the transparent frog art's
+   original edges visible, and put the existing subtitle above its description. */
+.cc-about #street-story #round[data-ppp-theme="Prints"]{overflow:visible}
+.cc-about #street-story .ccab-ppp-subtitle{display:block;color:var(--about-accent-text);font-size:clamp(1rem,1.35vw,1.2rem);font-weight:600;line-height:1.35;text-align:center;margin:0 0 8px}
+@media(min-width:1001px) and (hover:hover) and (pointer:fine){
+ .cc-about #street-story .ccab-ppp-subtitle{position:absolute;bottom:100%;left:0;width:100%;font-size:clamp(.9rem,calc(25 * var(--ppp-u)),1.3rem)}
+}

@@ -174,8 +174,18 @@ async function hydrate(button){
  if(!art)return;
  pending.add(button);
  try{
-  const source=await sourceFor(toneOf(button));
+  const checkout=button.matches('#purchaseCheckout button[type="submit"]');
+  const [source,neutral]=await Promise.all([
+   sourceFor(toneOf(button)),
+   // Read the approved neutral export's original texture paint from the
+   // artwork itself; it is not an alternate application Cream token.
+   checkout?sourceFor('beige').catch(()=>null):Promise.resolve(null)
+  ]);
   if(!button.isConnected)return;
+  if(neutral){
+   const detail=neutral.querySelector(':scope > style')?.textContent.match(/\.st1\s*\{\s*fill:\s*(#[0-9A-Fa-f]{6})\s*;\s*\}/)?.[1];
+   if(detail)button.style.setProperty('--cc-long-neutral-detail',detail);
+  }
   const svg=document.importNode(source,true);
   fixScopedPaint(svg);
   svg.classList.add('cc-long-svg');

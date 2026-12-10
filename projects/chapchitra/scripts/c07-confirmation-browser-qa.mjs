@@ -27,14 +27,13 @@ async function startCheckout(p,{negative=false,prefetch=false}={}){
  const form=p.locator('#purchaseCheckout'),submit=form.locator('button[type="submit"]');
  await form.waitFor({timeout:90000});
  if(negative){
-  await submit.click({timeout:90000});await form.locator('#checkout-error-first').waitFor({timeout:30000});
+  await submit.click({timeout:90000});await form.locator('#checkout-error-fullName').waitFor({timeout:30000});
   assert.equal(new URL(p.url()).pathname,'/checkout/');
   assert.equal(await p.locator(slot).count(),0);
   assert.equal(await p.evaluate(()=>sessionStorage.getItem('chapchitra-c07-pending-order-v1')),null);
  }
- for(const [n,v] of Object.entries({first:'Demo',last:'Customer',phone:'01712345678',email:'demo@example.test',area:'Demo area',address:'Fictional demo address',postcode:'1200'}))await form.locator('[name="'+n+'"]').fill(v,{timeout:90000});
+ for(const [n,v] of Object.entries({fullName:'Demo Customer',phone:'01712345678',email:'demo@example.test',area:'Demo area',address:'Fictional demo address'}))await form.locator('[name="'+n+'"]').fill(v,{timeout:90000});
  await form.locator('[name="district"]').selectOption('Dhaka');
- await form.locator('[name="terms"]').check();
  if(prefetch)await wait(p,k=>sessionStorage.getItem(k)?.length===345157,cache,30000);
  const entries=await seen(p);
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'checkout overflow');
