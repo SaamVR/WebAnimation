@@ -37,20 +37,45 @@ async function normal(browser,engine,profile,theme){
    await scroll(page,id);
    await wait(page,sel=>document.querySelector(sel)?.dataset.valueMotion==='playing',selector(id));
    let first=await state(page,id);
-   assert.equal(first.native,true,key+' '+id);assert.equal(first.frames,150,key+' '+id);assert.equal(first.loop,false,key+' '+id);
-   const reverse=id==='value-04';
+   assert.equal(first.native,true,key+' '+id);assert.equal(first.frames,id==='value-04'?132:150,key+' '+id);assert.equal(first.loop,false,key+' '+id);
+   const reverse=false;
    assert.equal(first.direction,reverse?-1:1,key+' '+id);
    await wait(page,({sel,frame,reverse})=>{const el=document.querySelector(sel),a=window.lottie?.getRegisteredAnimations?.().find(x=>x.wrapper===el?.querySelector('.ccab-value-lottie'));return el?.dataset.valueMotion==='playing'&&a&&(reverse?a.currentFrame<frame-3:a.currentFrame>frame+3)},{sel:selector(id),frame:first.frame,reverse});
    await page.locator(selector(id)).screenshot({path:path.join(out,key+'-'+id+'-motion.png'),animations:'allow'});
    await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='complete'&&Number(e.dataset.valueCycles)>=n},{sel:selector(id),n:first.cycles+1});
    const final=await state(page,id);
-   assert.equal(final.hold,reverse?'0':'149',key+' '+id);assert.equal(Math.round(final.frame),reverse?0:149,key+' '+id);assert.equal(final.paused,true,key+' '+id);
+   assert.equal(final.hold,id==='value-04'?'131':'149',key+' '+id);assert.equal(Math.round(final.frame),id==='value-04'?131:149,key+' '+id);assert.equal(final.paused,true,key+' '+id);
    assert.equal(final.background,id==='value-01'?'rgb(138, 80, 59)':id==='value-02'?'rgb(166, 162, 155)':'rgb(110, 82, 63)',key+' '+id);
    assert.ok(Number.isFinite(final.initMs),key+' '+id);
    await page.locator(selector(id)).screenshot({path:path.join(out,key+'-'+id+'-final.png'),animations:'allow'});
    await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='playing'&&Number(e.dataset.valueCycles)>=n},{sel:selector(id),n:final.cycles});
    await page.waitForTimeout(250);
    const replay=await state(page,id);assert.equal(replay.state,'playing',key+' '+id+' automatic replay');
+   if(id==='value-04'){
+    const stages=[['box',12],['shirt1',32],['shirt2',47],['shirt3',60],['flaps',84],['tape',102],['seal',115]];
+    // Record three complete, uninterrupted forward cycles in both engines.
+    // Capture each authored stage, observe increasing frames and the exact hold.
+    if(profile.name==='desktop'&&theme==='light'){
+     const cycles=[];
+     for(let i=0;i<3;i++){
+      const last=await state(page,id);
+      await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='playing'&&Number(e.dataset.valueCycles)>n},{sel:selector(id),n:last.cycles});
+      const start=await state(page,id),samples=[];
+      for(const [name,target] of stages){
+       await wait(page,({sel,n,target})=>{const e=document.querySelector(sel),a=window.lottie?.getRegisteredAnimations?.().find(x=>x.wrapper===e?.querySelector('.ccab-value-lottie'));return Number(e?.dataset.valueCycles)===n&&a?.playDirection===1&&a.currentFrame>=target},{sel:selector(id),n:start.cycles,target});
+       const sample=await state(page,id);assert.equal(sample.direction,1);assert.equal(sample.cycles,start.cycles);assert.ok(sample.frame>=target);samples.push({name,frame:sample.frame});
+       await page.locator(selector(id)).screenshot({path:path.join(out,key+'-art4-cycle-'+(i+1)+'-'+name+'.png'),animations:'allow'});
+      }
+      await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='complete'&&Number(e.dataset.valueCycles)===n},{sel:selector(id),n:start.cycles+1});
+      const end=await state(page,id);assert.equal(end.frame,131);assert.equal(end.hold,'131');assert.equal(end.paused,true);
+      await page.locator(selector(id)).screenshot({path:path.join(out,key+'-art4-cycle-'+(i+1)+'-sealed.png'),animations:'allow'});
+      cycles.push({start:start.cycles,samples,end});
+     }
+     report.push({key:key+'-art4-three-complete-forward-cycles',cycles,pass:true});
+     console.log(key+' ART4 THREE FORWARD CYCLES PASS');
+     await wait(page,sel=>document.querySelector(sel)?.dataset.valueMotion==='playing',selector(id));
+    }
+   }
    // Pause at an arbitrary point and prove the same native frame is retained.
    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
    await wait(page,sel=>document.querySelector(sel)?.dataset.valueMotion==='paused',selector(id));
@@ -59,7 +84,7 @@ async function normal(browser,engine,profile,theme){
    results.push({id,first,final,replay,paused});
   }
   await page.locator('#values').screenshot({path:path.join(out,key+'-section.png'),animations:'allow'});
-  for(const name of ['stories.json','bengal.json','packaging.json','stories-final.png','bengal-final.png','packaging-packed-final.svg'])assert.equal(requests['/assets/about/section4/'+name],1,key+' '+name+' fetched exactly once');
+  for(const name of ['stories.json','bengal.json','packaging-forward.json','stories-final.png','bengal-final.png','packaging-forward-final.svg'])assert.equal(requests['/assets/about/section4/'+name],1,key+' '+name+' fetched exactly once');
   assert.equal(await page.locator('script[src="/motion/c01/vendor/lottie.min.js"]').count(),1,key+' shared runtime');
   assert.deepEqual(errors,[],key);assert.deepEqual(bad,[],key);
   report.push({key,geometry,results,requests,pass:true});console.log(key+' PASS '+JSON.stringify(results.map(x=>({id:x.id,initMs:x.final.initMs,hold:x.final.frame,replayed:x.replay.cycles,paused:x.paused.frame}))));
