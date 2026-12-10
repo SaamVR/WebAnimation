@@ -105,6 +105,14 @@ jobs:
           CC_QA_ROOT: http://127.0.0.1:4272
           CC_QA_OUT: perf-results/shared-stage-navbar-favorites
         run: node scripts/navbar-favorites-qa.mjs
+      - name: Section 5 artwork geometry, caption, responsive navigation and comparison
+        if: ${{ hashFiles('projects/chapchitra/scripts/about-section5-browser-qa.mjs') != '' && github.event_name == 'pull_request' }}
+        working-directory: projects/chapchitra
+        env:
+          CC_QA_ROOT: http://127.0.0.1:4272
+          CC_QA_OUT: perf-results/shared-stage-section5
+          CC_QA_BASELINE: https://chapchitra-webanimation.onrender.com
+        run: node scripts/about-section5-browser-qa.mjs
       - name: Section 4 native Lottie playback and responsive review
         if: ${{ hashFiles('projects/chapchitra/scripts/about-section4-browser-qa.mjs') != '' }}
         working-directory: projects/chapchitra

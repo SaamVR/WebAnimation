@@ -502,3 +502,25 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about #values [data-value-motion] .ccab-value-lottie,
  .cc-about #values [data-value-motion] .ccab-value-final{transition:none}
 }
+
+/* Section 5 owner design targets, calibrated at the established 1.25 DPR:
+   790 x 400 design pixels = 632 x 320 CSS; 700 x 700 = 560 x 560 CSS.
+   Preserve existing section grid, title, palette and normal mobile flow. */
+.cc-about .ccab-edit-left,.cc-about .ccab-edit-right{min-width:0}
+.cc-about .ccab-edit-left .ccab-bowl-wrap{padding:0 clamp(14px,4%,32px) var(--pad)}
+.cc-about .ccab-edit [data-about-art="art-06"]{
+ width:min(100%,632px);aspect-ratio:79/40;border-radius:0 0 50% 50%/0 0 100% 100%;
+ margin-inline:auto;--c:var(--color-deep-forest);
+}
+.cc-about .ccab-edit .ccab-worktable-caption{
+ width:min(100%,632px);margin:10px auto 0;text-align:right;
+ font:400 clamp(.8rem,1vw,.95rem)/1.45 var(--sans);color:var(--ink);
+}
+.cc-about .ccab-edit .ccab-portal{width:min(100%,560px)}
+.cc-about .ccab-edit [data-about-art="art-07"]{--c:var(--color-terracotta);width:100%;aspect-ratio:1}
+.cc-about .ccab-edit .ccab-go{width:min(42%,193.2px);right:-2%;top:-3%;border-radius:50%}
+.cc-about .ccab-edit :is([data-about-art="art-06"],[data-about-art="art-07"]) img{object-fit:contain}
+@media(max-width:700px){
+ .cc-about .ccab-edit .ccab-go{right:0;top:0}
+ .cc-about .ccab-edit .ccab-worktable-caption{margin-top:8px}
+}
