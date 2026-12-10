@@ -1,84 +1,49 @@
 # CHAPCHITRA — Permanent Development, Approval & Deployment Rule
 
-**Owner directive:** 2026-12-10 · Active until explicitly revised by owner.
+**Owner directive:** 2026-12-10 · Render-first revision · Active until explicitly revised.
 **Repository:** SaamVR/WebAnimation · **Application:** projects/chapchitra/
-**Precedence:** This rule supersedes previous development and deployment procedures where they conflict. Mandatory security, enforced repository protections, approved artwork, exclusive feature ownership and unrelated-project boundaries remain binding.
+**Precedence:** Supersedes the localhost-dependent rule and all earlier conflicting preview, approval and deployment procedures. Preserve enforced repository protections, security, approved artwork, exclusive feature ownership and unrelated-project boundaries.
 
-## Canonical environments and source custody
+## 1. Canonical environments and source custody
 
 | Purpose | Canonical location |
 | --- | --- |
-| Approved development (non-deploying) | `development/chapchitra-approved` |
-| Initial approved application source | `d1a549048ff497d888656d311fe6ab72c4186b6a` (merged PR #183, verified Render release) |
-| Candidate development | Isolated feature branches based on latest approved development |
-| Primary visual review | http://localhost:4173/ |
-| Windows review infrastructure | F:\CHAPCHITRA-Local |
-| Desktop shortcut | CHAPCHITRA — Local Website |
-| Explicitly authorized online staging | `deploy/chapchitra-render-review` |
-| Stable Render URL | https://chapchitra-webanimation.onrender.com/ |
+| Permanent approved development (non-deploying) | `development/chapchitra-approved` |
+| Candidate development | Isolated GitHub feature branches based on latest approved development |
+| Primary visual review | https://chapchitra-webanimation.onrender.com/ |
+| Render review publication branch | `deploy/chapchitra-render-review` |
 | Existing Render service | chapchitra-webanimation · srv-dbmu3ubbc2fs73auj78g · workspace tea-d1ihdsbipnbc73bpc8f0 |
+| Last approved review release at adoption | PR #192, `b031747b3695193a22764f84539c06179ff548b5`, deployment `dep-dcd237vb9u1s7392j3h0` |
 
-The approved branch is authoritative for accumulated approved development. It must not be connected to automatic Render deployment. The Render branch is a publication destination, not the day-to-day development baseline. Keep Windows-only infrastructure separate from hosted application source.
+Approved development remains authoritative for approved source. The Render branch may contain explicitly reviewable, not-yet-visually-approved candidates. Keep them identifiable by exact PR, commit, asset checksums and approval state. Never treat a Render preview or CI pass as owner visual approval.
 
-## 1. Develop and immediately publish to localhost
+## 2. Develop, test, and publish for owner review
 
-- At task start, recover this rule, the latest approved branch head, the active local snapshot, and any candidate work. Identify the responsible feature owner and coordinate shared files.
-- Implement the requested website change directly on an isolated branch from the current approved baseline. Preserve all approved functionality, artwork and animation.
-- Run focused functional, visual and responsive checks as appropriate. Once ready for review, publish immediately to the existing localhost; verify HTTP responsiveness, exact source SHA and actual browser rendering. Do not require full staging certification for a local visual preview.
-- Keep the existing desktop shortcut working; use the F drive only for Windows project work. Do not access G or expand permissions.
-- Candidate code/assets may be committed and pushed to non-deploying feature branches before approval. They must not be merged into the approved baseline before approval.
-- If the owner requests corrections, implement and republish locally. Clearly identify which candidate SHA the owner is reviewing.
+1. At task start read this rule; refresh approved and review heads, existing open candidate PRs, actual Render service configuration, live deployment and owner approval state. Identify responsible feature lane and coordinate shared files with the designated serial integrator.
+2. Implement within an isolated GitHub candidate from the latest approved baseline. Preserve all approved functionality and artwork, scope changes to this application, and retain source assets with checksum evidence. Use GitHub Actions or authorized cloud development environments wherever practical.
+3. Run focused QA, including relevant native browser, accessibility, reduced-motion, responsive, performance and regression checks. Reuse valid exact-source/equivalent-tree evidence. Do not restart unrelated work or duplicate completed checks. Never bypass enforced repository rules or suppress genuine defects.
+4. When a website change is assigned for review, the owner's standing Render-first direction authorizes publication of the reviewable candidate to the existing Render review site after applicable mandatory checks. Do not deploy unfinished standalone artwork prototypes, unrelated work, or unrequested changes. Consolidate ready changes in one staging PR to `deploy/chapchitra-render-review`; retain a recoverable last-approved revision. Preserve approved source and any specifically requested active review work, and avoid accumulating unrelated unapproved experiments.
+5. Refresh applicable enforced checks before merge. Merge via PR with exact-head protection; use auto-merge where eligible and required checks are pending. Existing Render auto-deploy on this branch should produce one deployment; do not trigger a second identical manual deployment.
+6. Verify actual live deployment ID and commit, direct review URL, release marker, relevant browser behavior and limitations. Record candidate PR, source SHA, deployed SHA, evidence and approval state. On critical regression use a safe rollback to the known last-approved deployment. Render visual preview is not production publication.
 
-## 2. Visual approval and immediate GitHub integration
+## 3. Owner visual approval and permanent integration
 
-- The owner's **Approved** (or clear equivalent referring to the reviewed change) is creative approval and authorization to integrate that exact reviewed implementation into the permanent approved development branch. It is not Render deployment authorization.
-- Do not ask for approval again for the same reviewed implementation. Record owner approval scope, reviewed SHA, source/asset changes and test evidence.
-- Ensure source and artwork assets are committed to GitHub. Check ancestry, conflicts, scope and applicable enforced merge checks. Integrate through the existing feature PR, or an equivalent source-preserving PR, into `development/chapchitra-approved` only. Preserve the full approved baseline, without force pushes or destructive resets.
-- Record exact approved integrated SHA and PR link; reconcile superseded feature PRs only after confirming their approved content is preserved. Keep unapproved work isolated.
-- Relevant checks should be done before visual approval where possible. Do not invent additional full-site gates for isolated minor visual changes. Do not weaken enforced checks or ignore critical defects.
-- Continue the next task from the latest approved branch. Maintain one consolidated version instead of accumulating disconnected approved PRs. If the merge adds only commit identity, retain the equivalent approved local application, and align the local snapshot SHA when practicable without unnecessary retesting.
-- Never trigger Render merely because a feature was approved or integrated.
+- Owner **Approved** (or equivalent for the exact reviewed scope) authorizes integration of that exact visual candidate into `development/chapchitra-approved` via a source-preserving PR. Do not re-request approval for already approved work.
+- Keep unapproved visual work out of the permanent approved baseline. If a candidate needs corrections, update its isolated feature branch, retest and publish an updated review candidate through the same serial process.
+- Before approved merge verify exact reviewed changes, relevant checks, ancestry, scope, and no unrelated/unapproved content. Record owner approval, source and integration SHA and PR.
+- If the live Render source already equals the approved implementation, do not redeploy solely for commit identity or documentation changes. Keep the approved branch non-deploying. Record approval receipts in PRs/register without gratuitous staging pushes.
+- Maintain one consolidated approved version and one stable review website; new production or commercial release requires separate authorization.
 
-## 3. Explicit consolidated Render publication
+## 4. Verification and boundaries
 
-Only a new explicit owner instruction **Deploy to Render** or equivalent authorizes a consolidated online release. Approval alone does not authorize deployment.
+- Minor visual changes: focused visual and responsive checks. Animation: native playback, relevant performance, accessibility and regression checks. Functional: targeted functional/regression checks. Render release: applicable enforced branch gates and representative live verification.
+- Check current rulesets; historical requirements included Scope + native test + build; Home Shop Artist invoice navbar Chromium/WebKit mobile; Exact merged C02 when present. Do not weaken protection or claim independent approval without evidence.
+- Windows localhost, Desktop Commander, F-drive transfers, desktop shortcut maintenance, and local server recovery are discontinued as development/review dependencies. Do not spend project time repairing or deleting that infrastructure. Existing source, artwork, backups, local snapshots and files are preserved.
+- No G-drive access or unauthorized permission expansion. No new hosting services, Vercel deploy, production/main modification, real orders or real payments. Simulated checkout and payment restrictions remain.
+- Preserve strict feature ownership and one serial integration owner. Do not force-push or destructively reset branches. Verify hosting linkage before touching a connected branch. Preserve current Render service and URL.
 
-1. Refresh the approved branch, Render staging branch, hosting configuration and latest live SHA. Verify the candidate contains all accumulated approved changes and excludes unapproved work, Windows-only infrastructure and unrelated projects.
-2. Open one consolidated staging PR from the approved baseline (or a source-equivalent integration candidate) to `deploy/chapchitra-render-review`. Resolve actual merge conflicts and genuine blockers, not cosmetic release requirements.
-3. Reuse valid exact-source/equivalent-tree QA evidence. Run applicable enforced staging checks and necessary release regression. As of adoption, active ruleset 27090105 requires Scope + native test + build; Home Shop Artist invoice navbar Chromium/WebKit mobile; Exact merged C02, when present. Refresh the actual ruleset at release time; do not treat this historical list as immutable. Separate reviewer approval is not currently enforced by that ruleset. Preserve any applicable mandatory security or repository restrictions.
-4. Merge once after eligibility; use auto-merge if eligible and checks are pending, otherwise exact-head guarded merge. Never bypass protection. With the existing Render auto-deploy enabled for the staging branch, this single merge triggers the deployment; do not trigger a redundant manual build. Do not create another service, alter main/production, or deploy to Vercel.
-5. Verify Render reports live at the merged SHA, fetch the exact public release marker, and exercise representative actual browser journeys for the changed features. Preserve simulated checkout/payment restrictions; no live commerce. Verify localhost and Render application equivalence and align local merged SHA where appropriate. Use safe rollback for critical regressions. Record PR, merged SHA, deployment ID, URL and actual QA outcome.
-6. A release's authorization is consumed by its single deployment. Subsequent approvals return to the non-deploying approved development branch until a new explicit deployment request. Keep staging unchanged otherwise.
+## 5. Standard report and handoff
 
-## 4. Proportionate verification
+Report implementation and exact scope, candidate PR/SHA, applicable QA and limitations, Render review deployment ID/live SHA/URL, owner visual approval status, and permanent approved integration PR/SHA separately. Include the direct relevant route. Future chats must read this canonical document at task start, refresh actual repository and hosting state, and carry its link and current approval state into every handoff.
 
-| Change type | Relevant evidence |
-| --- | --- |
-| Minor visual | Focused visual and responsive checks |
-| Animation | Playback, relevant performance and regression checks |
-| Functional | Targeted functional and regression checks |
-| Consolidated Render | Applicable full release checks and enforced branch gates |
-
-Reuse valid existing evidence for unchanged source. Do not repeatedly restart complete suites without a genuine technical reason, add self-imposed certification gates, claim independent approval without independent evidence, or suppress real failures. Report incomplete verification honestly. No production certification is implied by a demonstration staging release.
-
-## 5. Infrastructure and boundaries
-
-- Localhost is primary review; GitHub is authoritative approved development; Render is periodic consolidated online preview.
-- F drive exclusively for Windows project scripts, assets, logs and snapshots; only the desktop shortcut belongs on the Windows desktop. Preserve server health checks, safe recovery, duplicate prevention, Chrome launcher and existing permissions.
-- No G-drive access, unauthorized permission expansion, new hosting services, Vercel deploy, or production deployment without separate authorization.
-- No unrelated project changes, real payments, commercial orders, unapproved artwork, force-push or destructive reset.
-- Only the designated serial integrator writes the approved and staging integration branches; feature lanes retain source ownership. Do not confuse integration authority with unrestricted cross-lane development.
-- Keep non-deploying branch and Vercel Git deployment settings verified; never route the approved branch to Render. If hosting linkage is uncertain, inspect it before publishing any branch.
-
-## 6. Standard report and handoff
-
-After every task report these five statuses separately and concisely:
-- Implementation: completed/pending and actual scope.
-- Localhost: updated/not updated, exact candidate SHA and link.
-- Visual approval: pending/approved, exact reviewed scope.
-- GitHub integration: isolated candidate/approved integrated, PR and SHA.
-- Render: not requested/authorized pending/live, deployment ID and live SHA when verified.
-
-Read this rule at the start of every future CHAPCHITRA development chat; include its canonical GitHub link, approved branch, exact current head and relevant approval state in all handoffs. Refresh actual state rather than restarting from an obsolete handoff. Update the existing deployment register with approval and publication receipts or use immutable PR receipts where a documentation-only staging push would trigger another deployment.
-
-**Standing rule: Develop → Localhost → Visual approval → GitHub merge → Continue development → Explicit Render deployment.**
+**Standing rule: Development → GitHub candidate → Focused QA → Render visual preview → Owner review → Approval and permanent GitHub integration.**
