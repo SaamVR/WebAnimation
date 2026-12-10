@@ -23,7 +23,7 @@ async function read(page){
   return {section:box(section),bowl:box(art6),circle:box(art7),caption:caption?box(caption):null,button:box(go),bowlColor:getComputedStyle(art6).backgroundColor,circleColor:getComputedStyle(art7).backgroundColor,columns:getComputedStyle(section).gridTemplateColumns.split(' ').length,dpr:devicePixelRatio,ring:getComputedStyle(go.querySelector('.ccab-ring')).animationName,overflow:document.documentElement.scrollWidth>innerWidth+1,bowlRadius:getComputedStyle(art6).borderBottomLeftRadius,circleRadius:getComputedStyle(art7).borderTopLeftRadius,href:go.getAttribute('href'),images:art6.querySelectorAll('img').length+art7.querySelectorAll('img').length};
  });
 }
-async function open(page,origin){await page.goto(origin+'/about/',{waitUntil:'domcontentloaded'});await page.locator(selector).waitFor({state:'attached'});await page.locator(selector).scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(950)}
+async function open(page,origin){await page.goto(origin+'/about/',{waitUntil:'domcontentloaded'});await page.locator(selector).waitFor({state:'attached'});for(const target of ['.ccab-edit-title','[data-about-art="art-06"]','.ccab-portal']){await page.locator(selector+' '+target).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await page.waitForTimeout(150)}await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(950)}
 try{
  for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
   const browser=await launcher.launch();
