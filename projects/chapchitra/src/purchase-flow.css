@@ -151,7 +151,7 @@
  content:url("/assets/long/long-button-neutral.svg?long=final-1");
 }
 :root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st0{fill:var(--color-terracotta)!important}
-:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st1{fill:#E4E3DE!important}
+:root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st1{fill:var(--cc-long-neutral-detail,var(--color-cream))!important}
 :root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st2{fill:var(--color-mushroom-gray)!important}
 :root[data-theme="dark"] .cc-buy-checkout #purchaseCheckout button.cc-long-artwork[type="submit"] .cc-long-svg .st3{fill:var(--color-graphite)!important}
 
