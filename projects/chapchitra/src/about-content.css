@@ -486,7 +486,16 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about #values [data-value-motion] .ccab-value-person{display:none}
 .cc-about #values [data-value-motion] .ccab-value-final,
 .cc-about #values [data-value-motion] .ccab-value-lottie{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
-.cc-about #values [data-value-motion] .ccab-value-lottie{opacity:0}
+.cc-about #values [data-value-motion] .ccab-value-lottie{opacity:0;transition:opacity 180ms ease}
 .cc-about #values [data-value-motion] .ccab-value-lottie[data-visible]{opacity:1}
-.cc-about #values [data-value-motion] .ccab-value-final[aria-hidden="true"]{visibility:hidden}
+/* Static final image stays underneath the native SVG during the short replay fade. */
 .cc-about #values [data-value-motion] .ccab-value-lottie svg{display:block;width:100%;height:100%}
+
+/* Owner marked strips only. Paint existing space, do not move the art, heading or next section. */
+.cc-about>section#values,.cc-about>section#values+section.ccab-edit{position:relative}
+.cc-about>section#values::before,.cc-about>section#values+section.ccab-edit::before{
+ content:"";position:absolute;inset-inline:0;background:var(--color-gallery-white);pointer-events:none;z-index:4;
+}
+.cc-about>section#values::before{top:-21px;height:20px}
+.cc-about>section#values+section.ccab-edit::before{top:-1px;height:25px}
+@media(prefers-reduced-motion:reduce){.cc-about #values [data-value-motion] .ccab-value-lottie{transition:none}}
