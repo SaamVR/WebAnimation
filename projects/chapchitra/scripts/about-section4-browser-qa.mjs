@@ -1,13 +1,14 @@
-// Native replay QA: all three supplied assets; geometry and white strips;
+// Native replay QA: all four supplied assets; geometry and white strips;
 // verify two automatic cycles without clicking, pause, fallbacks, no requests duplicated.
 import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {previewSVG} from './section4-standalone-reference.mjs';
 const origin=process.env.CC_QA_ROOT||'http://127.0.0.1:4272';
 const out=process.env.CC_QA_OUT||'perf-results/shared-stage-section4';
 await mkdir(out,{recursive:true});
-const ids=['value-01','value-02','value-04'], report=[];
+const ids=['value-01','value-02','value-03','value-04'], report=[];
 const selector=id=>'#values [data-about-art="'+id+'"]';
 const wait=(page,fn,arg)=>page.waitForFunction(fn,arg,{timeout:25000});
 async function scroll(page,id){await page.locator(selector(id)).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))}
@@ -26,9 +27,9 @@ async function normal(browser,engine,profile,theme){
   await page.locator('#values [data-value-motion]').first().waitFor({state:'attached'});
   const geometry=await page.locator('#values').evaluate(el=>{
    const slots=[...el.querySelectorAll('[data-about-art]')],ring=el.querySelector('.ccab-ring'),top=getComputedStyle(el,'::before'),bottom=getComputedStyle(el.nextElementSibling,'::before');
-   return {count:slots.length,unchanged:!slots[2].hasAttribute('data-value-motion'),ring:getComputedStyle(ring).animationName,gap:getComputedStyle(el).marginTop,overflow:document.documentElement.scrollWidth>innerWidth+1,theme:document.documentElement.dataset.theme,dimensions:slots.map(s=>[s.offsetWidth,s.offsetHeight]),seal:el.querySelector('.ccab-seal').offsetWidth,top:top.backgroundColor,bottom:bottom.backgroundColor,topHeight:top.height,bottomHeight:bottom.height};
+   return {count:slots.length,allIntegrated:slots.every(s=>s.hasAttribute('data-value-motion')),ring:getComputedStyle(ring).animationName,gap:getComputedStyle(el).marginTop,overflow:document.documentElement.scrollWidth>innerWidth+1,theme:document.documentElement.dataset.theme,dimensions:slots.map(s=>[s.offsetWidth,s.offsetHeight]),seal:el.querySelector('.ccab-seal').offsetWidth,top:top.backgroundColor,bottom:bottom.backgroundColor,topHeight:top.height,bottomHeight:bottom.height};
   });
-  assert.equal(geometry.count,4,key);assert.equal(geometry.unchanged,true,key);assert.equal(geometry.ring,'ccab-spin',key);assert.equal(geometry.gap,'20px',key);assert.equal(geometry.overflow,false,key);assert.equal(geometry.theme,theme,key);
+  assert.equal(geometry.count,4,key);assert.equal(geometry.allIntegrated,true,key);assert.equal(geometry.ring,'ccab-spin',key);assert.equal(geometry.gap,'20px',key);assert.equal(geometry.overflow,false,key);assert.equal(geometry.theme,theme,key);
   assert.equal(geometry.top,'rgb(246, 247, 245)',key);assert.equal(geometry.bottom,geometry.top,key);assert.equal(geometry.topHeight,'20px',key);assert.equal(geometry.bottomHeight,'20px',key);
   assert.ok(Math.abs(geometry.dimensions[0][0]/geometry.seal-380/420)<.02,key);
   assert.ok(Math.abs(geometry.dimensions[3][0]-geometry.dimensions[3][1])<=1,key);
@@ -37,22 +38,22 @@ async function normal(browser,engine,profile,theme){
    await scroll(page,id);
    await wait(page,sel=>document.querySelector(sel)?.dataset.valueMotion==='playing',selector(id));
    let first=await state(page,id);
-   assert.equal(first.native,true,key+' '+id);assert.equal(first.frames,id==='value-04'?132:150,key+' '+id);assert.equal(first.loop,false,key+' '+id);
+   assert.equal(first.native,true,key+' '+id);assert.equal(first.frames,150,key+' '+id);assert.equal(first.loop,false,key+' '+id);
    const reverse=false;
    assert.equal(first.direction,reverse?-1:1,key+' '+id);
    await wait(page,({sel,frame,reverse})=>{const el=document.querySelector(sel),a=window.lottie?.getRegisteredAnimations?.().find(x=>x.wrapper===el?.querySelector('.ccab-value-lottie'));return el?.dataset.valueMotion==='playing'&&a&&(reverse?a.currentFrame<frame-3:a.currentFrame>frame+3)},{sel:selector(id),frame:first.frame,reverse});
    await page.locator(selector(id)).screenshot({path:path.join(out,key+'-'+id+'-motion.png'),animations:'allow'});
    await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='complete'&&Number(e.dataset.valueCycles)>=n},{sel:selector(id),n:first.cycles+1});
    const final=await state(page,id);
-   assert.equal(final.hold,id==='value-04'?'131':'149',key+' '+id);assert.equal(Math.round(final.frame),id==='value-04'?131:149,key+' '+id);assert.equal(final.paused,true,key+' '+id);
-   assert.equal(final.background,id==='value-01'?'rgb(138, 80, 59)':id==='value-02'?'rgb(166, 162, 155)':'rgb(110, 82, 63)',key+' '+id);
+   assert.equal(final.hold,'149',key+' '+id);assert.equal(Math.round(final.frame),149,key+' '+id);assert.equal(final.paused,true,key+' '+id);
+   assert.equal(final.background,id==='value-01'?'rgb(138, 80, 59)':id==='value-02'?'rgb(166, 162, 155)':id==='value-03'?'rgb(23, 36, 25)':'rgb(110, 82, 63)',key+' '+id);
    assert.ok(Number.isFinite(final.initMs),key+' '+id);
    await page.locator(selector(id)).screenshot({path:path.join(out,key+'-'+id+'-final.png'),animations:'allow'});
    await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='playing'&&Number(e.dataset.valueCycles)>=n},{sel:selector(id),n:final.cycles});
    await page.waitForTimeout(250);
    const replay=await state(page,id);assert.equal(replay.state,'playing',key+' '+id+' automatic replay');
-   if(id==='value-04'){
-    const stages=[['box',12],['shirt1',32],['shirt2',47],['shirt3',60],['flaps',84],['tape',102],['seal',115]];
+   if(id==='value-03'||id==='value-04'){
+    const stages=id==='value-03'?[['grip',25],['lift',48],['reveal',70],['lower',96],['release',125],['rest',145]]:[['tape',4],['open',20],['rise',45],['box exit',60],['cream hangs',80],['tan hangs',98],['brown hangs',118],['final hold',140]];
     // Record three complete, uninterrupted forward cycles in both engines.
     // Capture each authored stage, observe increasing frames and the exact hold.
     if(profile.name==='desktop'&&theme==='light'){
@@ -81,7 +82,7 @@ async function normal(browser,engine,profile,theme){
        if(!current)return;
        const n=Number(el.dataset.valueCycles);
        if(n!==current.cycle+1){fail('Completion count mismatch');return}
-       if(el.dataset.valueMotion!=='complete'||el.dataset.finalFrame!=='131'||Math.abs(actor.currentFrame-131)>.01||!actor.isPaused){fail('Final sealed hold not observed');return}
+       if(el.dataset.valueMotion!=='complete'||el.dataset.finalFrame!=='149'||Math.abs(actor.currentFrame-149)>.01||!actor.isPaused){fail('Final authored hold not observed');return}
        if(current.samples.length!==stages.length){fail('Missing authored stage');return}
        records.push({...current,end:{frame:actor.currentFrame,hold:el.dataset.finalFrame,paused:actor.isPaused,direction:actor.playDirection}});
        current=null;
@@ -92,16 +93,16 @@ async function normal(browser,engine,profile,theme){
      }),stages);
      assert.equal(cycles.length,3,key);
      for(let i=0;i<cycles.length;i++){
-      const c=cycles[i];assert.equal(c.end.direction,1);assert.equal(c.end.frame,131);
+      const c=cycles[i];assert.equal(c.end.direction,1);assert.equal(c.end.frame,149);
       if(i)assert.equal(c.cycle,cycles[i-1].cycle+1,key+' consecutive cycles');
       for(let k=0;k<stages.length;k++){
        assert.equal(c.samples[k].name,stages[k][0]);
-       assert.ok(c.samples[k].frame>=stages[k][1]&&c.samples[k].frame<(stages[k+1]?.[1]??132),key+' actual stage frame '+stages[k][0]);
+       assert.ok(c.samples[k].frame>=stages[k][1]&&c.samples[k].frame<(stages[k+1]?.[1]??150),key+' actual stage frame '+stages[k][0]);
       }
      }
-     await page.locator(selector(id)).screenshot({path:path.join(out,key+'-art4-three-cycles-sealed.png'),animations:'allow'});
-     report.push({key:key+'-art4-three-complete-forward-cycles',cycles,pass:true});
-     console.log(key+' ART4 THREE FORWARD CYCLES PASS');
+     await page.locator(selector(id)).screenshot({path:path.join(out,key+'-'+id+'-three-cycles-final.png'),animations:'allow'});
+     report.push({key:key+'-'+id+'-three-complete-forward-cycles',cycles,pass:true});
+     console.log(key+' '+id+' THREE FORWARD CYCLES PASS');
      await wait(page,sel=>document.querySelector(sel)?.dataset.valueMotion==='playing',selector(id));
     }
    }
@@ -113,7 +114,7 @@ async function normal(browser,engine,profile,theme){
    results.push({id,first,final,replay,paused});
   }
   await page.locator('#values').screenshot({path:path.join(out,key+'-section.png'),animations:'allow'});
-  for(const name of ['stories.json','bengal.json','packaging-forward.json','stories-final.png','bengal-final.png','packaging-forward-final.svg'])assert.equal(requests['/assets/about/section4/'+name],1,key+' '+name+' fetched exactly once');
+  for(const name of ['stories.json','bengal.json','ordinary.json','unpacking.json','stories-final.png','bengal-final.png','ordinary-final.svg','unpacking-final.svg'])assert.equal(requests['/assets/about/section4/'+name],1,key+' '+name+' fetched exactly once');
   assert.equal(await page.locator('script[src="/motion/c01/vendor/lottie.min.js"]').count(),1,key+' shared runtime');
   assert.deepEqual(errors,[],key);assert.deepEqual(bad,[],key);
   report.push({key,geometry,results,requests,pass:true});console.log(key+' PASS '+JSON.stringify(results.map(x=>({id:x.id,initMs:x.final.initMs,hold:x.final.frame,replayed:x.replay.cycles,paused:x.paused.frame}))));
@@ -132,6 +133,44 @@ async function fallback(browser,engine,reduced){
   report.push({key,loads,pass:true});console.log(key+' PASS');
  }finally{await context.close()}
 }
+
+// Separate diagnostic context compares fixed native poses to the supplied
+// standalone renderer, while the preceding autonomous playback test is unchanged.
+async function comparePreviews(browser,engine){
+ const context=await browser.newContext({viewport:{width:1440,height:1000},deviceScaleFactor:1,colorScheme:'light'});
+ const page=await context.newPage();
+ try{
+  for(const [id,name,frames] of [['value-03','ordinary',[0,32,70,149]],['value-04','unpacking',[0,20,60,98,149]]]){
+   await page.goto(origin+'/about/',{waitUntil:'domcontentloaded'});
+   const slot=page.locator(selector(id));await slot.waitFor({state:'attached'});await scroll(page,id);
+   await wait(page,sel=>document.querySelector(sel)?.dataset.valueMotion==='playing',selector(id));
+   const res=await context.request.get(origin+'/assets/about/section4/'+name+'.json');assert.equal(res.status(),200);const data=await res.json();
+   for(const frame of frames){
+    await slot.evaluate((el,f)=>{const a=window.lottie.getRegisteredAnimations().find(x=>x.wrapper===el.querySelector('.ccab-value-lottie'));a.goToAndStop(f,true);},frame);
+    await page.waitForTimeout(220);
+    const actual=await slot.screenshot({path:path.join(out,engine+'-'+name+'-'+frame+'-native.png'),animations:'allow'});
+    const svg=previewSVG(data,frame);
+    await slot.evaluate((el,svg)=>{
+      const im=document.createElement('img');im.dataset.qaReference='true';im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:100;pointer-events:none;background:'+getComputedStyle(el).backgroundColor;
+      im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);el.append(im);
+    },svg);
+    await slot.locator('[data-qa-reference]').evaluate(im=>im.decode());
+    const expected=await slot.screenshot({path:path.join(out,engine+'-'+name+'-'+frame+'-standalone.png'),animations:'allow'});
+    await slot.locator('[data-qa-reference]').evaluate(im=>im.remove());
+    const metrics=await page.evaluate(async({a,b})=>{
+      async function pixels(s){const im=new Image();im.src='data:image/png;base64,'+s;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);return x.getImageData(0,0,c.width,c.height).data;}
+      const [x,y]=await Promise.all([pixels(a),pixels(b)]);if(x.length!==y.length)throw Error('Reference size mismatch');
+      let sum=0,big=0;for(let i=0;i<x.length;i+=4){let d=(Math.abs(x[i]-y[i])+Math.abs(x[i+1]-y[i+1])+Math.abs(x[i+2]-y[i+2]))/3;sum+=d;if(d>40)big++;}
+      return {meanAbsoluteRGB:sum/(x.length/4),fractionLargeDifference:big/(x.length/4)};
+    },{a:actual.toString('base64'),b:expected.toString('base64')});
+    assert.ok(metrics.meanAbsoluteRGB<18&&metrics.fractionLargeDifference<.18,engine+' '+name+' '+frame+' standalone mismatch '+JSON.stringify(metrics));
+    report.push({key:engine+'-'+name+'-'+frame+'-standalone-comparison',metrics,pass:true});
+    console.log('REFERENCE_COMPARE '+engine+' '+name+' '+frame+' '+JSON.stringify(metrics));
+   }
+  }
+ }finally{await context.close()}
+}
+
 const profiles=[{name:'desktop',viewport:{width:1440,height:1000},dpr:1.25,touch:false},{name:'tablet',viewport:{width:834,height:1112},dpr:1,touch:true},{name:'mobile',viewport:{width:390,height:844},dpr:1,touch:true}];
 try{
  for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
@@ -139,6 +178,7 @@ try{
   try{
    for(const profile of (process.env.CC_QA_LIVE==='1'?[profiles[0]]:profiles))for(const theme of (process.env.CC_QA_LIVE==='1'?['light']:['light','dark']))await normal(browser,engine,profile,theme);
    if(process.env.CC_QA_LIVE!=='1'){await fallback(browser,engine,true);await fallback(browser,engine,false)}
+   await comparePreviews(browser,engine);
   }finally{await browser.close()}
  }
 }finally{await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2))}
