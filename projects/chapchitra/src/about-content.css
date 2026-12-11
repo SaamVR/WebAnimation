@@ -502,3 +502,34 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about #values [data-value-motion] .ccab-value-lottie,
  .cc-about #values [data-value-motion] .ccab-value-final{transition:none}
 }
+
+/* Section 5 owner annotated green outlines (11 Dec 2026). 790x400 and
+   700x700 are physical design pixels at the existing 1.25 DPR calibration,
+   NOT screenshot-pixel or arbitrary zoom dimensions. Preserve original
+   background classes, heading, description, grid, rotating link and artwork. */
+.cc-about .ccab-edit-left,.cc-about .ccab-edit-right{min-width:0}
+@media(min-width:1001px){
+ .cc-about .ccab-edit-left .ccab-bowl-wrap{
+  padding:0 7% var(--pad) 5.5%;
+ }
+ .cc-about .ccab-edit .ccab-portal{
+  transform:translateX(min(1.25vw,20px));
+ }
+}
+.cc-about .ccab-edit [data-about-art="art-06"]{
+ width:min(100%,632px);
+ aspect-ratio:79/40;
+ border-radius:0 0 50% 50% / 0 0 100% 100%;
+}
+.cc-about .ccab-edit .ccab-portal{width:min(100%,560px)}
+.cc-about .ccab-edit [data-about-art="art-07"]{
+ width:100%;
+ aspect-ratio:1;
+ border-radius:50%;
+}
+@media(max-width:1000px){
+ .cc-about .ccab-edit-left .ccab-bowl-wrap{
+  padding:0 var(--pad) var(--pad);
+ }
+ .cc-about .ccab-edit .ccab-portal{transform:none}
+}
