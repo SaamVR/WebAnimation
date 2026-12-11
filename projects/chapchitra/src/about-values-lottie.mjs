@@ -1,10 +1,9 @@
 // Section 4: native viewport replay on the existing About Lottie runtime.
-// Keep original owner-supplied JSON bytes untouched; Art 4 is an unpacking
-// export, so direction -1 preserves the keyframes and ends at the sealed box.
+// Art 4 uses the original forward three-shirt packaging export, not the later unpacking variant.
 export const VALUE_ART=Object.freeze([
  Object.freeze({id:'value-01',file:'stories',size:512,alt:'Illustration of a girl reading and printed T-shirts',direction:1,final:149,fallback:'stories-final.png'}),
  Object.freeze({id:'value-02',file:'bengal',size:420,alt:'Artist painting a leaf design on a map of Bangladesh',direction:1,final:149,fallback:'bengal-final.png'}),
- Object.freeze({id:'value-04',file:'packaging',size:420,alt:'Sealed package containing three printed T-shirts',direction:-1,final:0,fallback:'packaging-packed-final.svg',embedded:true})
+ Object.freeze({id:'value-04',file:'packaging-forward',size:420,alt:'Sealed package containing three printed T-shirts',direction:1,final:131,fallback:'packaging-forward-final.svg',embedded:true})
 ]);
 const base='/assets/about/section4/';
 const runtime='/motion/c01/vendor/lottie.min.js';
@@ -46,7 +45,7 @@ export function mountValueAnimations(root){
  function begin(e){
   if(!active(e))return;
   e.phase='playing';e.actor.setDirection(e.spec.direction);
-  e.actor.goToAndStop(e.spec.direction===1?0:149,true);
+  e.actor.goToAndStop(0,true);
   delete e.slot.dataset.finalFrame;showNative(e);state(e,'playing');e.actor.play();
  }
  function fadeForReplay(e){
@@ -79,11 +78,11 @@ export function mountValueAnimations(root){
   try{
    const [lottie,data]=await Promise.all([sharedRuntime(),fetch(base+e.spec.file+'.json',{signal}).then(r=>{if(!r.ok)throw Error('Animation HTTP '+r.status);return r.json()})]);
    if(disposed)return;
-   // Art 4 includes an unused embedded PNG resource from the supplied export.
+   // Art 4 includes the original embedded CHAPCHITRA seal PNG.
    // Permit only the exact self-contained PNG form, never an external URL.
-   if(data.w!==e.spec.size||data.h!==e.spec.size||data.fr!==30||data.ip!==0||data.op!==150||data.assets?.some(a=>a.p&&(!e.spec.embedded||a.e!==1||a.u!==''||!a.p.startsWith('data:image/png;base64,'))))throw Error('Original timeline/asset contract mismatch');
+   if(data.w!==e.spec.size||data.h!==e.spec.size||data.fr!==30||data.ip!==0||data.op!==e.spec.final+1||data.assets?.some(a=>a.p&&(!e.spec.embedded||a.e!==1||a.u!==''||!a.p.startsWith('data:image/png;base64,'))))throw Error('Original timeline/asset contract mismatch');
    const actor=lottie.loadAnimation({container:e.host,renderer:'svg',autoplay:false,loop:false,animationData:data,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:false}});e.actor=actor;actor.setSpeed(1);actor.setDirection(e.spec.direction);
-   const initialized=()=>{if(disposed||e.ready||e.failed)return;clearTimeout(e.initTimer);actor.goToAndStop(e.spec.direction===1?0:149,true);e.ready=true;e.slot.dataset.initMs=(performance.now()-start).toFixed(1);state(e,'ready');sync(e)};
+   const initialized=()=>{if(disposed||e.ready||e.failed)return;clearTimeout(e.initTimer);actor.goToAndStop(0,true);e.ready=true;e.slot.dataset.initMs=(performance.now()-start).toFixed(1);state(e,'ready');sync(e)};
    e.initTimer=setTimeout(()=>fail(e,Error('SVG initialization timed out')),15000);
    actor.addEventListener('DOMLoaded',initialized);actor.addEventListener('data_failed',()=>fail(e,Error('Native Lottie data failure')));actor.addEventListener('error',()=>fail(e,Error('Native Lottie rendering failure')));actor.addEventListener('complete',()=>complete(e));
    if(actor.isLoaded)initialized();
