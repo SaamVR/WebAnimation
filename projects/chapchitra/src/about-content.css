@@ -531,5 +531,6 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about .ccab-edit-left .ccab-bowl-wrap{
   padding:0 var(--pad) var(--pad);
  }
+ .cc-about .ccab-edit [data-about-art="art-06"]{margin-inline:auto}
  .cc-about .ccab-edit .ccab-portal{transform:none}
 }
