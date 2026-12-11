@@ -84,7 +84,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      assert.ok(now.art7.w>beforeLayout.art7.w*1.17,key+' circle enlarged');
      assert.ok(now.art6.x<beforeLayout.art6.x-20,key+' bowl expands left');
      assert.ok(now.art7.x<beforeLayout.art7.x,key+' circle expands left');
-     assert.ok(Math.abs(now.art6.y-beforeLayout.art6.y)<2.5,key+' top edge stays fixed');
+     assert.ok(Math.abs((now.art6.y-now.section.y)-(beforeLayout.art6.y-beforeLayout.section.y))<2.5,key+' top edge stays fixed within Section 5');
      const before=await old.locator(route).screenshot({path:path.join(out,key+'-before.png'),animations:'disabled'});
      await compareScreenshot(context,before,after,key);
      await old.close();
