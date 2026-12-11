@@ -31,7 +31,7 @@ async function open(page,url){
   await page.waitForFunction(sel=>{
    const el=document.querySelector(sel);if(!el)return false;
    const value=getComputedStyle(el).scale;
-   return value==='none'||Math.abs(Number(value)-1)<.004;
+   return value==='none'||Math.abs(parseFloat(value)-1)<.004;
   },route+' '+target,{timeout:20000});
  }
  await page.waitForTimeout(100);
