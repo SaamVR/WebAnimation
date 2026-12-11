@@ -13,7 +13,7 @@ test('Section 5 exact revised target labels and unchanged placeholders',()=>{
  assert.match(section,/Your imagination/);
  assert.match(section,/Your canvas/);
  assert.match(section,/Creativity shouldn’t belong only to artists/);
- assert.match(section,/href=\\"\\/artists-edit\\/\\"/);
+ assert.ok(section.includes('href="/artists-edit/"'));
  assert.match(section,/Explore Artist’s Edit/);
  assert.doesNotMatch(section,/ccab-worktable-caption|Every creation begins with an idea|ADD SOME TEXT FOR THE TABLE/i);
 });
