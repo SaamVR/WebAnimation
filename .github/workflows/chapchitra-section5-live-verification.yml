@@ -1,0 +1,99 @@
+name: CHAPCHITRA Section 5 Live Visual Verification (temporary, read-only)
+on:
+  pull_request:
+    branches: [deploy/chapchitra-render-review]
+    paths:
+      - '.github/workflows/chapchitra-section5-live-verification.yml'
+permissions:
+  contents: read
+jobs:
+  live-about-section5:
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-noble
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: projects/chapchitra/package-lock.json
+      - name: Install existing test dependencies (no build, test public Render site)
+        working-directory: projects/chapchitra
+        run: npm ci --no-audit --no-fund
+      - name: Verify real Render Section 5 in Chromium and WebKit
+        working-directory: projects/chapchitra
+        env:
+          EXPECTED_SHA: '2095b40507ff17e079eca977a634148c4c8d5e26'
+          REVIEW_URL: 'https://chapchitra-webanimation.onrender.com'
+        run: |
+          node --input-type=module <<'NODE'
+          import {chromium,webkit} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs/promises';
+          const root=process.env.REVIEW_URL,sha=process.env.EXPECTED_SHA;
+          await fs.mkdir('perf-results/section5-live-audit',{recursive:true});
+          const failures=[],results=[];
+          for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
+            const browser=await launcher.launch({headless:true});
+            try{
+              for(const profile of [
+                {name:'desktop',viewport:{width:1440,height:1000},deviceScaleFactor:1.25},
+                {name:'tablet',viewport:{width:834,height:1112},deviceScaleFactor:1},
+                {name:'mobile',viewport:{width:390,height:844},deviceScaleFactor:1}
+              ]){
+                const key=engine+'-'+profile.name;
+                const context=await browser.newContext({...profile,serviceWorkers:'block',colorScheme:'light'}),page=await context.newPage();
+                try{
+                  await page.goto(root+'/about/?qa_sha='+sha+'#t5',{waitUntil:'domcontentloaded',timeout:35000});
+                  await page.locator('.cc-about .ccab-edit [data-about-art="art-06"]').waitFor({state:'attached',timeout:25000});
+                  await page.locator('.cc-about .ccab-edit [data-about-art="art-07"]').waitFor({state:'attached',timeout:25000});
+                  await page.evaluate(()=>document.fonts.ready);
+                  await page.locator('.ccab-edit .ccab-portal').scrollIntoViewIfNeeded();
+                  await page.waitForTimeout(1400);
+                  const measured=await page.locator('.ccab-edit').evaluate(section=>{
+                    const shape=id=>{const el=section.querySelector('[data-about-art="'+id+'"]'),rect=el.getBoundingClientRect(),s=getComputedStyle(el);
+                      return {w:parseFloat(s.width),h:parseFloat(s.height),x:rect.x,y:rect.y,rectW:rect.width,rectH:rect.height,label:el.dataset.label,renderedLabel:el.dataset.renderedLabel,color:s.backgroundColor,borderRadius:s.borderRadius}};
+                    const b=section.querySelector('.ccab-go'),br=b?.getBoundingClientRect();
+                    return {art6:shape('art-06'),art7:shape('art-07'),caption:!!section.querySelector('.ccab-worktable-caption'),href:b?.getAttribute('href'),ring:b?.querySelector('.ccab-ring')!=null,buttonX:br?.x,
+                      heading:section.querySelector('h2')?.textContent,paragraph:section.querySelector('.ccab-edit-title p')?.textContent,
+                      overflow:document.documentElement.scrollWidth>window.innerWidth+2};
+                  });
+                  await page.locator('.ccab-edit').screenshot({path:'perf-results/section5-live-audit/'+key+'.png',animations:'disabled'});
+                  assert.match(measured.art6.label,/790 × 400/,key);
+                  assert.match(measured.art7.label,/700 × 700/,key);
+                  assert.ok(Math.abs(measured.art6.w/measured.art6.h-1.975)<.015,key+' bowl ratio');
+                  assert.ok(Math.abs(measured.art7.w-measured.art7.h)<1.5,key+' circle');
+                  assert.equal(measured.art6.color,'rgb(41, 61, 45)',key+' original press green');
+                  assert.equal(measured.art7.color,'rgb(138, 80, 59)',key+' terracotta');
+                  assert.equal(measured.caption,false,key+' no caption');
+                  assert.equal(measured.href,'/artists-edit/',key+' button href');
+                  assert.equal(measured.ring,true,key+' circle lettering');
+                  assert.equal(measured.overflow,false,key+' no horizontal overflow');
+                  if(profile.name==='desktop'){
+                    assert.ok(Math.abs(measured.art6.w-632)<2,key+' 790 design px @ 1.25');
+                    assert.ok(Math.abs(measured.art6.h-320)<2,key+' 400 design px @ 1.25');
+                    assert.ok(Math.abs(measured.art7.w-560)<2,key+' 700 design px @ 1.25');
+                  }
+                  results.push({profile:key,pass:true,measured});
+                  console.log('LIVE_SECTION5_PASS '+JSON.stringify({profile:key,art6:measured.art6,art7:measured.art7,button:measured.href}));
+                }catch(e){
+                  failures.push({profile:key,error:String(e)});
+                  console.error('LIVE_SECTION5_FAIL '+JSON.stringify({profile:key,error:String(e)}));
+                  await page.screenshot({path:'perf-results/section5-live-audit/'+key+'-failure.png',fullPage:true}).catch(()=>{});
+                }finally{await context.close()}
+              }
+            }finally{await browser.close()}
+          }
+          await fs.writeFile('perf-results/section5-live-audit/report.json',JSON.stringify({expectedSHA:sha,results,failures},null,2));
+          if(failures.length)process.exitCode=1;
+          NODE
+      - name: Upload live screenshot evidence and measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chapchitra-section5-public-live
+          path: projects/chapchitra/perf-results/section5-live-audit/
+          if-no-files-found: warn
+          retention-days: 14
