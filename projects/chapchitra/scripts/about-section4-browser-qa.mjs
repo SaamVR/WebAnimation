@@ -56,21 +56,50 @@ async function normal(browser,engine,profile,theme){
     // Record three complete, uninterrupted forward cycles in both engines.
     // Capture each authored stage, observe increasing frames and the exact hold.
     if(profile.name==='desktop'&&theme==='light'){
-     const cycles=[];
-     for(let i=0;i<3;i++){
-      const last=await state(page,id);
-      await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='playing'&&Number(e.dataset.valueCycles)>n},{sel:selector(id),n:last.cycles});
-      const start=await state(page,id),samples=[];
-      for(const [name,target] of stages){
-       await wait(page,({sel,n,target})=>{const e=document.querySelector(sel),a=window.lottie?.getRegisteredAnimations?.().find(x=>x.wrapper===e?.querySelector('.ccab-value-lottie'));return Number(e?.dataset.valueCycles)===n&&a?.playDirection===1&&a.currentFrame>=target},{sel:selector(id),n:start.cycles,target});
-       const sample=await state(page,id);assert.equal(sample.direction,1);assert.equal(sample.cycles,start.cycles);assert.ok(sample.frame>=target);samples.push({name,frame:sample.frame});
-       await page.locator(selector(id)).screenshot({path:path.join(out,key+'-art4-cycle-'+(i+1)+'-'+name+'.png'),animations:'allow'});
+     // Observe native enterFrame/complete events without interrupting playback with
+     // serial screenshot RPCs. The existing desktop recording preserves every cycle.
+     const cycles=await page.locator(selector(id)).evaluate((el,stages)=>new Promise((resolve,reject)=>{
+      const actor=window.lottie.getRegisteredAnimations().find(a=>a.wrapper===el.querySelector('.ccab-value-lottie'));
+      const records=[];let current=null,timer;
+      const cleanup=()=>{clearTimeout(timer);actor.removeEventListener('enterFrame',onFrame);actor.removeEventListener('complete',onComplete)};
+      const fail=message=>{cleanup();reject(new Error(message+'; '+JSON.stringify({records,current,state:el.dataset.valueMotion,cycle:el.dataset.valueCycles,frame:actor.currentFrame,direction:actor.playDirection})))};
+      const onFrame=()=>{
+       if(el.dataset.valueMotion!=='playing')return;
+       const n=Number(el.dataset.valueCycles),f=actor.currentFrame;
+       if(actor.playDirection!==1){fail('Unexpected reverse direction');return}
+       if(!current||current.cycle!==n){
+        if(f>5)return; // Ignore the partial cycle active when observation began.
+        current={cycle:n,start:f,last:f,samples:[]};
+       }
+       if(f+0.01<current.last){fail('Frame regressed within a cycle');return}
+       current.last=f;
+       for(const [name,target] of stages){
+        if(f>=target&&!current.samples.some(s=>s.name===name))current.samples.push({name,frame:f});
+       }
+      };
+      const onComplete=()=>{
+       if(!current)return;
+       const n=Number(el.dataset.valueCycles);
+       if(n!==current.cycle+1){fail('Completion count mismatch');return}
+       if(el.dataset.valueMotion!=='complete'||el.dataset.finalFrame!=='131'||Math.abs(actor.currentFrame-131)>.01||!actor.isPaused){fail('Final sealed hold not observed');return}
+       if(current.samples.length!==stages.length){fail('Missing authored stage');return}
+       records.push({...current,end:{frame:actor.currentFrame,hold:el.dataset.finalFrame,paused:actor.isPaused,direction:actor.playDirection}});
+       current=null;
+       if(records.length===3){cleanup();resolve(records)}
+      };
+      actor.addEventListener('enterFrame',onFrame);actor.addEventListener('complete',onComplete);
+      timer=setTimeout(()=>fail('Three uninterrupted forward cycles not observed'),45000);
+     }),stages);
+     assert.equal(cycles.length,3,key);
+     for(let i=0;i<cycles.length;i++){
+      const c=cycles[i];assert.equal(c.end.direction,1);assert.equal(c.end.frame,131);
+      if(i)assert.equal(c.cycle,cycles[i-1].cycle+1,key+' consecutive cycles');
+      for(let k=0;k<stages.length;k++){
+       assert.equal(c.samples[k].name,stages[k][0]);
+       assert.ok(c.samples[k].frame>=stages[k][1]&&c.samples[k].frame<(stages[k+1]?.[1]??132),key+' actual stage frame '+stages[k][0]);
       }
-      await wait(page,({sel,n})=>{const e=document.querySelector(sel);return e?.dataset.valueMotion==='complete'&&Number(e.dataset.valueCycles)===n},{sel:selector(id),n:start.cycles+1});
-      const end=await state(page,id);assert.equal(end.frame,131);assert.equal(end.hold,'131');assert.equal(end.paused,true);
-      await page.locator(selector(id)).screenshot({path:path.join(out,key+'-art4-cycle-'+(i+1)+'-sealed.png'),animations:'allow'});
-      cycles.push({start:start.cycles,samples,end});
      }
+     await page.locator(selector(id)).screenshot({path:path.join(out,key+'-art4-three-cycles-sealed.png'),animations:'allow'});
      report.push({key:key+'-art4-three-complete-forward-cycles',cycles,pass:true});
      console.log(key+' ART4 THREE FORWARD CYCLES PASS');
      await wait(page,sel=>document.querySelector(sel)?.dataset.valueMotion==='playing',selector(id));
