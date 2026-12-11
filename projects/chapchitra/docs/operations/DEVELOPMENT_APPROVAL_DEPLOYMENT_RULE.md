@@ -42,7 +42,15 @@ Approved development remains authoritative for approved source. The Render branc
 - No G-drive access or unauthorized permission expansion. No new hosting services, Vercel deploy, production/main modification, real orders or real payments. Simulated checkout and payment restrictions remain.
 - Preserve strict feature ownership and one serial integration owner. Do not force-push or destructively reset branches. Verify hosting linkage before touching a connected branch. Preserve current Render service and URL.
 
-## 5. Standard report and handoff
+## 5. End-to-end execution and proportionate QA
+
+**Owner clarification, 2026-12-11:** Explicit release authorization covers implementation, integration, merge, existing Render deployment and live verification as one task. A committed candidate, open PR or running check is an intermediate checkpoint, not completion. Within available active execution time, advance independent preparation and recheck release gates; do not unnecessarily end the task at a running CI job. Do not claim background execution, schedule chats or create automations without explicit permission. If the session cannot continue or a genuine enforced gate prevents completion, record exact SHA, run, failure/pending check and next action honestly; no repeated approval is required.
+
+Classify changes by actual diff and dependency impact, not branch names or developer labels. For isolated artwork, animation, typography and spacing changes prioritize exact asset integrity, production-equivalent build, affected-page native browser checks, visual correctness, responsive layout and relevant accessibility/motion checks. Reserve exhaustive cross-site suites for shared infrastructure, navigation, commerce, application-wide functionality or ambiguous scope. Existing required checks remain mandatory until the owner explicitly approves a CI architecture change and it is independently validated. No branch-protection changes, status spoofing, blanket skip or bypass is authorized. Proposal: see [scope-aware CI proposal](SCOPE_AWARE_CI_PROPOSAL_20261211.md).
+
+**Release completion checklist:** committed exact candidate; required QA passes; normal PR merge; existing Render service successfully serves intended commit; live affected-page behavior verified; direct review URL delivered. Creative approval remains after Render review and before permanent visual integration.
+
+## 6. Standard report and handoff
 
 Report implementation and exact scope, candidate PR/SHA, applicable QA and limitations, Render review deployment ID/live SHA/URL, owner visual approval status, and permanent approved integration PR/SHA separately. Include the direct relevant route. Future chats must read this canonical document at task start, refresh actual repository and hosting state, and carry its link and current approval state into every handoff.
 
