@@ -1,9 +1,10 @@
 // Section 4: native viewport replay on the existing About Lottie runtime.
-// Art 4 uses the original forward three-shirt packaging export, not the later unpacking variant.
+// Icons 3/4 use exact newly supplied exports. Both authored timelines play forward.
 export const VALUE_ART=Object.freeze([
  Object.freeze({id:'value-01',file:'stories',size:512,alt:'Illustration of a girl reading and printed T-shirts',direction:1,final:149,fallback:'stories-final.png'}),
  Object.freeze({id:'value-02',file:'bengal',size:420,alt:'Artist painting a leaf design on a map of Bangladesh',direction:1,final:149,fallback:'bengal-final.png'}),
- Object.freeze({id:'value-04',file:'packaging-forward',size:420,alt:'Sealed package containing three printed T-shirts',direction:1,final:131,fallback:'packaging-forward-final.svg',embedded:true})
+ Object.freeze({id:'value-03',file:'ordinary',size:420,alt:'One-handed woodblock printing on a T-shirt',direction:1,final:149,fallback:'ordinary-final.svg'}),
+ Object.freeze({id:'value-04',file:'unpacking',size:420,alt:'Three printed T-shirts unpacked and displayed on hangers',direction:1,final:149,fallback:'unpacking-final.svg',embedded:true})
 ]);
 const base='/assets/about/section4/';
 const runtime='/motion/c01/vendor/lottie.min.js';
@@ -78,7 +79,7 @@ export function mountValueAnimations(root){
   try{
    const [lottie,data]=await Promise.all([sharedRuntime(),fetch(base+e.spec.file+'.json',{signal}).then(r=>{if(!r.ok)throw Error('Animation HTTP '+r.status);return r.json()})]);
    if(disposed)return;
-   // Art 4 includes the original embedded CHAPCHITRA seal PNG.
+   // Art 4 retains the exact supplied self-contained embedded asset.
    // Permit only the exact self-contained PNG form, never an external URL.
    if(data.w!==e.spec.size||data.h!==e.spec.size||data.fr!==30||data.ip!==0||data.op!==e.spec.final+1||data.assets?.some(a=>a.p&&(!e.spec.embedded||a.e!==1||a.u!==''||!a.p.startsWith('data:image/png;base64,'))))throw Error('Original timeline/asset contract mismatch');
    const actor=lottie.loadAnimation({container:e.host,renderer:'svg',autoplay:false,loop:false,animationData:data,rendererSettings:{preserveAspectRatio:'xMidYMid meet',progressiveLoad:false}});e.actor=actor;actor.setSpeed(1);actor.setDirection(e.spec.direction);
