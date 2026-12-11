@@ -19,9 +19,22 @@ async function open(page,url){
  await page.goto(url+'/about/',{waitUntil:'domcontentloaded'});
  await page.locator(route+' [data-about-art="art-06"]').waitFor();
  await page.evaluate(()=>document.fonts.ready);
- await page.locator(route+' [data-about-art="art-06"]').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
- await page.locator(route+' [data-about-art="art-07"]').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
- await page.waitForTimeout(1050);
+ // Wait for the actual About entrance reveal in each engine, including WebKit.
+ // A rectangle measured while CSS scale(.82) animates is not its final design size.
+ for(const target of ['[data-about-art="art-06"]','.ccab-portal']){
+  const locator=page.locator(route+' '+target);
+  await locator.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+  await page.waitForFunction(sel=>{
+   const el=document.querySelector(sel),root=document.querySelector('.cc-about');
+   return !!el&&(!root.classList.contains('cc-about-js')||el.classList.contains('ccab-seen'));
+  },route+' '+target,{timeout:20000});
+  await page.waitForFunction(sel=>{
+   const el=document.querySelector(sel);if(!el)return false;
+   const value=getComputedStyle(el).scale;
+   return value==='none'||Math.abs(Number(value)-1)<.004;
+  },route+' '+target,{timeout:20000});
+ }
+ await page.waitForTimeout(100);
 }
 async function layout(page){return page.locator(route).evaluate(el=>{
  const getBox=el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
@@ -53,7 +66,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    const key=engine+'-'+profile.name,context=await browser.newContext({viewport:profile.viewport,deviceScaleFactor:profile.deviceScaleFactor,hasTouch:profile.hasTouch}),page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
    try{
-    await open(page,origin);const now=await layout(page);
+    await open(page,origin);const now=await layout(page);console.log(key+' MEASURE '+JSON.stringify({bowl:now.art6,circle:now.art7,button:now.button,section:now.section}));
     assert.match(now.label6,/790 × 400/);assert.match(now.label7,/700 × 700/);
     assert.equal(now.placeholderImages,0,key);assert.equal(now.caption,0,key);
     assert.equal(now.buttonHref,'/artists-edit/',key);assert.equal(now.ring,'ccab-spin',key);
