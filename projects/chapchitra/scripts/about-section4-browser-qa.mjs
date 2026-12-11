@@ -65,11 +65,18 @@ async function normal(browser,engine,profile,theme){
       const cleanup=()=>{clearTimeout(timer);actor.removeEventListener('enterFrame',onFrame);actor.removeEventListener('complete',onComplete)};
       const fail=message=>{cleanup();reject(new Error(message+'; '+JSON.stringify({records,current,state:el.dataset.valueMotion,cycle:el.dataset.valueCycles,frame:actor.currentFrame,direction:actor.playDirection})))};
       const onFrame=()=>{
-       if(el.dataset.valueMotion!=='playing')return;
-       const n=Number(el.dataset.valueCycles),f=actor.currentFrame;
+       const n=Number(el.dataset.valueCycles),f=actor.currentFrame,motion=el.dataset.valueMotion;
+       // begin() seeks to frame zero while state is still "resetting", then
+       // marks playing. Observe the real native seek, not only the first RAF
+       // after it: on a loaded WebKit runner that first RAF may exceed frame 5.
+       if(motion==='resetting'&&Math.abs(f)<.01){
+        if(actor.playDirection!==1){fail('Reverse reset');return}
+        current={cycle:n,start:f,last:f,samples:[]};return;
+       }
+       if(motion!=='playing')return;
        if(actor.playDirection!==1){fail('Unexpected reverse direction');return}
        if(!current||current.cycle!==n){
-        if(f>5)return; // Ignore the partial cycle active when observation began.
+        if(f>5)return; // Ignore only a partial cycle at initial observation.
         current={cycle:n,start:f,last:f,samples:[]};
        }
        if(f+0.01<current.last){fail('Frame regressed within a cycle');return}
