@@ -32,7 +32,7 @@ export function mountValueAnimations(root){
  const entries=VALUE_ART.map(spec=>{
   const slot=root.querySelector('#values [data-about-art="'+spec.id+'"]');
   if(!slot)throw Error('Missing Section 4 slot '+spec.id);
-  const fallback=document.createElement('img');fallback.className='ccab-value-final';fallback.src=base+spec.fallback;fallback.alt=spec.alt;fallback.decoding='async';
+  const fallback=document.createElement('img');fallback.className='ccab-value-final';fallback.src=base+spec.fallback;fallback.alt=spec.alt;fallback.decoding='async';fallback.loading='lazy';
   const host=document.createElement('div');host.className='ccab-value-lottie';host.setAttribute('aria-hidden','true');
   slot.append(fallback,host);slot.dataset.valueMotion='idle';slot.dataset.valueCycles='0';slot.dataset.artComplete='true';
   return {spec,slot,host,fallback,actor:null,near:false,visible:false,ready:false,loading:false,failed:false,initTimer:0,timer:0,phase:'start',cycles:0};
