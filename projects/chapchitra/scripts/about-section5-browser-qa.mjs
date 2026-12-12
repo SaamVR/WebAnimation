@@ -54,7 +54,7 @@ async function layout(page){return page.locator(route).evaluate(el=>{
 async function compareScreenshot(context,before,after,key){
  const compare=await context.newPage();
  await compare.setViewportSize({width:1400,height:950});
- await compare.setContent('<div style="display:flex;gap:14px;background:#f6f7f5;padding:14px;font:16px Arial"><div style="flex:1;min-width:0">BEFORE — deployed Art 7 / empty Art 6<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+before.toString('base64')+'"></div><div style="flex:1;min-width:0">AFTER — final static Art 6 / preserved Art 7<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+after.toString('base64')+'"></div></div>');
+ await compare.setContent('<div style="display:flex;gap:14px;background:#f6f7f5;padding:14px;font:16px Arial"><div style="flex:1;min-width:0">BEFORE — current approved review Art 6 + Art 7<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+before.toString('base64')+'"></div><div style="flex:1;min-width:0">AFTER — final static Art 6 / preserved Art 7<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+after.toString('base64')+'"></div></div>');
  await compare.locator('img').last().evaluate(x=>x.decode());
  await compare.screenshot({path:path.join(out,key+'-comparison.png'),fullPage:true});
  await compare.close();
@@ -98,7 +98,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      const old=await context.newPage();
      await open(old,baseline);
      const beforeLayout=await layout(old);
-     assert.equal(beforeLayout.art6Images,0,key+' baseline empty Art 6');
+     assert.equal(beforeLayout.art6Images,1,key+' baseline keeps final static Art 6');
      assert.equal(now.heading,beforeLayout.heading,key+' heading retained');
      assert.equal(now.description,beforeLayout.description,key+' description retained');
      assert.equal(now.color6,beforeLayout.color6,key+' green retained');
