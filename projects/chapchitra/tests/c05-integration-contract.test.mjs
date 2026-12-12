@@ -8,13 +8,13 @@ const loader=read('src/motion/c05/values.mjs');
 const motion=read('src/motion/c05/icon03-approved-motion.mjs');
 const capture=read('scripts/c05-capture-values.mjs');
 const integrationQA=read('scripts/perf/artist-navbar-normal-flow-qa.cjs');
-test('C05 keeps approved copy, exactly four values, homepage-only activation',()=>{
+test('C05 keeps approved copy, exactly four values, About Section 4 activation',()=>{
  assert.match(app,/More Than a T-Shirt/);
  for(const title of ['Stories You Can Wear','Rooted in Bengal','Anything but Ordinary','Onto What You Wear'])
   assert.ok(app.includes(title));
- assert.match(app,/if\(route==='home'\)\{\s*const c05Root=/);
- assert.match(app,/mountC05Values\(c05Root\)/);
- assert.match(app,/data-motion-slot="C05-/);
+ assert.match(read('src/about-content.mjs'),/const c05Values=root\.querySelector/);
+ assert.match(read('src/about-content.mjs'),/mountC05Values\(c05Values\)/);
+ assert.match(read('src/about-content.mjs'),/data-motion-slot=\\"C05-/);
 });
 test('C05 lazy local native Lottie + original GSAP, no new runtime or CDN',()=>{
  assert.match(loader,/\/motion\/c01\/vendor\/lottie\.min\.js/);

@@ -13,14 +13,15 @@ let runtimePromise;
 function sharedRuntime(){
  if(window.lottie?.loadAnimation)return Promise.resolve(window.lottie);
  if(!runtimePromise)runtimePromise=new Promise((resolve,reject)=>{
-  const script=[...document.scripts].find(s=>s.getAttribute('src')===runtime);
-  if(!script)return reject(Error('Existing Lottie runtime script missing'));
+  let script=[...document.scripts].find(s=>{try{return new URL(s.src,document.baseURI).pathname===runtime}catch{return false}});
+  const install=!script;
+  if(!script){script=document.createElement('script');script.src=runtime;script.async=true;}
   let timer;
   const cleanup=()=>{clearTimeout(timer);script.removeEventListener('load',done);script.removeEventListener('error',fail)};
   const done=()=>{cleanup();window.lottie?.loadAnimation?resolve(window.lottie):reject(Error('Lottie runtime unavailable'))};
   const fail=()=>{cleanup();reject(Error('Lottie runtime load failed'))};
   script.addEventListener('load',done,{once:true});script.addEventListener('error',fail,{once:true});timer=setTimeout(fail,15000);
-  if(window.lottie?.loadAnimation)done();
+  if(window.lottie?.loadAnimation)done();else if(install)document.head.append(script);
  });
  return runtimePromise;
 }
@@ -31,7 +32,7 @@ export function mountValueAnimations(root){
  const entries=VALUE_ART.map(spec=>{
   const slot=root.querySelector('#values [data-about-art="'+spec.id+'"]');
   if(!slot)throw Error('Missing Section 4 slot '+spec.id);
-  const fallback=document.createElement('img');fallback.className='ccab-value-final';fallback.src=base+spec.fallback;fallback.alt=spec.alt;fallback.decoding='async';
+  const fallback=document.createElement('img');fallback.className='ccab-value-final';fallback.src=base+spec.fallback;fallback.alt=spec.alt;fallback.decoding='async';fallback.loading='lazy';
   const host=document.createElement('div');host.className='ccab-value-lottie';host.setAttribute('aria-hidden','true');
   slot.append(fallback,host);slot.dataset.valueMotion='idle';slot.dataset.valueCycles='0';slot.dataset.artComplete='true';
   return {spec,slot,host,fallback,actor:null,near:false,visible:false,ready:false,loading:false,failed:false,initTimer:0,timer:0,phase:'start',cycles:0};
