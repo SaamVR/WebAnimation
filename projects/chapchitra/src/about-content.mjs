@@ -1,4 +1,5 @@
 import {mountValueAnimations} from './about-values-lottie.mjs';
+import {mountArt7} from './about-art7.mjs';
 import {mountPeopleWorker} from './about-people-worker.mjs';
 import {mountPlacesCng,CNG_URL} from './about-places-cng.mjs';
 import {mountAboutWorkers} from './about-workers.mjs';
@@ -95,6 +96,7 @@ function installArtwork(el,theme='People'){
 root.querySelectorAll('[data-about-art]').forEach(el=>installArtwork(el));
 mountAboutWorkers(root);
 mountValueAnimations(root);
+mountArt7(root);
 const peopleWorker=mountPeopleWorker(root);
 const placesCng=mountPlacesCng(root);
 
