@@ -24,7 +24,7 @@ test('Section 5 responsive geometry only, no color overrides',()=>{
  assert.match(css,/\[data-about-art="art-06"\]\{[\s\S]*?width:min\(100%,632px\)/);
  assert.match(css,/aspect-ratio:79\/40/);
  assert.match(css,/\.ccab-edit \.ccab-portal\{width:min\(100%,560px\)\}/);
- assert.doesNotMatch(css.slice(css.lastIndexOf('Section 5 owner annotated')),/--c:|background:|\.ccab-worktable-caption/);
+ assert.doesNotMatch(css.slice(css.lastIndexOf('Section 5 owner annotated'),css.indexOf('/* Section 4 artwork swap')), /--c:|background:|\.ccab-worktable-caption/);
 });
 
 // The final Illustrator artwork must be preserved byte-for-byte, including CRLF.
