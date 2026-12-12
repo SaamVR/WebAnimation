@@ -47,14 +47,14 @@ async function layout(page){return page.locator(route).evaluate(el=>{
  ring:getComputedStyle(go.querySelector('.ccab-ring')).animationName,
  sectionBackground:getComputedStyle(el).backgroundColor,
  bodyOverflow:document.documentElement.scrollWidth>innerWidth+1,
- placeholderImages:art6.querySelectorAll('img').length+art7.querySelectorAll('img').length,
+ art6Images:art6.querySelectorAll('img').length,art7Images:art7.querySelectorAll('img').length,
  caption:el.querySelectorAll('.ccab-worktable-caption').length
  };
 })}
 async function compareScreenshot(context,before,after,key){
  const compare=await context.newPage();
  await compare.setViewportSize({width:1400,height:950});
- await compare.setContent('<div style="display:flex;gap:14px;background:#f6f7f5;padding:14px;font:16px Arial"><div style="flex:1;min-width:0">BEFORE — deployed PR #202<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+before.toString('base64')+'"></div><div style="flex:1;min-width:0">AFTER — corrected Section 5<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+after.toString('base64')+'"></div></div>');
+ await compare.setContent('<div style="display:flex;gap:14px;background:#f6f7f5;padding:14px;font:16px Arial"><div style="flex:1;min-width:0">BEFORE — deployed PR #203<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+before.toString('base64')+'"></div><div style="flex:1;min-width:0">AFTER — supplied Art 7 Worker 5<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+after.toString('base64')+'"></div></div>');
  await compare.locator('img').last().evaluate(x=>x.decode());
  await compare.screenshot({path:path.join(out,key+'-comparison.png'),fullPage:true});
  await compare.close();
@@ -68,7 +68,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    try{
     await open(page,origin);const now=await layout(page);console.log(key+' MEASURE '+JSON.stringify({bowl:now.art6,circle:now.art7,button:now.button,section:now.section}));
     assert.match(now.label6,/790 × 400/);assert.match(now.label7,/700 × 700/);
-    assert.equal(now.placeholderImages,0,key);assert.equal(now.caption,0,key);
+    assert.equal(now.art6Images,0,key);assert.equal(now.art7Images,1,key);assert.equal(now.caption,0,key);
     assert.equal(now.buttonHref,'/artists-edit/',key);assert.equal(now.ring,'ccab-spin',key);
     assert.equal(now.bodyOverflow,false,key);
     assert.ok(Math.abs(now.art6.w/now.art6.h-790/400)<.012,key+' bowl shape');
@@ -93,14 +93,43 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      assert.equal(now.color6,beforeLayout.color6,key+' green retained');
      assert.equal(now.color7,beforeLayout.color7,key+' terracotta retained');
      assert.equal(now.sectionBackground,beforeLayout.sectionBackground,key+' section background retained');
-     assert.ok(now.art6.w>beforeLayout.art6.w*1.05,key+' bowl enlarged');
-     assert.ok(now.art7.w>beforeLayout.art7.w*1.17,key+' circle enlarged');
-     assert.ok(now.art6.x<beforeLayout.art6.x-20,key+' bowl expands left');
-     assert.ok(now.art7.x<beforeLayout.art7.x,key+' circle expands left');
+     assert.ok(Math.abs(now.art6.w-beforeLayout.art6.w)<1.5,key+' Art 6 geometry preserved');
+     assert.ok(Math.abs(now.art7.w-beforeLayout.art7.w)<1.5,key+' Art 7 geometry preserved');
+     assert.ok(Math.abs(now.art6.x-beforeLayout.art6.x)<1.5,key+' Art 6 horizontal position preserved');
+     assert.ok(Math.abs(now.art7.x-beforeLayout.art7.x)<1.5,key+' Art 7 horizontal position preserved');
      assert.ok(Math.abs((now.art6.y-now.section.y)-(beforeLayout.art6.y-beforeLayout.section.y))<2.5,key+' top edge stays fixed within Section 5');
      const before=await old.locator(route).screenshot({path:path.join(out,key+'-before.png'),animations:'disabled'});
      await compareScreenshot(context,before,after,key);
      await old.close();
+    }
+
+    if(profile.name==='desktop'){
+     // Three complete native Lottie cycles, without the custom offline player.
+     const art7=page.locator(route+' [data-about-art="art-07"]');
+     await art7.scrollIntoViewIfNeeded();
+     await page.waitForFunction(()=>Number(document.querySelector('.ccab-edit [data-about-art="art-07"]')?.dataset.art7Cycles||0)>=3,null,{timeout:90000});
+     const playback=await art7.evaluate(el=>({cycles:Number(el.dataset.art7Cycles),svg:el.querySelectorAll('.ccab-art7-lottie svg').length,
+       image:el.querySelector('.ccab-art7-final')?.naturalWidth||0,backdrop:el.dataset.art7Backdrop,final:el.dataset.art7FinalFrame}));
+     assert.ok(playback.cycles>=3,key+' three uninterrupted authored cycles');
+     assert.equal(playback.svg,1,key+' only one native SVG instance');
+     assert.equal(playback.backdrop,'site-only',key+' one site-colored circle without native duplicate backdrop');
+     assert.ok(playback.image>0,key+' provided final fallback loaded');
+     assert.equal(playback.final,'299',key+' last authored frame');
+     await art7.screenshot({path:path.join(out,key+'-art7-third-cycle.png')});
+     if(engine==='chromium'){
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.waitForFunction(()=>document.querySelector('.ccab-edit [data-about-art="art-07"]')?.dataset.art7State==='reduced',null,{timeout:5000});
+      assert.ok(await art7.locator('.ccab-art7-final').evaluate(el=>el.naturalWidth>0&&!el.hasAttribute('aria-hidden')),key+' reduced motion uses provided still');
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      const broken=await context.newPage();
+      try{
+       await broken.route('**/assets/about/section5/art7-worker5.json',request=>request.abort('failed'));
+       await broken.goto(origin+'/about/',{waitUntil:'domcontentloaded'});
+       await broken.locator(route+' [data-about-art="art-07"]').scrollIntoViewIfNeeded();
+       await broken.waitForFunction(()=>document.querySelector('.ccab-edit [data-about-art="art-07"]')?.dataset.art7State==='failed',null,{timeout:35000});
+       assert.ok(await broken.locator(route+' .ccab-art7-final').evaluate(el=>el.naturalWidth>0&&!el.hasAttribute('aria-hidden')),key+' HTTP failure static fallback');
+      }finally{await broken.close()}
+     }
     }
     if(profile.name==='desktop'||profile.name==='mobile'){
      await page.locator(route+' .ccab-go').click();

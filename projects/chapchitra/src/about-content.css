@@ -534,3 +534,29 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about .ccab-edit [data-about-art="art-06"]{margin-inline:auto}
  .cc-about .ccab-edit .ccab-portal{transform:none}
 }
+
+/* Section 5 Art 7 — preserve the 700x700 circular slot and its terracotta
+   background while letterboxing the untouched 700x735 authored animation.
+   Reduced artwork footprint protects the worker's feet, bucket and paint reveal
+   from the circle's corner clipping without stretching or editing source paths. */
+.cc-about .ccab-edit [data-about-art="art-07"]{isolation:isolate}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final,
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie{
+ position:absolute;left:11%;top:9%;width:78%;height:82%;
+ display:block;object-fit:contain;pointer-events:none;
+}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final{z-index:0}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie{
+ z-index:1;opacity:0;transition:opacity .22s ease
+}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie[data-visible]{opacity:1}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie svg{
+ display:block;width:100%;height:100%
+}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final[aria-hidden="true"]{
+ visibility:hidden;transition:visibility 0s .22s
+}
+@media(prefers-reduced-motion:reduce){
+ .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie,
+ .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final{transition:none}
+}
