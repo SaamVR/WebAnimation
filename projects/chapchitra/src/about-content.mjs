@@ -74,8 +74,8 @@ export const artworkManifest={
   },
   "art-06": {
     "label": "Art 6\nLarge bowl · 790 × 400",
-    "asset": null,
-    "alt": ""
+    "asset": "/assets/about/section5/art6-worktable.svg",
+    "alt": "Illustrated Artist’s Edit worktable with sketches, a printed T-shirt, paint swatches and drawing supplies"
   },
   "art-07": {
     "label": "Art 7\nLarge circle · 700 × 700",
