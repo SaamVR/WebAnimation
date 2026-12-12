@@ -1,5 +1,5 @@
 /**
- * Offline-only browser QA + full-viewport recordings. Launch local project:
+ * GitHub Actions isolated-preview browser QA + full-viewport recordings. Launch local project:
  *   cd projects/chapchitra && node scripts/preview.mjs
  *   C05_LOCAL_URL=http://127.0.0.1:4272 node scripts/capture-c05-values.mjs
  * Must NEVER run against a hosted or production URL without an explicit request.
@@ -20,12 +20,7 @@ const cases=[
  {engine:'webkit',label:'ipad',width:834,height:1112,mobile:false},
  {engine:'chromium',label:'mobile',width:390,height:844,mobile:true}
 ];
-const expected=[
- ['Stories You Can Wear','Wear a story, not just a T-shirt. Art that feels personal, expressive, and unmistakably you.'],
- ['Rooted in Bengal','Inspired by the colours, culture, and everyday creative energy of Bengal.'],
- ['Anything but Ordinary','Original prints with personality, thoughtful details, and a style that refuses to blend in.'],
- ['Onto What You Wear','Find your favourite fit, add your own touch, and make it entirely yours.']
-];
+const expected=[["Stories You Can Wear","Wear a story, not just a T-shirt. Art that feels personal, expressive, and unmistakably you."],["Rooted in Bengal","Inspired by the colours, culture, and everyday creative energy of Bengal."],["Anything but Ordinary","Original prints with personality, thoughtful details, and a style that refuses to blend in."],["Onto What You Wear","Find your favourite fit, add your own touch, and make it entirely yours."]];
 const observations=[];
 for(const test of cases){
  const launcher=test.engine==='webkit'?webkit:chromium;
@@ -38,10 +33,10 @@ for(const test of cases){
  const responses=[];page.on('response',r=>{
   if(r.url().includes('/assets/c05/')&&r.status()>=400)responses.push([r.status(),r.url()]);
  });
- await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
- const heading=page.locator('#values h2#valuesTitle');
- assert.equal(await heading.textContent(),'More Than a T-Shirt');
- const cards=page.locator('#values .value-card');assert.equal(await cards.count(),4);
+ await page.goto(new URL('/about/',url).href,{waitUntil:'domcontentloaded',timeout:25000});
+ const heading=page.locator('#values h2#t4');
+ assert.match(await heading.textContent(),/More than a T-shirt/i);
+ const cards=page.locator('#values .ccab-value-list li');assert.equal(await cards.count(),4);
  for(let n=0;n<4;n++){
   assert.equal(await cards.nth(n).locator('h3').textContent(),expected[n][0]);
   assert.equal(await cards.nth(n).locator('p').textContent(),expected[n][1]);
@@ -152,7 +147,7 @@ for(const test of cases){
 const browser=await webkit.launch({headless:true});
 const reduced=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
 const page=await reduced.newPage();
-await page.goto(url,{waitUntil:'domcontentloaded'});
+await page.goto(new URL('/about/',url).href,{waitUntil:'domcontentloaded'});
 await page.locator('#values').scrollIntoViewIfNeeded();
 await page.waitForTimeout(300);
 const reducedStates=await page.locator('#values').evaluate(root=>root.c05QA?.states||[]);

@@ -1,0 +1,101 @@
+/* CHAPCHITRA homepage: byte-unchanged approved About Section 4 illustrations.
+   Only the value section is full bleed; hero and adjacent zones are untouched.
+   At 1.25 DPR the desktop outer 336 CSS px equals 420 design px, with
+   304 CSS px interiors corresponding to the approved 380 design px circles. */
+body[data-page="home"] #values.cc-home-rich-values{
+ width:100%;max-width:none;margin:0;padding:clamp(72px,7vw,112px) 0 clamp(78px,8vw,120px);
+ background:var(--bg);scroll-margin-top:82px;
+}
+body[data-page="home"] #values.cc-home-rich-values>.section-title{
+ display:flex;justify-content:center;align-items:center;text-align:center;
+ margin:0 0 clamp(36px,4vw,58px);padding-inline:clamp(16px,3vw,48px)
+}
+body[data-page="home"] #values.cc-home-rich-values>.section-title h2{
+ font-family:"Fraunces","Noto Serif Bengali",Georgia,serif;
+ font-size:clamp(2.25rem,4.2vw,3.8rem);font-style:normal;font-weight:450;
+ font-optical-sizing:none;font-variation-settings:"opsz" 144;
+ text-transform:uppercase;letter-spacing:-.02em;line-height:1.04;
+ margin:0;text-wrap:balance
+}
+body[data-page="home"] #values.cc-home-rich-values .values-grid{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;
+ gap:0;align-items:start;overflow:visible;margin:0;padding:0
+}
+body[data-page="home"] #values.cc-home-rich-values .value-card{
+ min-width:0;display:flex;flex-direction:column;align-items:center;
+ text-align:center;padding:clamp(10px,1vw,18px) clamp(8px,1vw,16px);
+ border:0;gap:0
+}
+body[data-page="home"] #values.cc-home-rich-values .value-art{
+ position:relative;display:grid;place-items:center;width:100%;height:auto;
+ aspect-ratio:1;overflow:visible;border:0!important;border-radius:0!important;
+ background:transparent!important
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-shape{
+ --values-composition:min(336px,100%);
+ position:relative;display:grid;place-items:center;
+ width:var(--values-composition);aspect-ratio:1;min-width:0;min-height:0;height:auto
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-seal{
+ width:100%;height:100%;aspect-ratio:1;position:relative;display:grid;place-items:center
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-ph{
+ --c:var(--color-terracotta);position:relative;overflow:hidden;
+ background:var(--c);border:1px solid var(--border-subtle);
+ display:grid;place-items:center;text-align:center;aspect-ratio:1
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-circle{
+ width:calc(100% * 380 / 420);height:auto;border-radius:50%
+}
+body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-01"]{--c:var(--color-terracotta)}
+body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-02"]{--c:var(--color-mushroom-gray);width:100%}
+body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-03"]{--c:var(--color-deep-forest)}
+body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-04"]{--c:var(--color-walnut);width:100%}
+body[data-page="home"] #values.cc-home-rich-values .ccab-value-person{display:none}
+body[data-page="home"] #values.cc-home-rich-values .ccab-ring{
+ position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:hidden;
+ pointer-events:none;animation:ccab-spin 30s linear infinite
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-ring.ccab-reverse{animation-direction:reverse}
+body[data-page="home"] #values.cc-home-rich-values .ccab-ring text{
+ font:600 16px var(--font-ui);fill:var(--ink);letter-spacing:0;text-transform:uppercase
+}
+@keyframes ccab-spin{to{transform:rotate(360deg)}}
+.cc-home-rich-values .ccab-pointed-arch{border-radius:0;clip-path:polygon(50% 0%,47.129% 0.964%,44.33% 1.979%,41.603% 3.045%,38.951% 4.16%,36.374% 5.324%,33.874% 6.535%,31.452% 7.792%,29.109% 9.094%,26.847% 10.44%,24.667% 11.829%,22.569% 13.259%,20.557% 14.73%,18.629% 16.241%,16.789% 17.791%,15.037% 19.377%,13.375% 21%,11.803% 22.658%,10.324% 24.35%,8.938% 26.075%,7.646% 27.832%,6.451% 29.62%,5.353% 31.437%,4.353% 33.283%,3.453% 35.156%,2.654% 37.056%,1.958% 38.981%,1.365% 40.93%,0.877% 42.902%,0.495% 44.897%,0.221% 46.912%,0.055% 48.946%,0% 51%,0% 100%,100% 100%,100% 51%,99.945% 48.946%,99.779% 46.912%,99.505% 44.897%,99.123% 42.902%,98.635% 40.93%,98.042% 38.981%,97.346% 37.056%,96.547% 35.156%,95.647% 33.283%,94.647% 31.437%,93.549% 29.62%,92.354% 27.832%,91.062% 26.075%,89.676% 24.35%,88.197% 22.658%,86.625% 21%,84.963% 19.377%,83.211% 17.791%,81.371% 16.241%,79.443% 14.73%,77.431% 13.259%,75.333% 11.829%,73.153% 10.44%,70.891% 9.094%,68.548% 7.792%,66.126% 6.535%,63.626% 5.324%,61.049% 4.16%,58.397% 3.045%,55.67% 1.979%,52.871% 0.964%,50% 0%)}
+.cc-home-rich-values .ccab-inverted-arch{border-radius:0;clip-path:polygon(50% 100%,47.129% 99.036%,44.33% 98.021%,41.603% 96.955%,38.951% 95.84%,36.374% 94.676%,33.874% 93.465%,31.452% 92.208%,29.109% 90.906%,26.847% 89.56%,24.667% 88.171%,22.569% 86.741%,20.557% 85.27%,18.629% 83.759%,16.789% 82.209%,15.037% 80.623%,13.375% 79%,11.803% 77.342%,10.324% 75.65%,8.938% 73.925%,7.646% 72.168%,6.451% 70.38%,5.353% 68.563%,4.353% 66.717%,3.453% 64.844%,2.654% 62.944%,1.958% 61.019%,1.365% 59.07%,0.877% 57.098%,0.495% 55.103%,0.221% 53.088%,0.055% 51.054%,0% 49%,0% 0%,100% 0%,100% 49%,99.945% 51.054%,99.779% 53.088%,99.505% 55.103%,99.123% 57.098%,98.635% 59.07%,98.042% 61.019%,97.346% 62.944%,96.547% 64.844%,95.647% 66.717%,94.647% 68.563%,93.549% 70.38%,92.354% 72.168%,91.062% 73.925%,89.676% 75.65%,88.197% 77.342%,86.625% 79%,84.963% 80.623%,83.211% 82.209%,81.371% 83.759%,79.443% 85.27%,77.431% 86.741%,75.333% 88.171%,73.153% 89.56%,70.891% 90.906%,68.548% 92.208%,66.126% 93.465%,63.626% 94.676%,61.049% 95.84%,58.397% 96.955%,55.67% 98.021%,52.871% 99.036%,50% 100%)}
+body[data-page="home"] #values.cc-home-rich-values [data-value-motion] .ccab-value-final,
+body[data-page="home"] #values.cc-home-rich-values [data-value-motion] .ccab-value-lottie{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ pointer-events:none;display:block
+}
+body[data-page="home"] #values.cc-home-rich-values [data-value-motion] .ccab-value-lottie{
+ z-index:1;opacity:0;transition:opacity .18s ease
+}
+body[data-page="home"] #values.cc-home-rich-values [data-value-motion] .ccab-value-lottie[data-visible]{opacity:1}
+body[data-page="home"] #values.cc-home-rich-values [data-value-motion] .ccab-value-final[aria-hidden="true"]{
+ visibility:hidden;transition:visibility 0s .18s
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-value-lottie svg{display:block;width:100%;height:100%}
+body[data-page="home"] #values.cc-home-rich-values .value-card h3{
+ width:100%;font:600 clamp(1.18rem,1.65vw,1.7rem)/1.28 var(--font-editorial);
+ letter-spacing:-.02em;text-transform:uppercase;min-height:2.08em;
+ margin:clamp(14px,1.2vw,20px) 0 0;max-width:23ch;text-wrap:balance
+}
+body[data-page="home"] #values.cc-home-rich-values .value-card p{
+ font:400 clamp(13px,1vw,15px)/1.58 var(--font-ui);
+ color:var(--mut);max-width:29ch;margin:8px auto 0;text-wrap:pretty
+}
+@media(max-width:1000px){
+ body[data-page="home"] #values.cc-home-rich-values .values-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+ body[data-page="home"] #values.cc-home-rich-values .ccab-shape{--values-composition:min(290px,100%)}
+}
+@media(max-width:540px){
+ body[data-page="home"] #values.cc-home-rich-values .values-grid{grid-template-columns:minmax(0,1fr);row-gap:38px}
+ body[data-page="home"] #values.cc-home-rich-values .value-card{max-width:390px;width:100%;margin-inline:auto;padding-inline:18px}
+ body[data-page="home"] #values.cc-home-rich-values .ccab-shape{--values-composition:min(300px,100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page="home"] #values.cc-home-rich-values .ccab-ring{animation:none!important}
+ body[data-page="home"] #values.cc-home-rich-values .ccab-value-lottie,
+ body[data-page="home"] #values.cc-home-rich-values .ccab-value-final{transition:none!important}
+}

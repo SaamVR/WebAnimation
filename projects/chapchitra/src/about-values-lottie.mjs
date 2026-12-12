@@ -13,14 +13,15 @@ let runtimePromise;
 function sharedRuntime(){
  if(window.lottie?.loadAnimation)return Promise.resolve(window.lottie);
  if(!runtimePromise)runtimePromise=new Promise((resolve,reject)=>{
-  const script=[...document.scripts].find(s=>s.getAttribute('src')===runtime);
-  if(!script)return reject(Error('Existing Lottie runtime script missing'));
+  let script=[...document.scripts].find(s=>{try{return new URL(s.src,document.baseURI).pathname===runtime}catch{return false}});
+  const install=!script;
+  if(!script){script=document.createElement('script');script.src=runtime;script.async=true;}
   let timer;
   const cleanup=()=>{clearTimeout(timer);script.removeEventListener('load',done);script.removeEventListener('error',fail)};
   const done=()=>{cleanup();window.lottie?.loadAnimation?resolve(window.lottie):reject(Error('Lottie runtime unavailable'))};
   const fail=()=>{cleanup();reject(Error('Lottie runtime load failed'))};
   script.addEventListener('load',done,{once:true});script.addEventListener('error',fail,{once:true});timer=setTimeout(fail,15000);
-  if(window.lottie?.loadAnimation)done();
+  if(window.lottie?.loadAnimation)done();else if(install)document.head.append(script);
  });
  return runtimePromise;
 }

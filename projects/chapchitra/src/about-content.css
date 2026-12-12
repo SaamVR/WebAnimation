@@ -560,3 +560,10 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie,
  .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final{transition:none}
 }
+
+/* Section 4 artwork swap: About now retains original monochromatic C05 art,
+   and all four original native Lottie/GSAP performances. Scope is Section 4. */
+.cc-about #values[data-c05-values="true"] .ccab-shape{height:auto;min-height:0;width:100%;display:grid;place-items:center}
+.cc-about #values[data-c05-values="true"] [data-c05-icon]{width:var(--values-composition);max-width:100%;height:auto;aspect-ratio:1;border:0;border-radius:0;overflow:visible;background:transparent!important;position:relative;display:grid;place-items:center}
+.cc-about #values[data-c05-values="true"] .c05-value-player,.cc-about #values[data-c05-values="true"] .c05-value-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cc-about #values[data-c05-values="true"] .ccab-value-list li{min-width:0}
