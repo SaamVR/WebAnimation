@@ -26,7 +26,7 @@ test('Static still is byte-exact original final frame and will never replace Art
  assert.equal(png.readUInt32BE(20),588);
  assert.equal(artworkManifest['art-06'].asset,null);
  assert.equal(artworkManifest['art-07'].asset,null);
- assert.match(aboutMarkup(),/data-about-art=\\"art-07\\"/);
+ assert.match(aboutMarkup(),/data-about-art="art-07"/);
  const markup=aboutMarkup();
  assert.ok(markup.includes('href=\\"/artists-edit/\\"')||markup.includes('href="/artists-edit/"'));
 });
