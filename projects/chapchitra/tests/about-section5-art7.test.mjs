@@ -24,7 +24,7 @@ test('Static still is byte-exact original final frame and will never replace Art
  assert.equal(png.subarray(1,4).toString(),'PNG');
  assert.equal(png.readUInt32BE(16),560);
  assert.equal(png.readUInt32BE(20),588);
- assert.equal(artworkManifest['art-06'].asset,null);
+ assert.equal(artworkManifest['art-06'].asset,'/assets/about/section5/art6-worktable.svg');
  assert.equal(artworkManifest['art-07'].asset,null);
  assert.match(aboutMarkup(),/data-about-art="art-07"/);
  const markup=aboutMarkup();

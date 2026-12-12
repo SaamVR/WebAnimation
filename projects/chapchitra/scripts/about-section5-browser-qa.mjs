@@ -54,7 +54,7 @@ async function layout(page){return page.locator(route).evaluate(el=>{
 async function compareScreenshot(context,before,after,key){
  const compare=await context.newPage();
  await compare.setViewportSize({width:1400,height:950});
- await compare.setContent('<div style="display:flex;gap:14px;background:#f6f7f5;padding:14px;font:16px Arial"><div style="flex:1;min-width:0">BEFORE — deployed PR #203<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+before.toString('base64')+'"></div><div style="flex:1;min-width:0">AFTER — supplied Art 7 Worker 5<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+after.toString('base64')+'"></div></div>');
+ await compare.setContent('<div style="display:flex;gap:14px;background:#f6f7f5;padding:14px;font:16px Arial"><div style="flex:1;min-width:0">BEFORE — deployed Art 7 / empty Art 6<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+before.toString('base64')+'"></div><div style="flex:1;min-width:0">AFTER — final static Art 6 / preserved Art 7<img style="display:block;width:100%;margin-top:10px" src="data:image/png;base64,'+after.toString('base64')+'"></div></div>');
  await compare.locator('img').last().evaluate(x=>x.decode());
  await compare.screenshot({path:path.join(out,key+'-comparison.png'),fullPage:true});
  await compare.close();
@@ -68,7 +68,17 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    try{
     await open(page,origin);const now=await layout(page);console.log(key+' MEASURE '+JSON.stringify({bowl:now.art6,circle:now.art7,button:now.button,section:now.section}));
     assert.match(now.label6,/790 × 400/);assert.match(now.label7,/700 × 700/);
-    assert.equal(now.art6Images,0,key);assert.equal(now.art7Images,1,key);assert.equal(now.caption,0,key);
+    assert.equal(now.art6Images,1,key);assert.equal(now.art7Images,1,key);assert.equal(now.caption,0,key);
+    const art6Image=page.locator(route+' [data-about-art="art-06"] img');
+    await art6Image.evaluate(img=>img.decode());
+    const picture=await art6Image.evaluate(img=>({src:new URL(img.currentSrc).pathname,
+      naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight,
+      box:(()=>{const r=img.getBoundingClientRect();return {w:r.width,h:r.height}})(),
+      fit:getComputedStyle(img).objectFit}));
+    assert.equal(picture.src,'/assets/about/section5/art6-worktable.svg',key+' exact owner SVG');
+    assert.ok(picture.naturalWidth>0&&picture.naturalHeight>0,key+' decoded worktable asset');
+    assert.ok(Math.abs(picture.box.w/picture.box.h-790/400)<.012,key+' worktable artwork fit');
+
     assert.equal(now.buttonHref,'/artists-edit/',key);assert.equal(now.ring,'ccab-spin',key);
     assert.equal(now.bodyOverflow,false,key);
     assert.ok(Math.abs(now.art6.w/now.art6.h-790/400)<.012,key+' bowl shape');
@@ -88,6 +98,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      const old=await context.newPage();
      await open(old,baseline);
      const beforeLayout=await layout(old);
+     assert.equal(beforeLayout.art6Images,0,key+' baseline empty Art 6');
      assert.equal(now.heading,beforeLayout.heading,key+' heading retained');
      assert.equal(now.description,beforeLayout.description,key+' description retained');
      assert.equal(now.color6,beforeLayout.color6,key+' green retained');
