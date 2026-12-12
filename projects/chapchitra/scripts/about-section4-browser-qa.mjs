@@ -85,6 +85,7 @@ async function inspect(page,route,profile,engine){
    columns:getComputedStyle(route==='home'?el.querySelector('.values-grid'):el.querySelector('.ccab-value-list')).gridTemplateColumns.split(' ').length,
    overflow:document.documentElement.scrollWidth>innerWidth+1,
    art:[...el.querySelectorAll('[data-about-art^="value-"]')].map(node=>({id:node.dataset.aboutArt,box:box(node),radius:getComputedStyle(node).borderRadius,clip:getComputedStyle(node).clipPath})),
+   shapeBoxes:[...el.querySelectorAll('.ccab-shape')].map(node=>({width:node.offsetWidth,rect:box(node),css:getComputedStyle(node).width})),
    scrollX:window.scrollX
   };
  },route);
@@ -96,6 +97,15 @@ async function inspect(page,route,profile,engine){
  assert.equal(data.homeLotties,route==='home'?4:0,engine+' '+profile+' '+route);
  assert.equal(data.monoPlayers,route==='about'?4:0,engine+' '+profile+' '+route);
  assert.equal(data.rings,route==='home'?2:0,engine+' '+profile+' '+route+' text rings');
+ // Source checks are insufficient: native screenshots previously showed four
+ // 2px boxes despite four completed animation cycles. Fail before accepting.
+ if(route==='home'){
+  const small=data.art.filter(x=>x.box.width<170||x.box.height<170);
+  assert.deepEqual(small,[],engine+' '+profile+' homepage ARTWORK MUST BE VISIBLE, not 2px actors: '+JSON.stringify(data.art));
+  const w=data.art.map(x=>Math.round(x.box.width));
+  assert.ok(w[0]<w[1]&&w[2]<w[3],engine+' '+profile+' 380:420 circle-to-arch proportions');
+ }
+
  if(route==='home'){
   assert.match(data.headStyle.family,/Fraunces/i);
   assert.equal(data.headStyle.weight,'450');
