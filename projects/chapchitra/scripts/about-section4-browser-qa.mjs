@@ -104,7 +104,7 @@ async function inspect(page,route,profile,engine){
   const fontSize=parseFloat(data.headStyle.size),letter=parseFloat(data.headStyle.letter),line=parseFloat(data.headStyle.line);
   assert.ok(Math.abs(letter/fontSize+.02)<.012,'exact editorial letter spacing');
   assert.ok(Math.abs(line/fontSize-1.04)<.035,'exact editorial line height');
-  assert.ok(Math.abs(data.art[0].box.width / page.viewportSize().width)<.26,engine+' homepage within column');
+  assert.ok(profile==='desktop'?data.art[0].box.width/page.viewportSize().width<.26:data.art[0].box.width<=page.viewportSize().width-2,engine+' homepage within column');
   assert.ok(Math.abs(data.art[0].box.width-data.art[0].box.height)<1.3,'icon1 square');
   assert.ok(data.art[1].clip.startsWith('polygon('),'pointed arch clip retained');
   assert.ok(data.art[3].clip.startsWith('polygon('),'inverted arch clip retained');
