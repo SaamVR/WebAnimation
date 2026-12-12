@@ -32,25 +32,26 @@ body[data-page="home"] #values.cc-home-rich-values .value-art{
  background:transparent!important
 }
 body[data-page="home"] #values.cc-home-rich-values .ccab-shape{
- --values-composition:min(336px,100%);
  position:relative;display:grid;place-items:center;
- width:var(--values-composition);aspect-ratio:1;min-width:0;min-height:0;height:auto
+ width:min(336px,calc(25vw - 20px));height:auto;aspect-ratio:1;
+ min-width:0;min-height:0;flex:none
 }
 body[data-page="home"] #values.cc-home-rich-values .ccab-seal{
  width:100%;height:100%;aspect-ratio:1;position:relative;display:grid;place-items:center
 }
 body[data-page="home"] #values.cc-home-rich-values .ccab-ph{
  --c:var(--color-terracotta);position:relative;overflow:hidden;
- background:var(--c);border:1px solid var(--border-subtle);
- display:grid;place-items:center;text-align:center;aspect-ratio:1
+ background:var(--c);border:0;
+ box-sizing:border-box;display:grid;place-items:center;text-align:center;
+ min-width:0;min-height:0;aspect-ratio:1
 }
 body[data-page="home"] #values.cc-home-rich-values .ccab-circle{
- width:calc(100% * 380 / 420);height:auto;border-radius:50%
+ width:90.47619048%;height:90.47619048%;border-radius:50%;flex:none
 }
 body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-01"]{--c:var(--color-terracotta)}
-body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-02"]{--c:var(--color-mushroom-gray);width:100%}
+body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-02"]{--c:var(--color-mushroom-gray);width:100%;height:100%}
 body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-03"]{--c:var(--color-deep-forest)}
-body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-04"]{--c:var(--color-walnut);width:100%}
+body[data-page="home"] #values.cc-home-rich-values [data-about-art="value-04"]{--c:var(--color-walnut);width:100%;height:100%}
 body[data-page="home"] #values.cc-home-rich-values .ccab-value-person{display:none}
 body[data-page="home"] #values.cc-home-rich-values .ccab-ring{
  position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:hidden;
@@ -87,15 +88,29 @@ body[data-page="home"] #values.cc-home-rich-values .value-card p{
 }
 @media(max-width:1000px){
  body[data-page="home"] #values.cc-home-rich-values .values-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
- body[data-page="home"] #values.cc-home-rich-values .ccab-shape{--values-composition:min(290px,100%)}
+ body[data-page="home"] #values.cc-home-rich-values .ccab-shape{width:min(290px,calc(50vw - 32px))}
 }
 @media(max-width:540px){
  body[data-page="home"] #values.cc-home-rich-values .values-grid{grid-template-columns:minmax(0,1fr);row-gap:38px}
  body[data-page="home"] #values.cc-home-rich-values .value-card{max-width:390px;width:100%;margin-inline:auto;padding-inline:18px}
- body[data-page="home"] #values.cc-home-rich-values .ccab-shape{--values-composition:min(300px,100%)}
+ body[data-page="home"] #values.cc-home-rich-values .ccab-shape{width:min(300px,calc(100vw - 48px))}
 }
 @media(prefers-reduced-motion:reduce){
  body[data-page="home"] #values.cc-home-rich-values .ccab-ring{animation:none!important}
  body[data-page="home"] #values.cc-home-rich-values .ccab-value-lottie,
  body[data-page="home"] #values.cc-home-rich-values .ccab-value-final{transition:none!important}
+}
+
+/* Visual QA repair: explicit pixel-backed artwork boxes rather than the
+   zero-sized intrinsic SVG wrappers observed in the first native screenshots. */
+body[data-page="home"] #values.cc-home-rich-values .ccab-seal{
+ box-sizing:border-box;min-width:0;min-height:0;flex:none
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-shape > .ccab-ph,
+body[data-page="home"] #values.cc-home-rich-values .ccab-seal > .ccab-ph{
+ position:relative;min-width:0;min-height:0;flex:none
+}
+body[data-page="home"] #values.cc-home-rich-values .ccab-shape > .ccab-ph{width:100%;height:100%}
+body[data-page="home"] #values.cc-home-rich-values .ccab-grow{
+ opacity:1;visibility:visible
 }
