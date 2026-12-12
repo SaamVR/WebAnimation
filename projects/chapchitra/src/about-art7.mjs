@@ -111,7 +111,7 @@ export function mountArt7(root){
     clearTimeout(s.initTimer);
     // Suppress ONLY the static duplicate backdrop in the native renderer. The
     // exact user-supplied JSON remains untouched; the existing 700x700 circle
-    supplies the required single #8A503B terracotta background.
+    // supplies the required single #8A503B terracotta background.
     const backdrop=actor.renderer?.elements?.find(el=>el?.data?.nm==='Original circular background');
     if(!backdrop?.baseElement){fail(Error('Art 7 source backdrop layer could not be isolated'));return}
     backdrop.baseElement.style.visibility='hidden';
