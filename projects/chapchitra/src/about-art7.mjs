@@ -1,7 +1,7 @@
 // Section 5 Art 7: exact owner-supplied native Lottie, independently mounted.
 // No edits to the 700x735, 60 FPS, 300-frame authored JSON or its final PNG.
 const SOURCE='/assets/about/section5/art7-worker5.json';
-const STILL='/assets/about/section5/art7-worker5-final.png';
+const STILL='/assets/about/section5/art7-worker5-foreground-final.png';
 const RUNTIME='/motion/c01/vendor/lottie.min.js'; // Existing site-wide lottie-web copy.
 const HOLD_MS=900, RESET_FADE_MS=220;
 let runtimePromise;
@@ -108,7 +108,15 @@ export function mountArt7(root){
    s.actor=actor;actor.setSpeed(1);actor.setDirection(1);
    const ready=()=>{
     if(destroyed||s.ready||s.failed)return;
-    clearTimeout(s.initTimer);actor.goToAndStop(0,true);
+    clearTimeout(s.initTimer);
+    // Suppress ONLY the static duplicate backdrop in the native renderer. The
+    // exact user-supplied JSON remains untouched; the existing 700x700 circle
+    supplies the required single #8A503B terracotta background.
+    const backdrop=actor.renderer?.elements?.find(el=>el?.data?.nm==='Original circular background');
+    if(!backdrop?.baseElement){fail(Error('Art 7 source backdrop layer could not be isolated'));return}
+    backdrop.baseElement.style.visibility='hidden';
+    slot.dataset.art7Backdrop='site-only';
+    actor.goToAndStop(0,true);
     s.ready=true;state('ready');sync();
    };
    s.initTimer=setTimeout(()=>fail(Error('Art 7 SVG initialization timeout')),15000);

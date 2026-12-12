@@ -38,10 +38,19 @@ test('Art 7 uses existing Lottie runtime, authored forward frames, lifecycle and
  assert.match(moduleSource,/goToAndStop\(299,true\)/);
  assert.match(moduleSource,/prefers-reduced-motion: reduce/);
  assert.match(moduleSource,/IntersectionObserver/);
+ assert.match(moduleSource,/Original circular background/);
+ assert.match(moduleSource,/art7-worker5-foreground-final.png/);
  assert.match(moduleSource,/showStill\(\);state\('failed'\)/);
  const css=readFileSync(new URL('../src/about-content.css',import.meta.url),'utf8');
  assert.match(css,/\.ccab-edit \[data-about-art="art-07"\][\s\S]*?border-radius:50%/);
  assert.match(css,/ccab-art7-lottie/);
  const entry=readFileSync(new URL('../src/about-content.mjs',import.meta.url),'utf8');
  assert.match(entry,/mountArt7\(root\)/);
+});
+
+test('Composition-only transparent still is derived from original static pose without a second brown backdrop',()=>{
+ const foreground=readFileSync(new URL('../src/assets/about/section5/art7-worker5-foreground-final.png',import.meta.url));
+ assert.equal(hash(foreground),'bd93fdc56e1b4f0ba44dab6c2b77ede53e375df36e475dcab64218c7fa79999a');
+ const jsonSource=JSON.parse(json);
+ assert.equal(jsonSource.layers.at(-1).nm,'Original circular background');
 });

@@ -109,9 +109,10 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      await art7.scrollIntoViewIfNeeded();
      await page.waitForFunction(()=>Number(document.querySelector('.ccab-edit [data-about-art="art-07"]')?.dataset.art7Cycles||0)>=3,null,{timeout:90000});
      const playback=await art7.evaluate(el=>({cycles:Number(el.dataset.art7Cycles),svg:el.querySelectorAll('.ccab-art7-lottie svg').length,
-       image:el.querySelector('.ccab-art7-final')?.naturalWidth||0,final:el.dataset.art7FinalFrame}));
+       image:el.querySelector('.ccab-art7-final')?.naturalWidth||0,backdrop:el.dataset.art7Backdrop,final:el.dataset.art7FinalFrame}));
      assert.ok(playback.cycles>=3,key+' three uninterrupted authored cycles');
      assert.equal(playback.svg,1,key+' only one native SVG instance');
+     assert.equal(playback.backdrop,'site-only',key+' one site-colored circle without native duplicate backdrop');
      assert.ok(playback.image>0,key+' provided final fallback loaded');
      assert.equal(playback.final,'299',key+' last authored frame');
      await art7.screenshot({path:path.join(out,key+'-art7-third-cycle.png')});
