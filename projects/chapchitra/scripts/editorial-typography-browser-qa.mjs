@@ -64,8 +64,14 @@ async function inspect(page,selector){
    fontFamily:c.fontFamily,weight:c.fontWeight,variation:c.fontVariationSettings,
    optical:c.fontOpticalSizing,fontSize:c.fontSize,letterSpacing:c.letterSpacing,
    lineHeight:c.lineHeight,textTransform:c.textTransform,fontStyle:c.fontStyle,
-   width:r.width,height:r.height,clippedX:el.scrollWidth>el.clientWidth+2,
-   clippedY:el.scrollHeight>el.clientHeight+3,
+   width:r.width,height:r.height,
+   // Fraunces optical glyphs can paint beyond their line box without being
+   // cropped. scrollHeight > clientHeight is NOT clipping when overflow is
+   // visible. Fail only for actual overflow clipping; continue to assert that
+   // the document has no horizontal overflow and headings remain measurable.
+   clippedX:(c.overflowX==='hidden'||c.overflowX==='clip')&&el.scrollWidth>el.clientWidth+2,
+   clippedY:(c.overflowY==='hidden'||c.overflowY==='clip')&&el.scrollHeight>el.clientHeight+3,
+   inkOverhangY:el.scrollHeight-el.clientHeight,overflowX:c.overflowX,overflowY:c.overflowY,
    pageOverflow:root.scrollWidth-root.clientWidth,
    fontLoaded:document.fonts.check('450 40px Fraunces'),
    theme:document.documentElement.dataset.theme||'light'};
