@@ -46,7 +46,10 @@ async function verify(p,n){
   }catch(e){rec.error=String(e.stack||e);throw e}finally{await b.close();report.profiles.push(rec);save();console.log('ABOUT_PROFILE',name,rec.status)}
  }
  for(const [name,engine] of [['chromium',chromium],['webkit',webkit]]){
-  const b=await engine.launch({headless:true}),rec={name,status:'FAIL'};try{const p=await b.newPage({viewport:{width:1536,height:900},reducedMotion:'no-preference'}),events=observe(p);await p.mouse.move(2,2);await load(p);
+  // A browser process can close under long CI motion load; never ignore a test assertion.
+  // Re-run the full unchanged motion sequence once only for exact WebKit process loss.
+  for(let attempt=0;attempt<(name==='webkit'?2:1);attempt++){
+  const b=await engine.launch({headless:true}),rec={name,status:'FAIL',attempt:attempt+1};try{const p=await b.newPage({viewport:{width:1536,height:900},reducedMotion:'no-preference'}),events=observe(p);await p.mouse.move(2,2);await load(p);
    await p.waitForFunction(()=>[...document.querySelectorAll('.ccab-hero .ccab-worker')].length===2&&[...document.querySelectorAll('.ccab-hero .ccab-worker')].every(e=>e.dataset.workerCycles==='3'&&e.dataset.workerState==='rest'),null,{timeout:40000});rec.heroCycles=3;
    await scroll(p,slot);await waitState(p,'playing');const started=Date.now();await waitWord(p,'Places');rec.peopleMs=Date.now()-started;assert.equal(await p.locator('.ccab-people-worker').getAttribute('data-worker-cycles'),'3');
    let t=Date.now();await waitWord(p,'Prints',35000);rec.placesMs=Date.now()-t;rec.cngLoops=Number(await p.locator('.ccab-places-cng').getAttribute('data-cng-loops'));assert.ok(rec.cngLoops>=3);
@@ -54,7 +57,16 @@ async function verify(p,n){
    await p.locator(dot('Prints')).click();await waitWord(p,'Prints');await waitState(p,'paused');assert.equal(await progress(p),0);await p.mouse.move(2,2);await p.waitForTimeout(4000);await p.locator(dot('Prints')).click();await p.mouse.move(2,2);t=Date.now();await p.waitForTimeout(6500);assert.equal(await state(p),'paused');assert.equal(await progress(p),0);await waitState(p,'playing',3500);rec.idleMs=Date.now()-t;assert.ok(rec.idleMs>=7700&&rec.idleMs<10000);assert.ok(await progress(p)<=5);t=Date.now();await waitWord(p,'People',16000);rec.freshDwellMs=Date.now()-t;assert.ok(rec.freshDwellMs>=10500);rec.manualReset=true;
    await p.evaluate(()=>scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));await waitState(p,'paused');const v=await progress(p);await p.waitForTimeout(600);assert.equal(await progress(p),v);rec.offscreen=true;
    await p.emulateMedia({reducedMotion:'reduce'});await waitState(p,'reduced');rec.events=events;assert.deepEqual(events.errors,[]);assert.deepEqual(events.missing,[]);rec.status='PASS';await p.close()
-  }catch(e){rec.error=String(e.stack||e);throw e}finally{await b.close();report.motion.push(rec);save();console.log('ABOUT_MOTION',JSON.stringify(rec))}
+  }catch(e){
+   rec.error=String(e.stack||e);
+   if(name==='webkit'&&attempt===0&&/Target page, context or browser has been closed/.test(rec.error)){
+    rec.status='RETRY_AFTER_BROWSER_CLOSE';
+    continue;
+   }
+   throw e;
+  }finally{await b.close();report.motion.push(rec);save();console.log('ABOUT_MOTION',JSON.stringify(rec))}
+  break;
+  }
  }
  report.status='PASS';save();console.log('CHAPCHITRA_ABOUT_QA_PASS',sha,origin);
 })().catch(e=>{console.error(e.stack||e);save();process.exitCode=1});
