@@ -131,6 +131,18 @@ After completing and re-verifying the V3 materialized build, a **read-only** sca
 
 **Admission/stop decision:** do **not** pursue additional micro-optimizations or force native JSON-path transformations without compelling user-facing timing/heap gains and full pixel-exact browser admission. No additional candidates are integrated in V3. Source filenames, original keyframes and FPS remain intact for the other 16 animations. The V3 assignment should move to protected-CI release rather than another indefinite experiment batch.
 
+## Production release SHA and exact-asset verification
+
+For the **actual merged commit**, and **only after** the designated serial integrator merges to the canonical existing Render review branch and Render auto-deploy becomes live, run the verified fail-closed network content check:
+
+```bash
+CC_LIVE_VERIFY_ROOT=https://chapchitra-webanimation.onrender.com \
+CC_LIVE_VERIFY_SHA=<actual-40-character-merged-staging-sha> \
+node scripts/lottie-final-live-verify.mjs
+```
+
+The verifier checks that the website serves the exact requested release marker, all 22 built asset SHA-256 hashes, the original PNG and lossless WebP SHA-256 fallback hashes, and the Home, About, Artist's Edit and Shop routes. All must pass; no skipped files or fallback success if the marker differs. It was tested locally against V3 SHA `a3c93088e0de1470f5a64f27f4add8127378ea10` (22/22 exact hash matches). Run again against live **after actual serial integration**, recording the true merge SHA. This validates HTTP content bytes *after automatic Brotli decompression*, not actual compressed wire-transfer sizes: measure transfer separately with `curl -H 'Accept-Encoding: br'` and sum the **same** 22 independently requested paths. Do not claim that V2 or V3 are published based on local proof alone.
+
 ## 8. Reproduction
 
 From `projects/chapchitra` with Node 22+ and dependencies:
