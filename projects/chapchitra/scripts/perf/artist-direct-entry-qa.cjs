@@ -97,9 +97,9 @@ const navigateToArtist=async(page,kind,id)=>{
    hasTouch:mobile,deviceScaleFactor:1,reducedMotion:'reduce'});
   const page=await context.newPage();
   page.on('pageerror',err=>{
-   // Treat this exact WebKit-mobile diagnostic as benign only after verifying
+   // Treat this exact WebKit tablet/mobile diagnostic as benign only after verifying
    // that the original same-origin SVG is available and actually mounted.
-   if(id==='mobile-webkit'&&/\/assets\/theme-toggle\/toggle-integrated\.svg due to access control checks\.$/.test(err.message)){
+   if((id==='mobile-webkit'||id==='ipad-webkit')&&/\/assets\/theme-toggle\/toggle-integrated\.svg due to access control checks\.$/.test(err.message)){
     report.warnings.push({id,warning:err.message});return;
    }
    report.errors.push({id,error:err.message});
@@ -134,7 +134,7 @@ const navigateToArtist=async(page,kind,id)=>{
      verify(id+' existing size popup still works',await page.locator('.cc-mobile-popup:not([hidden])').isVisible());
     }
    }
-   if(id==='mobile-webkit'&&!before){
+   if((id==='mobile-webkit'||id==='ipad-webkit')&&!before){
     const source=await context.request.get(root+'/assets/theme-toggle/toggle-integrated.svg');
     verify(id+' original theme-toggle source HTTP 200',source.status()===200,{status:source.status()});
     await page.waitForFunction(()=>document.querySelector('#themeToggle')?.dataset.artReady==='true',null,{timeout:15000});
