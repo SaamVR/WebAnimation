@@ -1,7 +1,7 @@
-// Section 5 Art 7: exact owner-supplied native Lottie, independently mounted.
-// No edits to the 700x735, 60 FPS, 300-frame authored JSON or its final PNG.
+// Section 5 Art 7: complete owner-supplied V21 Lottie, independently mounted.
+// Entire native 700x735, 60 FPS, 300-frame composition and backdrop are preserved.
 const SOURCE='/assets/about/section5/art7-worker5.json';
-const STILL='/assets/about/section5/art7-worker5-foreground-final.png';
+const STILL='/assets/about/section5/art7-v21-complete-final.png';
 const RUNTIME='/motion/c01/vendor/lottie.min.js'; // Existing site-wide lottie-web copy.
 const HOLD_MS=900, RESET_FADE_MS=220;
 let runtimePromise;
@@ -99,7 +99,7 @@ export function mountArt7(root){
    ]);
    if(destroyed)return;
    if(data.w!==700||data.h!==735||data.fr!==60||data.ip!==0||data.op!==300||
-      data.layers?.length!==14||data.assets?.length!==0)
+      data.layers?.length!==21||data.assets?.length!==0||!String(data.nm).includes('V21'))
     throw Error('Art 7 authored export identity mismatch');
    const actor=lottie.loadAnimation({
     container:host,renderer:'svg',autoplay:false,loop:false,
@@ -109,13 +109,11 @@ export function mountArt7(root){
    const ready=()=>{
     if(destroyed||s.ready||s.failed)return;
     clearTimeout(s.initTimer);
-    // Suppress ONLY the static duplicate backdrop in the native renderer. The
-    // exact user-supplied JSON remains untouched; the existing 700x700 circle
-    // supplies the required single #8A503B terracotta background.
+    // V21's native layer owns the complete backdrop and upper-right cutout.
+    // Keep the whole authored SVG; never replace it with a site CSS circle.
     const backdrop=actor.renderer?.elements?.find(el=>el?.data?.nm==='Original circular background');
-    if(!backdrop?.baseElement){fail(Error('Art 7 source backdrop layer could not be isolated'));return}
-    backdrop.baseElement.style.visibility='hidden';
-    slot.dataset.art7Backdrop='site-only';
+    if(!backdrop?.baseElement){fail(Error('Art 7 V21 native background missing'));return}
+    slot.dataset.art7Backdrop='native';
     actor.goToAndStop(0,true);
     s.ready=true;state('ready');sync();
    };

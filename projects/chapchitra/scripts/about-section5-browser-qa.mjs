@@ -67,8 +67,17 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
    page.on('pageerror',e=>errors.push(String(e)));
    try{
     await open(page,origin);const now=await layout(page);console.log(key+' MEASURE '+JSON.stringify({bowl:now.art6,circle:now.art7,button:now.button,section:now.section}));
-    assert.match(now.label6,/790 × 400/);assert.match(now.label7,/700 × 700/);
-    assert.equal(now.art6Images,1,key);assert.equal(now.art7Images,1,key);assert.equal(now.caption,0,key);
+    assert.match(now.label6,/790 × 400/);assert.match(now.label7,/700 × 735/);
+    assert.equal(now.art6Images,1,key);assert.equal(now.art7Images,1,key);
+    const nativeSlot=await page.locator(route+' [data-about-art="art-07"]').evaluate(el=>{
+      const s=getComputedStyle(el),r=el.getBoundingClientRect();
+      return {overflow:s.overflow,clip:s.clipPath,mask:s.maskImage,radius:s.borderRadius,
+        background:s.backgroundColor,aspect:r.width/r.height};
+    });
+    assert.equal(nativeSlot.overflow,'visible',key+' no Art 7 clipping');
+    assert.equal(nativeSlot.clip,'none',key+' no Art 7 clip-path');
+    assert.equal(nativeSlot.mask,'none',key+' no Art 7 masking');
+    assert.equal(nativeSlot.radius,'0px',key+' no previous circle radius');assert.equal(now.caption,0,key);
     const art6Image=page.locator(route+' [data-about-art="art-06"] img');
     await art6Image.evaluate(img=>img.decode());
     const picture=await art6Image.evaluate(img=>({src:new URL(img.currentSrc).pathname,
@@ -82,7 +91,9 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
     assert.equal(now.buttonHref,'/artists-edit/',key);assert.equal(now.ring,'ccab-spin',key);
     assert.equal(now.bodyOverflow,false,key);
     assert.ok(Math.abs(now.art6.w/now.art6.h-790/400)<.012,key+' bowl shape');
-    assert.ok(Math.abs(now.art7.w-now.art7.h)<1.25,key+' circle shape');
+    assert.ok(Math.abs(now.art7.w/now.art7.h-700/735)<.012,key+' native 700x735 full-canvas ratio');
+    assert.equal(now.color7,'rgba(0, 0, 0, 0)',key+' no synthetic terracotta background');
+    assert.equal(now.circle,'0px',key+' no circular CSS clipping');
     assert.equal(now.columns,profile.name==='desktop'||profile.name==='wide'?2:1,key);
     assert.ok(now.button.x>=now.art7.x+now.art7.w*.48,key+' button upper right');
     assert.ok(now.button.y<now.art7.y+now.art7.h*.12,key+' button upper edge');
@@ -106,7 +117,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      assert.equal(now.heading,beforeLayout.heading,key+' heading retained');
      assert.equal(now.description,beforeLayout.description,key+' description retained');
      assert.equal(now.color6,beforeLayout.color6,key+' green retained');
-     assert.equal(now.color7,beforeLayout.color7,key+' terracotta retained');
+     assert.notEqual(now.color7,beforeLayout.color7,key+' old terracotta placeholder removed');
      assert.equal(now.sectionBackground,beforeLayout.sectionBackground,key+' section background retained');
      assert.ok(Math.abs(now.art6.w-beforeLayout.art6.w)<geometryTolerance,key+' Art 6 geometry preserved');
      assert.ok(Math.abs(now.art7.w-beforeLayout.art7.w)<geometryTolerance,key+' Art 7 geometry preserved');
@@ -127,7 +138,24 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
        image:el.querySelector('.ccab-art7-final')?.naturalWidth||0,backdrop:el.dataset.art7Backdrop,final:el.dataset.art7FinalFrame}));
      assert.ok(playback.cycles>=3,key+' three uninterrupted authored cycles');
      assert.equal(playback.svg,1,key+' only one native SVG instance');
-     assert.equal(playback.backdrop,'site-only',key+' one site-colored circle without native duplicate backdrop');
+     const native=await art7.evaluate(el=>{
+       const host=el.querySelector('.ccab-art7-lottie'),svg=host?.querySelector('svg');
+       const still=el.querySelector('.ccab-art7-final'),portal=el.closest('.ccab-portal');
+       const button=portal?.querySelector('.ccab-go');
+       return {viewBox:svg?.getAttribute('viewBox'),overflow:getComputedStyle(el).overflow,
+         clip:getComputedStyle(el).clipPath,mask:getComputedStyle(el).maskImage,
+         svgOverflow:svg&&getComputedStyle(svg).overflow,
+         imageWidth:still?.naturalWidth,imageHeight:still?.naturalHeight,
+         buttonBackground:button&&getComputedStyle(button).backgroundColor};
+     });
+     assert.equal(native.viewBox,'0 0 700 735',key+' exact authored native canvas viewBox');
+     assert.equal(native.overflow,'visible',key+' artwork container overflow visible');
+     assert.equal(native.clip,'none',key+' no external CSS clip-path');
+     assert.equal(native.mask,'none',key+' no external mask');
+     assert.equal(native.svgOverflow,'visible',key+' native SVG overflow visible');
+     assert.deepEqual([native.imageWidth,native.imageHeight],[700,735],key+' complete 700x735 final fallback');
+     assert.equal(native.buttonBackground,'rgba(0, 0, 0, 0)',key+' interactive button no opaque square');
+     assert.equal(playback.backdrop,'native',key+' native V21 background and cutout visible');
      assert.ok(playback.image>0,key+' provided final fallback loaded');
      assert.equal(playback.final,'299',key+' last authored frame');
      await art7.screenshot({path:path.join(out,key+'-art7-third-cycle.png')});

@@ -116,7 +116,7 @@
 .cc-about .ccab-edit-title p{max-width:46ch;margin-top:20px}
 .cc-about .ccab-edit-left .ccab-bowl-wrap{padding:0 12% var(--pad)}
 .cc-about .ccab-edit-right{display:grid;place-items:center;padding:var(--pad)}
-.cc-about .ccab-portal{position:relative;width:min(100%,460px)}
+.cc-about .ccab-portal{position:relative;width:min(100%,460px);overflow:visible}
 .cc-about .ccab-go{position:absolute;right:-2%;top:-3%;width:42%;aspect-ratio:1;background:var(--cream);display:grid;place-items:center;text-decoration:none}
 .cc-about .ccab-go .ccab-ring text{font-size:19px}
 .cc-about .ccab-go b{width:48%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%;display:grid;place-items:center;font:400 clamp(1.4rem,2.6vw,2.4rem) var(--sans);transition:.2s}
@@ -524,8 +524,14 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 .cc-about .ccab-edit .ccab-portal{width:min(100%,560px)}
 .cc-about .ccab-edit [data-about-art="art-07"]{
  width:100%;
- aspect-ratio:1;
- border-radius:50%;
+ aspect-ratio:700/735;
+ overflow:visible;
+ border:0;
+ border-radius:0;
+ clip-path:none;
+ mask:none;
+ -webkit-mask:none;
+ background:transparent;
 }
 @media(max-width:1000px){
  .cc-about .ccab-edit-left .ccab-bowl-wrap{
@@ -535,26 +541,27 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
  .cc-about .ccab-edit .ccab-portal{transform:none}
 }
 
-/* Section 5 Art 7 — preserve the 700x700 circular slot and its terracotta
-   background while letterboxing the untouched 700x735 authored animation.
-   Reduced artwork footprint protects the worker's feet, bucket and paint reveal
-   from the circle's corner clipping without stretching or editing source paths. */
+/* Section 5 Art 7: native full 700x735 composition, unmasked and uniformly scaled.
+   The 700x700 authored backdrop is not a CSS circle or crop boundary. */
+.cc-about .ccab-edit .ccab-go{background:transparent}
 .cc-about .ccab-edit [data-about-art="art-07"]{isolation:isolate}
+.cc-about .ccab-edit [data-about-art="art-07"]::before,
+.cc-about .ccab-edit [data-about-art="art-07"]::after{display:none}
 .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final,
 .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie{
- position:absolute;left:11%;top:9%;width:78%;height:82%;
- display:block;object-fit:contain;pointer-events:none;
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block;object-fit:contain;pointer-events:none;overflow:visible;
 }
 .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final{z-index:0}
 .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie{
- z-index:1;opacity:0;transition:opacity .22s ease
+ z-index:1;opacity:0;transition:none
 }
 .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie[data-visible]{opacity:1}
 .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie svg{
- display:block;width:100%;height:100%
+ display:block;width:100%;height:100%;overflow:visible
 }
 .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final[aria-hidden="true"]{
- visibility:hidden;transition:visibility 0s .22s
+ visibility:hidden;transition:none
 }
 @media(prefers-reduced-motion:reduce){
  .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie,

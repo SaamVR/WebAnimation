@@ -13,6 +13,27 @@ console.log('CHAPCHITRA four back garments verified:',backAssets);
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 await cp(src,output,{recursive:true});
+// Art 7 V21: exactly reconstitute the owner's uploaded native 700x735 JSON.
+// GitHub's upload connector requires lossless source storage in 24 ordered
+// base64 parts. These are source-only; the published asset is byte-for-byte
+// identical to Art6-V21.json, verified before publication on every build.
+const art7Parts=resolve(root,'artwork-source/art7-v21');
+const art7Names=(await readdir(art7Parts)).filter(n=>/^\d\d\.b64$/.test(n)).sort();
+if(art7Names.length!==24||art7Names[0]!=='00.b64'||art7Names[23]!=='23.b64')
+ throw Error('Art 7 V21 source parts incomplete or unordered');
+const art7Base64=(await Promise.all(art7Names.map(n=>readFile(resolve(art7Parts,n),'utf8'))))
+ .join('').replace(/\s/g,'');
+const art7Bytes=Buffer.from(art7Base64,'base64');
+const art7SHA=createHash('sha256').update(art7Bytes).digest('hex');
+if(art7Bytes.length!==3405002||art7SHA!=='5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91')
+ throw Error('Art 7 V21 original JSON identity mismatch');
+const art7Data=JSON.parse(art7Bytes.toString('utf8'));
+if(art7Data.w!==700||art7Data.h!==735||art7Data.fr!==60||
+ art7Data.ip!==0||art7Data.op!==300||art7Data.layers?.length!==21||
+ art7Data.assets?.length!==0||!art7Data.nm.includes('V21'))
+ throw Error('Art 7 V21 authored composition metadata mismatch');
+await writeFile(resolve(output,'assets/about/section5/art7-worker5.json'),art7Bytes);
+console.log('CHAPCHITRA Art 7 native V21 composition verified:',art7SHA);
  // Journal Content V1: same renderer for static and hydrated routes, noindex retained.
 const {journalEditorial,articleEditorial}=await import('../src/journal-editorial.mjs');
 const {articlePreviews}=await import('../src/catalog.mjs');
