@@ -6,6 +6,17 @@
 **Staging owner:** Development Continuation / Artist's Edit serial coordinator, **not this feature lane**
 **Current integration status:** CANDIDATE ONLY. V2 PR #211 has a **failed mandatory combined website/nav CI check** and is unmerged. This V3 branch must not merge, deploy or restart V2 checks.
 
+## Final 22-animation cumulative register (V1 baseline through V3 build)
+
+The immutable original materialized set of **22 animation JSON files** (`lottie-v1-inventory.json`) is compared with the same 22 asset paths in `lottie-v3-register.json`, after all V1, V2 and V3 approved lossless derivative generation. See `lottie-22-final-cumulative.csv` and `lottie-22-final-cumulative.json` (reproducible using `node scripts/lottie-final-cumulative-register.mjs`). Exact totals:
+
+| Same 22 assets | Before V1 | After V3 | Reduction |
+|---|---:|---:|---:|
+| Raw JSON bytes | 32,002,465 | 27,430,948 | **4,571,517 (14.285%)** |
+| Modeled Brotli Q6 bytes | 6,724,325 | 5,498,294 | **1,226,031 (18.233%)** |
+
+This is **not a live Render or per-page transfer claim**: 22 static paths measured once, deterministic Brotli Q6. The separately preserved Stories final static WebP saves 56,571 bytes against the same original PNG and is **not among the 22 JSON files**. Original Lottie source masters and their frame rates remain unchanged. The highest materialized transfer savings come from V1 lossless Delivery/C08 PNG→WebP re-encodings. V2/V3 constant-span pruning provides more significant measured **runtime heap/parsing benefits** than Brotli savings. No other unverified or potentially lossy asset is accepted merely for a marginal compressed-size change.
+
 ## 1. Source and artwork preservation
 
 The release candidate is strictly lossless. No artwork source master, vector path vertices, shape topology, morph correspondence, positioning, FPS, keyframe duration, ease on changing spans, color, backdrop, first/last pose, replay timing or approved responsive layout is replaced. Original JSON/PNG sources remain recoverable and SHA-pinned. Only build-materialized files under `dist/assets` are transformed and verified against exact precomputed output SHA-256 on **every build**.
@@ -114,7 +125,13 @@ V3 changed only `projects/chapchitra/scripts/build.mjs`, scoped V3 optimizer scr
 
 **Making Lottie escalation:** none. No source-level reconstruction has been demonstrated necessary for this lossless batch. Future improvements should prioritize avoiding unnecessary offscreen parsing and maintaining bounded actor lifetimes over aggressive geometry or FPS changes.
 
-## 7. Reproduction
+## 7. Closure of remaining 22-animation lossless opportunities
+
+After completing and re-verifying the V3 materialized build, a **read-only** scan applied the same exact-value static keyframe pruning to *copies* of the current 22 JSON assets. The report `v3-remaining-lossless-potential.json` records every still-eligible candidate. Nine files have further hypothetical constant-span savings, but all nine total **160,959 raw bytes** and **5,181 Brotli Q6 bytes**. None individually exceeds 100 KB of raw saving or 30 KB modeled Brotli saving. The largest individual opportunities are C05 icon02 (~53.9 KB raw / 1.0 KB Brotli), Bengal (~40.8 KB / 1.9 KB), and Worker3 Cloth (~29.8 KB / 1.2 KB). In contrast, current User-visible Lottie-memory savings are dominated by the already-admitted V2 Worker4 optimization (~12 MB after controlled concurrent playback).
+
+**Admission/stop decision:** do **not** pursue additional micro-optimizations or force native JSON-path transformations without compelling user-facing timing/heap gains and full pixel-exact browser admission. No additional candidates are integrated in V3. Source filenames, original keyframes and FPS remain intact for the other 16 animations. The V3 assignment should move to protected-CI release rather than another indefinite experiment batch.
+
+## 8. Reproduction
 
 From `projects/chapchitra` with Node 22+ and dependencies:
 
