@@ -1,0 +1,208 @@
+{
+  "baselineSha": "3825c8d5e22d5489a4dd1d32d8b86a68f7701634",
+  "measurement": "curl HTTP response body bytes from live Render with Accept-Encoding: br; total is sum of individual URLs, not simultaneous page loads",
+  "aggregate": {
+    "measuredFiles": 22,
+    "measuredBytes": 7265896
+  },
+  "assets": [
+    {
+      "asset": "c05/icon01-final.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c05/icon01-final.json",
+      "status": 200,
+      "transferredBytes": 717576,
+      "seconds": 0.362462,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/worker4-people.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/worker4-people.json",
+      "status": 200,
+      "transferredBytes": 122874,
+      "seconds": 0.256947,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/section5/art7-worker5.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/section5/art7-worker5.json",
+      "status": 200,
+      "transferredBytes": 794528,
+      "seconds": 0.259697,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c01/icon-03-delivery-v2.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c01/icon-03-delivery-v2.json",
+      "status": 200,
+      "transferredBytes": 1679130,
+      "seconds": 0.301044,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/section4/ordinary.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/section4/ordinary.json",
+      "status": 200,
+      "transferredBytes": 419250,
+      "seconds": 0.348911,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/section4/unpacking.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/section4/unpacking.json",
+      "status": 200,
+      "transferredBytes": 305340,
+      "seconds": 0.238425,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/section4/stories.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/section4/stories.json",
+      "status": 200,
+      "transferredBytes": 480176,
+      "seconds": 0.229957,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "worktable-workers/worker2-roller.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/worktable-workers/worker2-roller.json",
+      "status": 200,
+      "transferredBytes": 167699,
+      "seconds": 0.287963,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/worker2-about.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/worker2-about.json",
+      "status": 200,
+      "transferredBytes": 164828,
+      "seconds": 0.300682,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/section4/bengal.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/section4/bengal.json",
+      "status": 200,
+      "transferredBytes": 162627,
+      "seconds": 0.265735,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c08-final/CHAPCHITRA_C08_INVERTED_WORDMARK_REPRINT.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c08-final/CHAPCHITRA_C08_INVERTED_WORDMARK_REPRINT.json",
+      "status": 200,
+      "transferredBytes": 703909,
+      "seconds": 0.254321,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c08-final/CHAPCHITRA_C08_WORDMARK_REPRINT_NEG90_WITH_CLOTHING_PATCH.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c08-final/CHAPCHITRA_C08_WORDMARK_REPRINT_NEG90_WITH_CLOTHING_PATCH.json",
+      "status": 200,
+      "transferredBytes": 695850,
+      "seconds": 0.255216,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c01/icon-01-print-care-v4.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c01/icon-01-print-care-v4.json",
+      "status": 200,
+      "transferredBytes": 84009,
+      "seconds": 0.31403,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/CHAPCHITRA_CNG_RUNNING.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/CHAPCHITRA_CNG_RUNNING.json",
+      "status": 200,
+      "transferredBytes": 357061,
+      "seconds": 0.219029,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c05/icon02-final.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c05/icon02-final.json",
+      "status": 200,
+      "transferredBytes": 60831,
+      "seconds": 0.232236,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c05/icon04-final.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c05/icon04-final.json",
+      "status": 200,
+      "transferredBytes": 80289,
+      "seconds": 0.232334,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c07/chapchitra-c07.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c07/chapchitra-c07.json",
+      "status": 200,
+      "transferredBytes": 127612,
+      "seconds": 0.261393,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "worktable-workers/Worker1_Brush_Presentation_VECTOR.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/worktable-workers/Worker1_Brush_Presentation_VECTOR.json",
+      "status": 200,
+      "transferredBytes": 39258,
+      "seconds": 0.249878,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "about/worker1-about.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/about/worker1-about.json",
+      "status": 200,
+      "transferredBytes": 38436,
+      "seconds": 0.250456,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "worktable-workers/worker3-cloth-v2.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/worktable-workers/worker3-cloth-v2.json",
+      "status": 200,
+      "transferredBytes": 44232,
+      "seconds": 0.250622,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c01/icon-04-order-support-v2.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c01/icon-04-order-support-v2.json",
+      "status": 200,
+      "transferredBytes": 16389,
+      "seconds": 0.294972,
+      "contentEncoding": "br",
+      "error": null
+    },
+    {
+      "asset": "c01/icon-02-easy-payment-v2.json",
+      "url": "https://chapchitra-webanimation.onrender.com/assets/c01/icon-02-easy-payment-v2.json",
+      "status": 200,
+      "transferredBytes": 3992,
+      "seconds": 0.195826,
+      "contentEncoding": "br",
+      "error": null
+    }
+  ]
+}

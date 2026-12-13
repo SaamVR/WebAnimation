@@ -16,9 +16,9 @@ function loadRuntime(){
 }
 export function mountPeopleWorker(root){
  const section=root.querySelector('#street-story'),slot=section.querySelector('#big'),el=document.createElement('div');
- el.className='ccab-people-worker';el.setAttribute('aria-hidden','true');el.dataset.workerState='loading';el.dataset.workerCycles='0';slot.append(el);
+ el.className='ccab-people-worker';el.setAttribute('aria-hidden','true');el.dataset.workerState='deferred';el.dataset.workerCycles='0';slot.append(el);
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),abort=new AbortController(),{signal}=abort;
- let actor=null,ready=false,visible=false,selected='People',disposed=false,eligible=true,completed=false;
+ let actor=null,ready=false,visible=false,selected='People',disposed=false,eligible=true,completed=false,near=false,initializing=false;
  const active=()=>ready&&!disposed&&selected==='People'&&visible&&!document.hidden&&!motion.matches;
  const setState=s=>{el.dataset.workerState=s};
  const pause=()=>{if(ready&&el.dataset.workerState==='playing'){actor.pause();setState('paused')}};
@@ -32,12 +32,18 @@ export function mountPeopleWorker(root){
   if(el.dataset.workerState==='paused'){actor.play();setState('playing');return}
   if(eligible){eligible=false;completed=false;el.dataset.workerCycles='0';actor.stop();setState('playing');actor.play()}
  };
- const select=name=>{if(name!==selected&&completed)eligible=true;selected=name;sync()};
+ const select=name=>{if(name!==selected&&completed)eligible=true;selected=name;if(near)start();sync()};
  const observer=new IntersectionObserver(list=>{for(const e of list){const next=e.isIntersecting&&e.intersectionRatio>=.08;if(!next&&visible&&completed)eligible=true;visible=next;sync()}},{threshold:[0,.08]});
  observer.observe(slot);
  document.addEventListener('visibilitychange',sync,{signal});
  motion.addEventListener('change',sync,{signal});
- Promise.all([loadRuntime(),fetch('/assets/about/worker4-people.json',{signal}).then(r=>{if(!r.ok)throw Error('Worker 4 source unavailable');return r.json()})]).then(([lottie,data])=>{
+ // P0: 5.75 MB vector source is not parsed or initialized on an unrelated
+ // first screen. Warm it only when the People panel approaches the viewport.
+ // This changes asset scheduling, NOT the 60 FPS authored animation or cycles.
+ function start(){
+  if(disposed||initializing||!near||selected!=='People')return;
+  initializing=true;setState('loading');
+  Promise.all([loadRuntime(),fetch('/assets/about/worker4-people.json',{signal}).then(r=>{if(!r.ok)throw Error('Worker 4 source unavailable');return r.json()})]).then(([lottie,data])=>{
   if(disposed)return;
   if(data.w!==512||data.h!==512||data.fr!==60||data.ip!==0||data.op!==288||data.assets.length!==0)throw Error('Worker 4 vector contract mismatch');
   actor=lottie.loadAnimation({container:el,renderer:'svg',autoplay:false,loop:PEOPLE_WORKER_CYCLES-1,animationData:data,rendererSettings:{progressiveLoad:false}});
@@ -49,7 +55,12 @@ export function mountPeopleWorker(root){
   actor.addEventListener('data_failed',()=>{setState('failed');console.error('People Worker 4 vector rendering failed')});
   if(actor.isLoaded)initialized();
  }).catch(e=>{if(!disposed){setState('failed');console.error('People Worker 4 initialization failed',e)}});
- const destroy=()=>{if(disposed)return;disposed=true;abort.abort();observer.disconnect();actor?.destroy();el.remove()};
+ }
+ const preload=new IntersectionObserver(list=>{
+  for(const entry of list){if(entry.target===slot){near=entry.isIntersecting;if(near)start()}}
+ },{rootMargin:'850px 0px',threshold:0});
+ preload.observe(slot);
+ const destroy=()=>{if(disposed)return;disposed=true;abort.abort();preload.disconnect();observer.disconnect();actor?.destroy();el.remove()};
  window.addEventListener('pagehide',e=>{if(e.persisted)pause();else destroy()},{signal});
  window.addEventListener('pageshow',sync,{signal});
  return {select,destroy};
