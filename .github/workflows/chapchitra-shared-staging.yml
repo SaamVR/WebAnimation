@@ -74,6 +74,9 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
+      # Full motion/web SVG WebKit QA needs > Docker default 64 MiB /dev/shm.
+      # Isolated container IPC; no broader host IPC or relaxed test assertions.
+      options: --shm-size=1g
     timeout-minutes: 45
     needs: source-integrity
     steps:
@@ -85,6 +88,11 @@ jobs:
           cache-dependency-path: projects/chapchitra/package-lock.json
       - name: Trust checked-out repository inside pinned browser container
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Verify pinned browser container has adequate shared memory
+        shell: bash
+        run: |
+          df -h /dev/shm
+          test "$(df -B1 /dev/shm | awk 'NR==2 {print $2}')" -ge 1073741824
       - name: Prepare the isolated candidate
         working-directory: projects/chapchitra
         run: |
