@@ -164,9 +164,10 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      const originalBytes=await readFile(new URL('../src/assets/about/section5/art7-v21-complete-final.png',import.meta.url));
      const cw=Math.round(now.art7.w),ch=Math.round(now.art7.h),gap=16,captionHeight=42;
      const original=await sharp(originalBytes).resize(cw,ch).png().toBuffer();
+     const integrated=await sharp(rendered).resize(cw,ch).png().toBuffer();
      const labels=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+(cw*2+gap)+'" height="'+captionHeight+'"><rect width="100%" height="100%" fill="#F6F7F5"/><text x="10" y="27" font-family="sans-serif" font-size="17" fill="#172419">ORIGINAL — V21 final source</text><text x="'+(cw+gap+10)+'" y="27" font-family="sans-serif" font-size="17" fill="#172419">INTEGRATED — live native Lottie</text></svg>');
      await sharp({create:{width:cw*2+gap,height:ch+captionHeight,channels:4,background:'#F6F7F5'}})
-       .composite([{input:labels,left:0,top:0},{input:original,left:0,top:captionHeight},{input:rendered,left:cw+gap,top:captionHeight}])
+       .composite([{input:labels,left:0,top:0},{input:original,left:0,top:captionHeight},{input:integrated,left:cw+gap,top:captionHeight}])
        .png().toFile(path.join(out,key+'-original-v21-vs-browser.png'));
      if(engine==='chromium'){
       await page.emulateMedia({reducedMotion:'reduce'});
