@@ -3039,3 +3039,41 @@ h1,h2,h3,h4,h5,h6,.editorial-phrase{
  #app > .site-header .cc-nav-native-stage{display:none!important}
  #app > .site-header .logo-word--image>img{visibility:visible!important}
 }
+
+
+/* CHAPCHITRA editorial typography V1 — About Us is the immutable reference.
+   Keep hero/display, approved More Than a T-Shirt, genuine italic banners,
+   products, prices, navigation, editor controls and all Bengali roles intact.
+   This is a ROLE system: headings below are opted in, never every h1/h2/h3. */
+:root{
+  --cc-editorial-heading-weight:450;
+  --cc-editorial-heading-opsz:144;
+  --cc-editorial-heading-tracking:-.02em;
+  --cc-editorial-heading-leading:1.04;
+}
+body[data-page="home"] :is(#categories,#collection,#featured) .section-title h2,
+body[data-page="home"] #story .story-top h2,
+body[data-page="shop"] .shop-banner-copy h1,
+body[data-page="shop"] .shop-result-heading h2,
+body[data-page="artists-edit"] .cc-worktable-sr-only{
+  font-family:var(--font-editorial);
+  font-style:normal;
+  font-weight:var(--cc-editorial-heading-weight);
+  font-variation-settings:"opsz" var(--cc-editorial-heading-opsz);
+  font-optical-sizing:none;
+  font-synthesis:none;
+  letter-spacing:var(--cc-editorial-heading-tracking);
+  line-height:var(--cc-editorial-heading-leading);
+}
+/* Short section titles receive the About Us uppercase voice. The longer
+   People/Places/Prints story title and shop collection names keep their case. */
+body[data-page="home"] :is(#categories,#collection,#featured) .section-title h2,
+body[data-page="shop"] .shop-banner-copy h1{
+  text-transform:uppercase;
+}
+body[data-page="home"] #story .story-top h2,
+body[data-page="shop"] .shop-result-heading h2{
+  text-transform:none;
+}
+/* Artist's Edit contains only a visually hidden semantic h1. Styling its
+   type role must not introduce a visible heading above the approved desk. */
