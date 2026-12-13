@@ -13,6 +13,28 @@ console.log('CHAPCHITRA four back garments verified:',backAssets);
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 await cp(src,output,{recursive:true});
+// C01 Delivery V2: retain exact owner-authored PNG JSON in src/.
+// Re-encode only the embedded raster as lossless WebP in the generated dist/
+// asset. Pixel/alpha equivalence, WebKit+Chromium frames and exact original
+// source checksum are enforced independently; all Lottie transforms unchanged.
+const {optimizeDelivery}=await import('./lottie-delivery-raster-v1.mjs');
+const deliveryFile=resolve(output,'assets/c01/icon-03-delivery-v2.json');
+const deliveryEvidence=await optimizeDelivery(deliveryFile,deliveryFile);
+console.log('CHAPCHITRA C01 Delivery lossless raster bytes:',
+  deliveryEvidence.originalJsonBytes, '→', deliveryEvidence.candidateJsonBytes);
+// C08: keep both complete approved theme compositions, same hero/nav motion,
+// and source PNG packages. Only in dist replace pixel-exact clothing raster
+// data URI with deterministic lossless WebP; no geometry or preload changes.
+const {optimizeC08Asset}=await import('./lottie-c08-raster-v1.mjs');
+for(const name of [
+ 'CHAPCHITRA_C08_WORDMARK_REPRINT_NEG90_WITH_CLOTHING_PATCH.json',
+ 'CHAPCHITRA_C08_INVERTED_WORDMARK_REPRINT.json'
+]){
+ const file=resolve(output,'assets/c08-final',name);
+ const proof=await optimizeC08Asset(file,file);
+ console.log('CHAPCHITRA C08 full logo RGBA-identical raster:',name,
+   proof.originalBytes,'→',proof.candidateBytes);
+}
 // Art 7 V21: exactly reconstitute the owner's uploaded native 700x735 JSON.
 // GitHub's upload connector requires lossless source storage in 24 ordered
 // base64 parts. These are source-only; the published asset is byte-for-byte

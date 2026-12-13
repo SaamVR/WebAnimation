@@ -22,7 +22,7 @@ async function snapshot(page){
    const href=embedded?.getAttribute('href')||embedded?.getAttributeNS('http://www.w3.org/1999/xlink','href')||'';
    const style=getComputedStyle(slot);
    return {theme:slot.dataset.c08Variant,ready:slot.dataset.c08Ready==='true',visible:style.visibility==='visible'&&Number(style.opacity)===1,
-    rect:rect(slot),viewBox:svg?.getAttribute('viewBox'),image:!!embedded,imageHrefIsPNG:href.startsWith('data:image/png;base64,'),
+    rect:rect(slot),viewBox:svg?.getAttribute('viewBox'),image:!!embedded,imageHrefIsWebP:href.startsWith('data:image/webp;base64,'),
     imageRect:embedded?rect(embedded):null};
   });
   return {state:window.__chapchitraC08?.hero,box:rect(box),staticRect:rect(img),staticVisible:getComputedStyle(img).visibility==='visible',
@@ -42,13 +42,13 @@ function singleView(s,t,expectNative){
   assert.equal(s.staticVisible,false,'Static fallback must not duplicate native composition');
   assert.equal(visible.length,1,'Exactly one complete native composition visible');
   const v=visible[0];
-  assert.equal(v.theme,t);assert.equal(v.ready,true);assert.equal(v.image,true);assert.equal(v.imageHrefIsPNG,true);
-  assert.equal(s.state.variants[t].decoded,true,'Embedded PNG decoded before reveal');
+  assert.equal(v.theme,t);assert.equal(v.ready,true);assert.equal(v.image,true);assert.equal(v.imageHrefIsWebP,true,'Only the verified lossless WebP build derivative may be delivered');
+  assert.equal(s.state.variants[t].decoded,true,'Lossless approved embedded raster decoded before reveal');
   assert.ok(v.viewBox?.split(/\s+/).map(Number).join(',')==='0,0,2400,2400','Original square viewBox');
   assert.ok(Math.abs(v.rect.width-s.staticRect.width)<1,'Preserve logo width');
   assert.ok(Math.abs(v.rect.height-v.rect.width)<1,'Native composition not shrunk into 2020-high box');
   assert.ok(Math.abs(v.rect.x-s.staticRect.x)<1&&Math.abs(v.rect.y-s.staticRect.y)<1,'Preserve origin');
-  assert.ok(v.imageRect.width>30&&v.imageRect.height>30,'Painted PNG layer geometry');
+  assert.ok(v.imageRect.width>30&&v.imageRect.height>30,'Original painted clothing layer geometry');
  }else{
   assert.equal(visible.length,0,'No animated layer over fallback');
   assert.equal(s.staticVisible,true);assert.equal(s.staticDecoded,true);

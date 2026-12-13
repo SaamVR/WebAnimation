@@ -119,7 +119,12 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      assert.equal(now.heading,beforeLayout.heading,key+' heading retained');
      assert.equal(now.description,beforeLayout.description,key+' description retained');
      assert.equal(now.color6,beforeLayout.color6,key+' green retained');
-     assert.notEqual(now.color7,beforeLayout.color7,key+' old terracotta placeholder removed');
+     // The live baseline now contains the approved Art 7 V21 native backdrop,
+     // not the obsolete pre-V21 terracotta placeholder. Preserve that same
+     // transparent container on BOTH live baseline and candidate. This is a
+     // stronger current-baseline invariant, not a skipped visual gate.
+     assert.equal(beforeLayout.color7,'rgba(0, 0, 0, 0)',key+' V21 live baseline transparent container');
+     assert.equal(now.color7,beforeLayout.color7,key+' preserve V21 transparent container');
      assert.equal(now.sectionBackground,beforeLayout.sectionBackground,key+' section background retained');
      assert.ok(Math.abs(now.art6.w-beforeLayout.art6.w)<geometryTolerance,key+' Art 6 geometry preserved');
      assert.ok(Math.abs(now.art7.w-beforeLayout.art7.w)<geometryTolerance,key+' Art 7 geometry preserved');
