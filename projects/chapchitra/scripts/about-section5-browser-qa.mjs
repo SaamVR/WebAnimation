@@ -4,6 +4,8 @@ import {chromium,webkit} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import {readFile} from 'node:fs/promises';
+import sharp from 'sharp';
 const origin=process.env.CC_QA_ROOT||'http://127.0.0.1:4272';
 const baseline=process.env.CC_QA_BASELINE||'https://chapchitra-webanimation.onrender.com';
 const out=process.env.CC_QA_OUT||'perf-results/shared-stage-section5';
@@ -63,7 +65,7 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
  const browser=await launcher.launch({headless:true});
  try{
   for(const profile of profiles){
-   const key=engine+'-'+profile.name,context=await browser.newContext({viewport:profile.viewport,deviceScaleFactor:profile.deviceScaleFactor,hasTouch:profile.hasTouch}),page=await context.newPage(),errors=[];
+   const key=engine+'-'+profile.name,context=await browser.newContext({viewport:profile.viewport,deviceScaleFactor:profile.deviceScaleFactor,hasTouch:profile.hasTouch,recordVideo:profile.name==='desktop'?{dir:out,size:profile.viewport}:undefined}),page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
    try{
     await open(page,origin);const now=await layout(page);console.log(key+' MEASURE '+JSON.stringify({bowl:now.art6,circle:now.art7,button:now.button,section:now.section}));
@@ -158,7 +160,14 @@ for(const [engine,launcher] of [['chromium',chromium],['webkit',webkit]]){
      assert.equal(playback.backdrop,'native',key+' native V21 background and cutout visible');
      assert.ok(playback.image>0,key+' provided final fallback loaded');
      assert.equal(playback.final,'299',key+' last authored frame');
-     await art7.screenshot({path:path.join(out,key+'-art7-third-cycle.png')});
+     const rendered=await art7.screenshot({path:path.join(out,key+'-art7-third-cycle.png')});
+     const originalBytes=await readFile(new URL('../src/assets/about/section5/art7-v21-complete-final.png',import.meta.url));
+     const cw=Math.round(now.art7.w),ch=Math.round(now.art7.h),gap=16,captionHeight=42;
+     const original=await sharp(originalBytes).resize(cw,ch).png().toBuffer();
+     const labels=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+(cw*2+gap)+'" height="'+captionHeight+'"><rect width="100%" height="100%" fill="#F6F7F5"/><text x="10" y="27" font-family="sans-serif" font-size="17" fill="#172419">ORIGINAL — V21 final source</text><text x="'+(cw+gap+10)+'" y="27" font-family="sans-serif" font-size="17" fill="#172419">INTEGRATED — live native Lottie</text></svg>');
+     await sharp({create:{width:cw*2+gap,height:ch+captionHeight,channels:4,background:'#F6F7F5'}})
+       .composite([{input:labels,left:0,top:0},{input:original,left:0,top:captionHeight},{input:rendered,left:cw+gap,top:captionHeight}])
+       .png().toFile(path.join(out,key+'-original-v21-vs-browser.png'));
      if(engine==='chromium'){
       await page.emulateMedia({reducedMotion:'reduce'});
       await page.waitForFunction(()=>document.querySelector('.ccab-edit [data-about-art="art-07"]')?.dataset.art7State==='reduced',null,{timeout:5000});
