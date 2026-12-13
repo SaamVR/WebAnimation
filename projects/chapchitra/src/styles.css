@@ -3045,7 +3045,7 @@ h1,h2,h3,h4,h5,h6,.editorial-phrase{
    Keep hero/display, approved More Than a T-Shirt, genuine italic banners,
    products, prices, navigation, editor controls and all Bengali roles intact.
    This is a ROLE system: headings below are opted in, never every h1/h2/h3. */
-:root{
+body[data-page="home"],body[data-page="shop"],body[data-page="journal"],body[data-page="article"],body[data-page="artists-edit"]{
   --cc-editorial-heading-weight:450;
   --cc-editorial-heading-opsz:144;
   --cc-editorial-heading-tracking:-.02em;
