@@ -1,7 +1,7 @@
 // Section 4: native viewport replay on the existing About Lottie runtime.
 // Icons 3/4 use exact newly supplied exports. Both authored timelines play forward.
 export const VALUE_ART=Object.freeze([
- Object.freeze({id:'value-01',file:'stories',size:512,alt:'Illustration of a girl reading and printed T-shirts',direction:1,final:149,fallback:'stories-final.png'}),
+ Object.freeze({id:'value-01',file:'stories',size:512,alt:'Illustration of a girl reading and printed T-shirts',direction:1,final:149,fallback:'stories-final.webp'}),
  Object.freeze({id:'value-02',file:'bengal',size:420,alt:'Artist painting a leaf design on a map of Bangladesh',direction:1,final:149,fallback:'bengal-final.png'}),
  Object.freeze({id:'value-03',file:'ordinary',size:420,alt:'One-handed woodblock printing on a T-shirt',direction:1,final:149,fallback:'ordinary-final.svg'}),
  Object.freeze({id:'value-04',file:'unpacking',size:420,alt:'Three printed T-shirts unpacked and displayed on hangers',direction:1,final:149,fallback:'unpacking-final.svg',embedded:true})
@@ -33,6 +33,8 @@ export function mountValueAnimations(root){
   const slot=root.querySelector('#values [data-about-art="'+spec.id+'"]');
   if(!slot)throw Error('Missing Section 4 slot '+spec.id);
   const fallback=document.createElement('img');fallback.className='ccab-value-final';fallback.src=base+spec.fallback;fallback.alt=spec.alt;fallback.decoding='async';fallback.loading='lazy';
+  // The original approved PNG remains a safe decode/fetch fallback.
+  if(spec.fallback.endsWith('.webp'))fallback.addEventListener('error',()=>{fallback.src=base+spec.fallback.replace(/\.webp$/,'.png')},{once:true});
   const host=document.createElement('div');host.className='ccab-value-lottie';host.setAttribute('aria-hidden','true');
   slot.append(fallback,host);slot.dataset.valueMotion='idle';slot.dataset.valueCycles='0';slot.dataset.artComplete='true';
   return {spec,slot,host,fallback,actor:null,near:false,visible:false,ready:false,loading:false,failed:false,initTimer:0,timer:0,phase:'start',cycles:0};

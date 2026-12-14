@@ -1,0 +1,997 @@
+{
+  "method": "8 A/B pairs, 4x-throttled mobile Chromium, 3 simultaneous native SVG actors, 2s rAF, two forced V8 GCs per memory snapshot, same asset source and renderer, independent browser contexts",
+  "results": [
+    {
+      "cycle": 0,
+      "mode": "original",
+      "fetchAndParseMs": 1393.9000000953674,
+      "initMs": 1452.9000000953674,
+      "registered": 3,
+      "frameWorkMs": 811.5,
+      "durationMs": 2153.699999809265,
+      "frames": 63,
+      "dropped32": 36,
+      "longTaskMs": 648,
+      "longTasks": 8,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.028685,
+          "taskDuration": 0.110333
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426580,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49743724,
+          "scriptDuration": 0.029238,
+          "taskDuration": 1.90961
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102134516,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102451494,
+          "scriptDuration": 0.029407,
+          "taskDuration": 4.319839
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108139592,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108486282,
+          "scriptDuration": 1.494508,
+          "taskDuration": 8.226572
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29852728,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30169539,
+          "scriptDuration": 1.494508,
+          "taskDuration": 8.784946
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 0,
+      "mode": "v2",
+      "fetchAndParseMs": 1433.7999999523163,
+      "initMs": 1769.0999999046326,
+      "registered": 3,
+      "frameWorkMs": 1040.9000000953674,
+      "durationMs": 2078.800000190735,
+      "frames": 42,
+      "dropped32": 36,
+      "longTaskMs": 763,
+      "longTasks": 7,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.031619,
+          "taskDuration": 0.163025
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39007096,
+          "scriptDuration": 0.031754,
+          "taskDuration": 2.054143
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89304956,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89621934,
+          "scriptDuration": 0.032018,
+          "taskDuration": 4.835983
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95118352,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 95495344,
+          "scriptDuration": 1.432156,
+          "taskDuration": 9.218382
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17705292,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18022103,
+          "scriptDuration": 1.432156,
+          "taskDuration": 9.79908
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 1,
+      "mode": "v2",
+      "fetchAndParseMs": 1684.9000000953674,
+      "initMs": 1282,
+      "registered": 3,
+      "frameWorkMs": 836.2000000476837,
+      "durationMs": 2040.1000001430511,
+      "frames": 59,
+      "dropped32": 39,
+      "longTaskMs": 612,
+      "longTasks": 10,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 895860,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1246414,
+          "scriptDuration": 0.025409,
+          "taskDuration": 0.232377
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39000788,
+          "scriptDuration": 0.028214,
+          "taskDuration": 2.286562
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89310392,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89627370,
+          "scriptDuration": 0.028387,
+          "taskDuration": 4.493067
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95431336,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 95748374,
+          "scriptDuration": 1.427958,
+          "taskDuration": 8.402252
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17724340,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18041151,
+          "scriptDuration": 1.427958,
+          "taskDuration": 8.801261
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 1,
+      "mode": "original",
+      "fetchAndParseMs": 1502.7999999523163,
+      "initMs": 1446.4000000953674,
+      "registered": 3,
+      "frameWorkMs": 819.2000000476837,
+      "durationMs": 2095.7000000476837,
+      "frames": 57,
+      "dropped32": 36,
+      "longTaskMs": 669,
+      "longTasks": 9,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894792,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245256,
+          "scriptDuration": 0.026937,
+          "taskDuration": 0.1188
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426476,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49743620,
+          "scriptDuration": 0.028003,
+          "taskDuration": 2.061834
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102127436,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102444414,
+          "scriptDuration": 0.028133,
+          "taskDuration": 4.512794
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108213688,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108530726,
+          "scriptDuration": 1.507482,
+          "taskDuration": 8.360129
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29850348,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30167159,
+          "scriptDuration": 1.507482,
+          "taskDuration": 8.764053
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 2,
+      "mode": "original",
+      "fetchAndParseMs": 1452.1000001430511,
+      "initMs": 1510,
+      "registered": 3,
+      "frameWorkMs": 818.0999999046326,
+      "durationMs": 2080.899999856949,
+      "frames": 60,
+      "dropped32": 41,
+      "longTaskMs": 583,
+      "longTasks": 9,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.028932,
+          "taskDuration": 0.117447
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426580,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49743724,
+          "scriptDuration": 0.029121,
+          "taskDuration": 2.017448
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102124900,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102441878,
+          "scriptDuration": 0.029305,
+          "taskDuration": 4.571468
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108270976,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108588014,
+          "scriptDuration": 1.466805,
+          "taskDuration": 8.493251
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29862636,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30179447,
+          "scriptDuration": 1.466805,
+          "taskDuration": 8.920224
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 2,
+      "mode": "v2",
+      "fetchAndParseMs": 1136,
+      "initMs": 1414.7999999523163,
+      "registered": 3,
+      "frameWorkMs": 1026.2999999523163,
+      "durationMs": 2127.100000143051,
+      "frames": 55,
+      "dropped32": 34,
+      "longTaskMs": 859,
+      "longTasks": 10,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.028791,
+          "taskDuration": 0.107475
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39000788,
+          "scriptDuration": 0.02903,
+          "taskDuration": 1.561059
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89312660,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89629638,
+          "scriptDuration": 0.02983,
+          "taskDuration": 4.106153
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95347976,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 95665014,
+          "scriptDuration": 1.446595,
+          "taskDuration": 8.149285
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17705328,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18022139,
+          "scriptDuration": 1.446595,
+          "taskDuration": 8.532348
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 3,
+      "mode": "v2",
+      "fetchAndParseMs": 1091.7999999523163,
+      "initMs": 1355.2999999523163,
+      "registered": 3,
+      "frameWorkMs": 775.5,
+      "durationMs": 2051.9000000953674,
+      "frames": 69,
+      "dropped32": 38,
+      "longTaskMs": 359,
+      "longTasks": 6,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.034575,
+          "taskDuration": 0.149341
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39000788,
+          "scriptDuration": 0.035612,
+          "taskDuration": 1.55162
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89304064,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89621042,
+          "scriptDuration": 0.035783,
+          "taskDuration": 3.902093
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95471884,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 95788922,
+          "scriptDuration": 1.449304,
+          "taskDuration": 7.66016
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17714856,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18031667,
+          "scriptDuration": 1.449304,
+          "taskDuration": 7.981581
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 3,
+      "mode": "original",
+      "fetchAndParseMs": 1315.5,
+      "initMs": 1522.7000000476837,
+      "registered": 3,
+      "frameWorkMs": 899.7999999523163,
+      "durationMs": 2079.9000000953674,
+      "frames": 59,
+      "dropped32": 42,
+      "longTaskMs": 529,
+      "longTasks": 8,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.026149,
+          "taskDuration": 0.10989
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426580,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49750032,
+          "scriptDuration": 0.026335,
+          "taskDuration": 1.903925
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102149612,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102466590,
+          "scriptDuration": 0.027235,
+          "taskDuration": 4.409311
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108305888,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108622926,
+          "scriptDuration": 1.445162,
+          "taskDuration": 8.283287
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29853668,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30170479,
+          "scriptDuration": 1.445162,
+          "taskDuration": 8.687651
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 4,
+      "mode": "original",
+      "fetchAndParseMs": 1316.5999999046326,
+      "initMs": 1463,
+      "registered": 3,
+      "frameWorkMs": 853.5,
+      "durationMs": 2046,
+      "frames": 62,
+      "dropped32": 33,
+      "longTaskMs": 629,
+      "longTasks": 8,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.026138,
+          "taskDuration": 0.136608
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426580,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49743724,
+          "scriptDuration": 0.027148,
+          "taskDuration": 1.847842
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102138156,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102455134,
+          "scriptDuration": 0.027325,
+          "taskDuration": 4.307389
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108297280,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108614318,
+          "scriptDuration": 1.423158,
+          "taskDuration": 8.157489
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29850792,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30167603,
+          "scriptDuration": 1.423158,
+          "taskDuration": 8.574823
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 4,
+      "mode": "v2",
+      "fetchAndParseMs": 1153.7000000476837,
+      "initMs": 1358.5,
+      "registered": 3,
+      "frameWorkMs": 843.5999999046326,
+      "durationMs": 2073.2000000476837,
+      "frames": 61,
+      "dropped32": 46,
+      "longTaskMs": 474,
+      "longTasks": 8,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.028994,
+          "taskDuration": 0.115802
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39000788,
+          "scriptDuration": 0.030065,
+          "taskDuration": 1.615587
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89593376,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89910354,
+          "scriptDuration": 0.030239,
+          "taskDuration": 3.793209
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95746808,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 96063846,
+          "scriptDuration": 1.474888,
+          "taskDuration": 7.648009
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17712620,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18029431,
+          "scriptDuration": 1.474888,
+          "taskDuration": 8.076796
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 5,
+      "mode": "v2",
+      "fetchAndParseMs": 1095.7000000476837,
+      "initMs": 1350.7999999523163,
+      "registered": 3,
+      "frameWorkMs": 813.7999999523163,
+      "durationMs": 2082.9000000953674,
+      "frames": 66,
+      "dropped32": 40,
+      "longTaskMs": 462,
+      "longTasks": 8,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.026128,
+          "taskDuration": 0.128831
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39000788,
+          "scriptDuration": 0.02726,
+          "taskDuration": 1.553365
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89305868,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89622846,
+          "scriptDuration": 0.028302,
+          "taskDuration": 3.77816
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95461348,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 95778386,
+          "scriptDuration": 1.44671,
+          "taskDuration": 7.661296
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17713968,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18030779,
+          "scriptDuration": 1.44671,
+          "taskDuration": 8.003133
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 5,
+      "mode": "original",
+      "fetchAndParseMs": 1323,
+      "initMs": 1448,
+      "registered": 3,
+      "frameWorkMs": 774,
+      "durationMs": 2063.2999999523163,
+      "frames": 65,
+      "dropped32": 38,
+      "longTaskMs": 523,
+      "longTasks": 8,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.025249,
+          "taskDuration": 0.117134
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426580,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49743724,
+          "scriptDuration": 0.025435,
+          "taskDuration": 2.252616
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102127708,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102444686,
+          "scriptDuration": 0.026824,
+          "taskDuration": 4.657494
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108316892,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108633930,
+          "scriptDuration": 1.447667,
+          "taskDuration": 8.464295
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29852092,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30168903,
+          "scriptDuration": 1.447667,
+          "taskDuration": 8.94628
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 6,
+      "mode": "original",
+      "fetchAndParseMs": 1327.7000000476837,
+      "initMs": 1545.5,
+      "registered": 3,
+      "frameWorkMs": 784.7000000476837,
+      "durationMs": 2088.5,
+      "frames": 70,
+      "dropped32": 38,
+      "longTaskMs": 512,
+      "longTasks": 9,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.044599,
+          "taskDuration": 0.124958
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426580,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49743724,
+          "scriptDuration": 0.04538,
+          "taskDuration": 1.827078
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102124308,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102441286,
+          "scriptDuration": 0.045613,
+          "taskDuration": 4.264351
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108339656,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108656694,
+          "scriptDuration": 1.472842,
+          "taskDuration": 7.93443
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29853444,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30170255,
+          "scriptDuration": 1.472842,
+          "taskDuration": 8.322908
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 6,
+      "mode": "v2",
+      "fetchAndParseMs": 1190.2000000476837,
+      "initMs": 1300,
+      "registered": 3,
+      "frameWorkMs": 910,
+      "durationMs": 2073.100000143051,
+      "frames": 66,
+      "dropped32": 43,
+      "longTaskMs": 412,
+      "longTasks": 7,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.028815,
+          "taskDuration": 0.105572
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39007096,
+          "scriptDuration": 0.030456,
+          "taskDuration": 1.767679
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89300416,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89617394,
+          "scriptDuration": 0.030631,
+          "taskDuration": 3.871117
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95449960,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 95766998,
+          "scriptDuration": 1.45138,
+          "taskDuration": 7.818367
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17713320,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18030131,
+          "scriptDuration": 1.45138,
+          "taskDuration": 8.163778
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 7,
+      "mode": "v2",
+      "fetchAndParseMs": 1096.4000000953674,
+      "initMs": 1431.7000000476837,
+      "registered": 3,
+      "frameWorkMs": 814.4000000953674,
+      "durationMs": 2036.9000000953674,
+      "frames": 66,
+      "dropped32": 38,
+      "longTaskMs": 528,
+      "longTasks": 8,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.025298,
+          "taskDuration": 0.115411
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 38683644,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 39000788,
+          "scriptDuration": 0.026367,
+          "taskDuration": 1.586192
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 89309188,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 89626166,
+          "scriptDuration": 0.026555,
+          "taskDuration": 3.913718
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 95418192,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 95735230,
+          "scriptDuration": 1.408667,
+          "taskDuration": 7.654797
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 17714156,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 18030967,
+          "scriptDuration": 1.408667,
+          "taskDuration": 7.977684
+        }
+      ],
+      "errors": []
+    },
+    {
+      "cycle": 7,
+      "mode": "original",
+      "fetchAndParseMs": 1336.7000000476837,
+      "initMs": 1371.2000000476837,
+      "registered": 3,
+      "frameWorkMs": 900.9000000953674,
+      "durationMs": 2068.600000143051,
+      "frames": 63,
+      "dropped32": 36,
+      "longTaskMs": 580,
+      "longTasks": 7,
+      "destroyedRegistered": 0,
+      "stages": [
+        {
+          "name": "empty",
+          "heapUsedBytes": 894896,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 1245360,
+          "scriptDuration": 0.028092,
+          "taskDuration": 0.124196
+        },
+        {
+          "name": "parsed",
+          "heapUsedBytes": 49426580,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 49750032,
+          "scriptDuration": 0.028243,
+          "taskDuration": 1.83685
+        },
+        {
+          "name": "initialized-GC",
+          "heapUsedBytes": 102128600,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 102445578,
+          "scriptDuration": 0.028414,
+          "taskDuration": 4.261714
+        },
+        {
+          "name": "played-GC",
+          "heapUsedBytes": 108255248,
+          "registered": 3,
+          "nodes": 2465,
+          "nativeReportedHeap": 108577096,
+          "scriptDuration": 1.46928,
+          "taskDuration": 8.263726
+        },
+        {
+          "name": "destroyed-GC",
+          "heapUsedBytes": 29854112,
+          "registered": 0,
+          "nodes": 0,
+          "nativeReportedHeap": 30170923,
+          "scriptDuration": 1.46928,
+          "taskDuration": 8.75347
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

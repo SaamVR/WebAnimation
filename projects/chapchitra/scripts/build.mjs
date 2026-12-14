@@ -107,6 +107,15 @@ const {materializeC05Assets}=await import('./materialize-c05-assets.mjs');
 await materializeC05Assets({src,output});
 const {applyLosslessV2}=await import('./lottie-v2-lossless-build.mjs');
 await applyLosslessV2({root});
+// V3: three SHA-pinned, source-preserving static-keyframe derivatives only.
+// V2 source and artifacts are unchanged. No precision, topology or FPS edits.
+const {applyLosslessV3}=await import('./lottie-v3-lossless-build.mjs');
+await applyLosslessV3({root});
+// Only exact-RGBA lossless static artwork may be re-encoded for delivery.
+// Leave the original PNG source and dist rollback in place.
+const {buildStoriesFallbackV3}=await import('./lottie-v3-fallback-build.mjs');
+const v3StoriesFallback=await buildStoriesFallbackV3({root});
+console.log('V3 exact-RGBA Stories fallback',v3StoriesFallback);
 // C02: preserve the owner's Illustrator roller master byte-for-byte.
 // The derived playback copy changes ONLY the second group's name.
 const rollerBytes=await readFile(resolve(src,'assets/c02/roller-original.svg'));
