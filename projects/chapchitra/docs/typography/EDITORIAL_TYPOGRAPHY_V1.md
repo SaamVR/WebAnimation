@@ -53,3 +53,5 @@ Editorial: existing local Fraunces normal, weight 450, optical size 144 pinned, 
 - Corrective CSS in src/styles.css constrains only the seal's otherwise invisible SVG corners, at <=540px (overflow:clip). It leaves rings, rotations, all four colour artworks, viewBoxes, Lottie renderers, durations and artwork layout intact; no root, body, section-wide or global overflow suppression.
 - Frozen-frame WebKit pixel check of the visible seal/ring (including 45° rotation), with asynchronous Lottie playback hidden solely during comparison, gave 0 changed pixels and scrollWidth 352→320 at 320px. Original V3 remains untouched. Focused browser QA now covers a 320px native WebKit profile and compares to the exact final V3 marker.
 - This isolated responsive bug correction does not imply owner visual acceptance of mobile responsiveness or the optimization program as a whole.
+
+- Journal QA also waits for the existing data-je-entrance=complete state before comparing headings and asserts actual glyph ink stays inside clipped ancestors/viewport. Interim entrance frames intentionally use clipping and are not representative of final typography; animations are preserved.

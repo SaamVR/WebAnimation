@@ -56,16 +56,36 @@ async function createPage(browser,profile,base,route){
  guard(res?.status()===200,'Page status not 200',{base,url:route.url,status:res?.status()});
  await page.locator(route.headings[0].s).first().waitFor({state:'attached',timeout:30000});
  await page.evaluate(async()=>{await document.fonts.ready});
+ // The Journal uses an intentional clipped entrance reveal. Compare only its
+ // settled editorial text, never an intermediate frame of that animation.
+ if(route.key==='journal'||route.key==='article'){
+  await page.waitForFunction(()=>document.querySelector('.je-paper')?.dataset.jeEntrance==='complete',
+   null,{timeout:30000});
+ }
  return {page,context,errors};
 }
 async function inspect(page,selector){
  return await page.locator(selector).first().evaluate(el=>{
   const c=getComputedStyle(el),r=el.getBoundingClientRect(),root=document.documentElement;
+  const range=document.createRange();
+  range.selectNodeContents(el);
+  const ink=range.getBoundingClientRect();
+  const edge=2;
+  let inkOutsideClipX=false;
+  for(let parent=el.parentElement;parent&&parent!==document.body;parent=parent.parentElement){
+   const style=getComputedStyle(parent);
+   if(['hidden','clip','scroll','auto'].includes(style.overflowX)){
+    const bounds=parent.getBoundingClientRect();
+    if(ink.left<bounds.left-edge||ink.right>bounds.right+edge)inkOutsideClipX=true;
+   }
+  }
+  const inkOutsideViewportX=ink.left < -edge||ink.right > root.clientWidth+edge;
   return {text:el.textContent.trim().replace(/\s+/g,' ').slice(0,120),
    fontFamily:c.fontFamily,weight:c.fontWeight,variation:c.fontVariationSettings,
    optical:c.fontOpticalSizing,fontSize:c.fontSize,letterSpacing:c.letterSpacing,
    lineHeight:c.lineHeight,textTransform:c.textTransform,fontStyle:c.fontStyle,
    width:r.width,height:r.height,
+   inkLeft:ink.left,inkRight:ink.right,inkOutsideClipX,inkOutsideViewportX,
    // Fraunces optical glyphs can paint beyond their line box without being
    // cropped. scrollHeight > clientHeight is NOT clipping when overflow is
    // visible. Fail only for actual overflow clipping; continue to assert that
@@ -92,6 +112,10 @@ function checkHeading(s,spec,profile,route){
  guard(s.textTransform===spec.case,'Wrong casing',{profile:profile.name,route,selector:spec.s,value:s.textTransform,expected:spec.case});
  guard(s.fontStyle==='normal','Italic source used on non-italic editorial title',{profile:profile.name,route,selector:spec.s,value:s.fontStyle});
  guard(s.width>0&&s.height>0&&!s.clippedX&&!s.clippedY,'Title missing or clipped',{profile:profile.name,route,selector:spec.s,measurement:s});
+ if(route==='journal'||route==='article'){
+  guard(!s.inkOutsideClipX&&!s.inkOutsideViewportX,'Settled Journal glyph ink exceeds a clipped ancestor or viewport',
+   {profile:profile.name,route,selector:spec.s,inkLeft:s.inkLeft,inkRight:s.inkRight});
+ }
  guard(s.pageOverflow<=3,'Horizontal page overflow',{profile:profile.name,route,selector:spec.s,overflow:s.pageOverflow});
  guard(s.theme===profile.theme,'Incorrect theme',{profile:profile.name,route,selector:spec.s,value:s.theme});
 }
