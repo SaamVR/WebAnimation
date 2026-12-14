@@ -13,6 +13,49 @@ console.log('CHAPCHITRA four back garments verified:',backAssets);
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 await cp(src,output,{recursive:true});
+// C01 Delivery V2: retain exact owner-authored PNG JSON in src/.
+// Re-encode only the embedded raster as lossless WebP in the generated dist/
+// asset. Pixel/alpha equivalence, WebKit+Chromium frames and exact original
+// source checksum are enforced independently; all Lottie transforms unchanged.
+const {optimizeDelivery}=await import('./lottie-delivery-raster-v1.mjs');
+const deliveryFile=resolve(output,'assets/c01/icon-03-delivery-v2.json');
+const deliveryEvidence=await optimizeDelivery(deliveryFile,deliveryFile);
+console.log('CHAPCHITRA C01 Delivery lossless raster bytes:',
+  deliveryEvidence.originalJsonBytes, '→', deliveryEvidence.candidateJsonBytes);
+// C08: keep both complete approved theme compositions, same hero/nav motion,
+// and source PNG packages. Only in dist replace pixel-exact clothing raster
+// data URI with deterministic lossless WebP; no geometry or preload changes.
+const {optimizeC08Asset}=await import('./lottie-c08-raster-v1.mjs');
+for(const name of [
+ 'CHAPCHITRA_C08_WORDMARK_REPRINT_NEG90_WITH_CLOTHING_PATCH.json',
+ 'CHAPCHITRA_C08_INVERTED_WORDMARK_REPRINT.json'
+]){
+ const file=resolve(output,'assets/c08-final',name);
+ const proof=await optimizeC08Asset(file,file);
+ console.log('CHAPCHITRA C08 full logo RGBA-identical raster:',name,
+   proof.originalBytes,'→',proof.candidateBytes);
+}
+// Art 7 V21: exactly reconstitute the owner's uploaded native 700x735 JSON.
+// GitHub's upload connector requires lossless source storage in 24 ordered
+// base64 parts. These are source-only; the published asset is byte-for-byte
+// identical to Art6-V21.json, verified before publication on every build.
+const art7Parts=resolve(root,'artwork-source/art7-v21');
+const art7Names=(await readdir(art7Parts)).filter(n=>/^\d\d\.b64$/.test(n)).sort();
+if(art7Names.length!==24||art7Names[0]!=='00.b64'||art7Names[23]!=='23.b64')
+ throw Error('Art 7 V21 source parts incomplete or unordered');
+const art7Base64=(await Promise.all(art7Names.map(n=>readFile(resolve(art7Parts,n),'utf8'))))
+ .join('').replace(/\s/g,'');
+const art7Bytes=Buffer.from(art7Base64,'base64');
+const art7SHA=createHash('sha256').update(art7Bytes).digest('hex');
+if(art7Bytes.length!==3405002||art7SHA!=='5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91')
+ throw Error('Art 7 V21 original JSON identity mismatch');
+const art7Data=JSON.parse(art7Bytes.toString('utf8'));
+if(art7Data.w!==700||art7Data.h!==735||art7Data.fr!==60||
+ art7Data.ip!==0||art7Data.op!==300||art7Data.layers?.length!==21||
+ art7Data.assets?.length!==0||!art7Data.nm.includes('V21'))
+ throw Error('Art 7 V21 authored composition metadata mismatch');
+await writeFile(resolve(output,'assets/about/section5/art7-worker5.json'),art7Bytes);
+console.log('CHAPCHITRA Art 7 native V21 composition verified:',art7SHA);
  // Journal Content V1: same renderer for static and hydrated routes, noindex retained.
 const {journalEditorial,articleEditorial}=await import('../src/journal-editorial.mjs');
 const {articlePreviews}=await import('../src/catalog.mjs');
@@ -62,6 +105,17 @@ console.log('CHAPCHITRA typography: only two critical Latin preloads on',fontPre
 // C05: materialize only the exact, checksum-verified owner-final art (V7/V1/GSAP/V3).
 const {materializeC05Assets}=await import('./materialize-c05-assets.mjs');
 await materializeC05Assets({src,output});
+const {applyLosslessV2}=await import('./lottie-v2-lossless-build.mjs');
+await applyLosslessV2({root});
+// V3: three SHA-pinned, source-preserving static-keyframe derivatives only.
+// V2 source and artifacts are unchanged. No precision, topology or FPS edits.
+const {applyLosslessV3}=await import('./lottie-v3-lossless-build.mjs');
+await applyLosslessV3({root});
+// Only exact-RGBA lossless static artwork may be re-encoded for delivery.
+// Leave the original PNG source and dist rollback in place.
+const {buildStoriesFallbackV3}=await import('./lottie-v3-fallback-build.mjs');
+const v3StoriesFallback=await buildStoriesFallbackV3({root});
+console.log('V3 exact-RGBA Stories fallback',v3StoriesFallback);
 // C02: preserve the owner's Illustrator roller master byte-for-byte.
 // The derived playback copy changes ONLY the second group's name.
 const rollerBytes=await readFile(resolve(src,'assets/c02/roller-original.svg'));

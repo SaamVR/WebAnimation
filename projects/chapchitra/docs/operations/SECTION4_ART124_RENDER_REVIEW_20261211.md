@@ -1,0 +1,7 @@
+# Section 4 review — 2026-12-11
+
+Owner authorized the existing Render review service to publish the spacing correction, automatic replay and Icon 4. Based on currently deployed PR #195, `823c6a10a7d6376d774714fd5d260d69ca63a58f`; permanent approved baseline remains separate pending visual acceptance. No changes to Art 1/2 source assets, Icon 3 placeholder, checkout C07 or other routes.
+
+Icon 4 source: exact uploaded Icon-4.zip / output/onto-what-you-wear-reverse.json, 420 × 420, 150 frames at 30 FPS, SHA-256 `ed976562506212d4a934ad97520998201326e4c9e5bdcc6b4e1160c625dd8f41`, Git blob `e98f1ac02096a47c80414ec3ee03a0a67eea7ebb`. The export is authored as unpacking (sealed parcel to hanging shirts); owner requests sealed-package ending, so native playback uses direction -1, source bytes remain unchanged. Derived static SVG renders frame 0 (sealed parcel) using the supplied offline preview's original vector paint order, transforms and mask. Existing supplied frame 149 PNG depicts hanging shirts and is not the sealed-package fallback. Icon 4 includes an embedded, unused PNG resource; allow only self-contained data PNG from the exact export.
+
+Replay: visible-only one-shot native cycles with final hold and short opacity transition between endpoints, then automatic replay. Offscreen/background/reduced-motion pause; same runtime and one native instance per completed artwork. Existing 20 CSS px top margin and first 20 CSS px of next section painted Gallery White without changing section geometry. Native and browser verification required before staging merge.

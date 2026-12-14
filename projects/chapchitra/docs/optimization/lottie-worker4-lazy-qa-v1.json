@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "engine": "chromium",
+      "profile": "desktop",
+      "reducedMotion": "no-preference",
+      "requestedBeforeScroll": 1,
+      "initialBounds": {
+        "top": 1747.921875,
+        "bottom": 2419.8125,
+        "viewportHeight": 900,
+        "workerState": "rest",
+        "selected": null
+      },
+      "farBeforeScroll": false,
+      "premature": 0,
+      "after": {
+        "workerState": "rest",
+        "cycles": "0",
+        "childSVG": true,
+        "size": "0 0 512 512",
+        "theme": "light"
+      },
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "profile": "desktop-webkit",
+      "reducedMotion": "no-preference",
+      "requestedBeforeScroll": 0,
+      "initialBounds": {
+        "top": 1747.859375,
+        "bottom": 2419.75,
+        "viewportHeight": 900,
+        "workerState": "deferred",
+        "selected": null
+      },
+      "farBeforeScroll": false,
+      "premature": 0,
+      "after": {
+        "workerState": "playing",
+        "cycles": "0",
+        "childSVG": true,
+        "size": "0 0 512 512",
+        "theme": "light"
+      },
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "profile": "mobile-reduced",
+      "reducedMotion": "reduce",
+      "requestedBeforeScroll": 0,
+      "initialBounds": {
+        "top": 1783.703125,
+        "bottom": 2881.65625,
+        "viewportHeight": 844,
+        "workerState": "deferred",
+        "selected": null
+      },
+      "farBeforeScroll": true,
+      "premature": 0,
+      "after": {
+        "workerState": "rest",
+        "cycles": "0",
+        "childSVG": true,
+        "size": "0 0 512 512",
+        "theme": "light"
+      },
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "profile": "mobile-webkit-reduced",
+      "reducedMotion": "reduce",
+      "requestedBeforeScroll": 0,
+      "initialBounds": {
+        "top": 1783.484375,
+        "bottom": 2881.421875,
+        "viewportHeight": 844,
+        "workerState": "deferred",
+        "selected": null
+      },
+      "farBeforeScroll": true,
+      "premature": 0,
+      "after": {
+        "workerState": "rest",
+        "cycles": "0",
+        "childSVG": true,
+        "size": "0 0 512 512",
+        "theme": "light"
+      },
+      "errors": []
+    }
+  ],
+  "pass": true
+}

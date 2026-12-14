@@ -1,0 +1,330 @@
+{
+  "sourceRevision": "3825c8d5e22d5489a4dd1d32d8b86a68f7701634",
+  "mode": "local",
+  "device": "SAMAI Chromium 158, desktop native CPU, mobile 4x throttled CPU / 100ms latency / 1.6Mbps",
+  "singleRunOnly": true,
+  "results": [
+    {
+      "profile": "desktop",
+      "path": "/",
+      "mode": "local",
+      "navStatus": 200,
+      "error": null,
+      "initial": {
+        "lcp": 896,
+        "cls": 0,
+        "longTaskMs": 618,
+        "longTaskCount": 6,
+        "domContentLoadedMs": 580.2000000476837,
+        "fcp": 896,
+        "lottieRequests": [
+          {
+            "file": "/assets/c08-final/CHAPCHITRA_C08_WORDMARK_REPRINT_NEG90_WITH_CLOTHING_PATCH.json",
+            "transferSize": 533325,
+            "encodedBodySize": 533025,
+            "decodedBodySize": 533025,
+            "durationMs": 14.4
+          },
+          {
+            "file": "/assets/c08-final/CHAPCHITRA_C08_INVERTED_WORDMARK_REPRINT.json",
+            "transferSize": 555310,
+            "encodedBodySize": 555010,
+            "decodedBodySize": 555010,
+            "durationMs": 7.1
+          }
+        ],
+        "allResourceTransferSize": 7824536,
+        "allResourceCount": 89,
+        "jsHeapUsedBytes": 14149308
+      },
+      "afterScroll": {
+        "lcp": 896,
+        "cls": 0,
+        "longTaskMs": 3033,
+        "longTaskCount": 15,
+        "domContentLoadedMs": 580.2000000476837,
+        "fcp": 896,
+        "lottieRequests": [
+          {
+            "file": "/assets/c08-final/CHAPCHITRA_C08_WORDMARK_REPRINT_NEG90_WITH_CLOTHING_PATCH.json",
+            "transferSize": 533325,
+            "encodedBodySize": 533025,
+            "decodedBodySize": 533025,
+            "durationMs": 14.4
+          },
+          {
+            "file": "/assets/c08-final/CHAPCHITRA_C08_INVERTED_WORDMARK_REPRINT.json",
+            "transferSize": 555310,
+            "encodedBodySize": 555010,
+            "decodedBodySize": 555010,
+            "durationMs": 7.1
+          },
+          {
+            "file": "/assets/c01/icon-01-print-care-v4.json",
+            "transferSize": 673353,
+            "encodedBodySize": 673053,
+            "decodedBodySize": 673053,
+            "durationMs": 17.9
+          },
+          {
+            "file": "/assets/c01/icon-02-easy-payment-v2.json",
+            "transferSize": 22720,
+            "encodedBodySize": 22420,
+            "decodedBodySize": 22420,
+            "durationMs": 8.2
+          },
+          {
+            "file": "/assets/c01/icon-03-delivery-v2.json",
+            "transferSize": 1580196,
+            "encodedBodySize": 1579896,
+            "decodedBodySize": 1579896,
+            "durationMs": 19.5
+          },
+          {
+            "file": "/assets/c01/icon-04-order-support-v2.json",
+            "transferSize": 72048,
+            "encodedBodySize": 71748,
+            "decodedBodySize": 71748,
+            "durationMs": 9.8
+          },
+          {
+            "file": "/assets/about/section4/stories.json",
+            "transferSize": 1724429,
+            "encodedBodySize": 1724129,
+            "decodedBodySize": 1724129,
+            "durationMs": 48.9
+          },
+          {
+            "file": "/assets/about/section4/bengal.json",
+            "transferSize": 1221745,
+            "encodedBodySize": 1221445,
+            "decodedBodySize": 1221445,
+            "durationMs": 39.9
+          },
+          {
+            "file": "/assets/about/section4/ordinary.json",
+            "transferSize": 2097439,
+            "encodedBodySize": 2097139,
+            "decodedBodySize": 2097139,
+            "durationMs": 52.2
+          },
+          {
+            "file": "/assets/about/section4/unpacking.json",
+            "transferSize": 1826993,
+            "encodedBodySize": 1826693,
+            "decodedBodySize": 1826693,
+            "durationMs": 50.8
+          }
+        ],
+        "allResourceTransferSize": 20335649,
+        "allResourceCount": 102,
+        "jsHeapUsedBytes": 200997657
+      },
+      "cdpMetrics": {
+        "Documents": 23,
+        "Nodes": 58180,
+        "LayoutDuration": 0.1844,
+        "ScriptDuration": 0.1625,
+        "TaskDuration": 5.1724,
+        "JSHeapUsedSize": 198056552
+      }
+    },
+    {
+      "profile": "desktop",
+      "path": "/about/",
+      "mode": "local",
+      "navStatus": 200,
+      "error": null,
+      "initial": {
+        "lcp": 664,
+        "cls": 0,
+        "longTaskMs": 1087,
+        "longTaskCount": 9,
+        "domContentLoadedMs": 380.7000000476837,
+        "fcp": 664,
+        "lottieRequests": [
+          {
+            "file": "/assets/about/worker1-about.json",
+            "transferSize": 312755,
+            "encodedBodySize": 312455,
+            "decodedBodySize": 312455,
+            "durationMs": 19.2
+          },
+          {
+            "file": "/assets/about/worker2-about.json",
+            "transferSize": 1244067,
+            "encodedBodySize": 1243767,
+            "decodedBodySize": 1243767,
+            "durationMs": 23
+          },
+          {
+            "file": "/assets/about/worker4-people.json",
+            "transferSize": 5753627,
+            "encodedBodySize": 5753327,
+            "decodedBodySize": 5753327,
+            "durationMs": 659.9
+          }
+        ],
+        "allResourceTransferSize": 11937885,
+        "allResourceCount": 70,
+        "jsHeapUsedBytes": 97745922
+      },
+      "afterScroll": {
+        "lcp": 664,
+        "cls": 0,
+        "longTaskMs": 1655,
+        "longTaskCount": 14,
+        "domContentLoadedMs": 380.7000000476837,
+        "fcp": 664,
+        "lottieRequests": [
+          {
+            "file": "/assets/about/worker1-about.json",
+            "transferSize": 312755,
+            "encodedBodySize": 312455,
+            "decodedBodySize": 312455,
+            "durationMs": 19.2
+          },
+          {
+            "file": "/assets/about/worker2-about.json",
+            "transferSize": 1244067,
+            "encodedBodySize": 1243767,
+            "decodedBodySize": 1243767,
+            "durationMs": 23
+          },
+          {
+            "file": "/assets/about/worker4-people.json",
+            "transferSize": 5753627,
+            "encodedBodySize": 5753327,
+            "decodedBodySize": 5753327,
+            "durationMs": 659.9
+          },
+          {
+            "file": "/assets/about/section5/art7-worker5.json",
+            "transferSize": 3405302,
+            "encodedBodySize": 3405002,
+            "decodedBodySize": 3405002,
+            "durationMs": 136.6
+          },
+          {
+            "file": "/assets/c05/icon01-final.json",
+            "transferSize": 5867471,
+            "encodedBodySize": 5867171,
+            "decodedBodySize": 5867171,
+            "durationMs": 588.6
+          },
+          {
+            "file": "/assets/c05/icon02-final.json",
+            "transferSize": 443879,
+            "encodedBodySize": 443579,
+            "decodedBodySize": 443579,
+            "durationMs": 15.5
+          },
+          {
+            "file": "/assets/c05/icon04-final.json",
+            "transferSize": 385490,
+            "encodedBodySize": 385190,
+            "decodedBodySize": 385190,
+            "durationMs": 55.3
+          }
+        ],
+        "allResourceTransferSize": 24137444,
+        "allResourceCount": 84,
+        "jsHeapUsedBytes": 231601252
+      },
+      "cdpMetrics": {
+        "Documents": 25,
+        "Nodes": 31410,
+        "LayoutDuration": 0.2018,
+        "ScriptDuration": 1.224,
+        "TaskDuration": 5.6635,
+        "JSHeapUsedSize": 214713728
+      }
+    },
+    {
+      "profile": "mobile",
+      "path": "/",
+      "mode": "local",
+      "navStatus": 200,
+      "error": null,
+      "initial": {
+        "lcp": 7856,
+        "cls": 0,
+        "longTaskMs": 480,
+        "longTaskCount": 2,
+        "domContentLoadedMs": 5651,
+        "fcp": 7856,
+        "lottieRequests": [],
+        "allResourceTransferSize": 1342772,
+        "allResourceCount": 60,
+        "jsHeapUsedBytes": 2489992
+      },
+      "afterScroll": {
+        "lcp": 7856,
+        "cls": 0,
+        "longTaskMs": 480,
+        "longTaskCount": 2,
+        "domContentLoadedMs": 5651,
+        "fcp": 7856,
+        "lottieRequests": [],
+        "allResourceTransferSize": 1342772,
+        "allResourceCount": 60,
+        "jsHeapUsedBytes": 2259710
+      },
+      "cdpMetrics": {
+        "Documents": 10,
+        "Nodes": 3962,
+        "LayoutDuration": 0.3181,
+        "ScriptDuration": 0.1401,
+        "TaskDuration": 2.9317,
+        "JSHeapUsedSize": 1790600
+      }
+    },
+    {
+      "profile": "mobile",
+      "path": "/about/",
+      "mode": "local",
+      "navStatus": 200,
+      "error": null,
+      "initial": {
+        "lcp": 6444,
+        "cls": 0,
+        "longTaskMs": 386,
+        "longTaskCount": 2,
+        "domContentLoadedMs": 4804.400000095367,
+        "fcp": 6444,
+        "lottieRequests": [],
+        "allResourceTransferSize": 1106920,
+        "allResourceCount": 49,
+        "jsHeapUsedBytes": 2147972
+      },
+      "afterScroll": {
+        "lcp": 6444,
+        "cls": 0,
+        "longTaskMs": 882,
+        "longTaskCount": 3,
+        "domContentLoadedMs": 4804.400000095367,
+        "fcp": 6444,
+        "lottieRequests": [
+          {
+            "file": "/assets/about/worker1-about.json",
+            "transferSize": 312755,
+            "encodedBodySize": 312455,
+            "decodedBodySize": 312455,
+            "durationMs": 9291.4
+          }
+        ],
+        "allResourceTransferSize": 1818323,
+        "allResourceCount": 55,
+        "jsHeapUsedBytes": 15166296
+      },
+      "cdpMetrics": {
+        "Documents": 7,
+        "Nodes": 6195,
+        "LayoutDuration": 0.2079,
+        "ScriptDuration": 0.1521,
+        "TaskDuration": 3.3993,
+        "JSHeapUsedSize": 14407756
+      }
+    }
+  ]
+}

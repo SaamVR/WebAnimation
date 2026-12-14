@@ -1,0 +1,224 @@
+{
+  "baseline": "deployed source 3825c8d5e22d5489a4dd1d32d8b86a68f7701634",
+  "candidate": "generated dist lossless WebP data URI",
+  "results": [
+    {
+      "profile": "desktop",
+      "engine": "chromium",
+      "frame": 0,
+      "pixelDifferences": 1955,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 1,
+      "differencePct": 2.172
+    },
+    {
+      "profile": "desktop",
+      "engine": "chromium",
+      "frame": 10,
+      "pixelDifferences": 1955,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 1,
+      "differencePct": 2.172
+    },
+    {
+      "profile": "desktop",
+      "engine": "chromium",
+      "frame": 30,
+      "pixelDifferences": 1978,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 1,
+      "differencePct": 2.198
+    },
+    {
+      "profile": "desktop",
+      "engine": "chromium",
+      "frame": 60,
+      "pixelDifferences": 1963,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 1,
+      "differencePct": 2.181
+    },
+    {
+      "profile": "desktop",
+      "engine": "chromium",
+      "frame": 90,
+      "pixelDifferences": 1955,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 1,
+      "differencePct": 2.172
+    },
+    {
+      "profile": "desktop",
+      "engine": "chromium",
+      "frame": 119,
+      "pixelDifferences": 1957,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 1,
+      "differencePct": 2.174
+    },
+    {
+      "profile": "mobile",
+      "engine": "chromium",
+      "frame": 0,
+      "pixelDifferences": 2509,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 1,
+      "differencePct": 2.17
+    },
+    {
+      "profile": "mobile",
+      "engine": "chromium",
+      "frame": 10,
+      "pixelDifferences": 2509,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 1,
+      "differencePct": 2.17
+    },
+    {
+      "profile": "mobile",
+      "engine": "chromium",
+      "frame": 30,
+      "pixelDifferences": 2519,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 1,
+      "differencePct": 2.179
+    },
+    {
+      "profile": "mobile",
+      "engine": "chromium",
+      "frame": 60,
+      "pixelDifferences": 2526,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 1,
+      "differencePct": 2.185
+    },
+    {
+      "profile": "mobile",
+      "engine": "chromium",
+      "frame": 90,
+      "pixelDifferences": 2493,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 1,
+      "differencePct": 2.157
+    },
+    {
+      "profile": "mobile",
+      "engine": "chromium",
+      "frame": 119,
+      "pixelDifferences": 2544,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 1,
+      "differencePct": 2.201
+    },
+    {
+      "profile": "desktop-webkit",
+      "engine": "webkit",
+      "frame": 0,
+      "pixelDifferences": 0,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "desktop-webkit",
+      "engine": "webkit",
+      "frame": 10,
+      "pixelDifferences": 0,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "desktop-webkit",
+      "engine": "webkit",
+      "frame": 30,
+      "pixelDifferences": 0,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "desktop-webkit",
+      "engine": "webkit",
+      "frame": 60,
+      "pixelDifferences": 0,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "desktop-webkit",
+      "engine": "webkit",
+      "frame": 90,
+      "pixelDifferences": 0,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "desktop-webkit",
+      "engine": "webkit",
+      "frame": 119,
+      "pixelDifferences": 0,
+      "pixelsCompared": 90000,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "mobile-webkit",
+      "engine": "webkit",
+      "frame": 0,
+      "pixelDifferences": 0,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "mobile-webkit",
+      "engine": "webkit",
+      "frame": 10,
+      "pixelDifferences": 0,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "mobile-webkit",
+      "engine": "webkit",
+      "frame": 30,
+      "pixelDifferences": 0,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "mobile-webkit",
+      "engine": "webkit",
+      "frame": 60,
+      "pixelDifferences": 0,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "mobile-webkit",
+      "engine": "webkit",
+      "frame": 90,
+      "pixelDifferences": 0,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    },
+    {
+      "profile": "mobile-webkit",
+      "engine": "webkit",
+      "frame": 119,
+      "pixelDifferences": 0,
+      "pixelsCompared": 115600,
+      "maxChannelDelta": 0,
+      "differencePct": 0
+    }
+  ],
+  "verdict": "PASS_FRAME_ALIGNED_PERCEPTUAL_EQUIVALENCE_CHROMIUM_WEBKIT_MAX_DELTA_1",
+  "error": null
+}

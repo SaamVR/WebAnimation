@@ -116,7 +116,7 @@
 .cc-about .ccab-edit-title p{max-width:46ch;margin-top:20px}
 .cc-about .ccab-edit-left .ccab-bowl-wrap{padding:0 12% var(--pad)}
 .cc-about .ccab-edit-right{display:grid;place-items:center;padding:var(--pad)}
-.cc-about .ccab-portal{position:relative;width:min(100%,460px)}
+.cc-about .ccab-portal{position:relative;width:min(100%,460px);overflow:visible}
 .cc-about .ccab-go{position:absolute;right:-2%;top:-3%;width:42%;aspect-ratio:1;background:var(--cream);display:grid;place-items:center;text-decoration:none}
 .cc-about .ccab-go .ccab-ring text{font-size:19px}
 .cc-about .ccab-go b{width:48%;aspect-ratio:1;border:1px solid var(--clay);border-radius:50%;display:grid;place-items:center;font:400 clamp(1.4rem,2.6vw,2.4rem) var(--sans);transition:.2s}
@@ -481,3 +481,96 @@ body[data-page="about"] #main{background:var(--color-cream);color:var(--text-pri
 @media(min-width:1001px) and (hover:hover) and (pointer:fine){
  .cc-about #street-story .ccab-ppp-subtitle{position:absolute;bottom:100%;left:0;width:100%;font-size:clamp(.9rem,calc(25 * var(--ppp-u)),1.3rem)}
 }
+
+/* Section 4 Art 1/2/4 only: keep original slot geometry, ring and palette. */
+.cc-about #values [data-value-motion] .ccab-value-person{display:none}
+.cc-about #values [data-value-motion] .ccab-value-final,
+.cc-about #values [data-value-motion] .ccab-value-lottie{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.cc-about #values [data-value-motion] .ccab-value-lottie{opacity:0;transition:opacity .18s ease;z-index:1}
+.cc-about #values [data-value-motion] .ccab-value-lottie[data-visible]{opacity:1}
+.cc-about #values [data-value-motion] .ccab-value-final[aria-hidden="true"]{visibility:hidden;transition:visibility 0s .18s}
+.cc-about #values [data-value-motion] .ccab-value-lottie svg{display:block;width:100%;height:100%}
+
+/* Paint the existing breathing spaces, not new layout height or dividers.
+   Top: exact existing 20px external margin. Bottom: the first 20px of
+   Artist's Edit's already reserved upper area, masking adjacent colour. */
+.cc-about>section#values,.cc-about>section#values+section.ccab-edit{position:relative}
+.cc-about>section#values::before,.cc-about>section#values+section.ccab-edit::before{content:"";position:absolute;inset-inline:0;height:20px;background:var(--color-gallery-white);pointer-events:none;z-index:2}
+.cc-about>section#values::before{top:-21px}
+.cc-about>section#values+section.ccab-edit::before{top:-1px}
+@media(prefers-reduced-motion:reduce){
+ .cc-about #values [data-value-motion] .ccab-value-lottie,
+ .cc-about #values [data-value-motion] .ccab-value-final{transition:none}
+}
+
+/* Section 5 owner annotated green outlines (11 Dec 2026). 790x400 and
+   700x700 are physical design pixels at the existing 1.25 DPR calibration,
+   NOT screenshot-pixel or arbitrary zoom dimensions. Preserve original
+   background classes, heading, description, grid, rotating link and artwork. */
+.cc-about .ccab-edit-left,.cc-about .ccab-edit-right{min-width:0}
+@media(min-width:1001px){
+ .cc-about .ccab-edit-left .ccab-bowl-wrap{
+  padding:0 7% var(--pad) 5.5%;
+ }
+ .cc-about .ccab-edit .ccab-portal{
+  transform:translateX(min(1.25vw,20px));
+ }
+}
+.cc-about .ccab-edit [data-about-art="art-06"]{
+ width:min(100%,632px);
+ aspect-ratio:79/40;
+ border-radius:0 0 50% 50% / 0 0 100% 100%;
+}
+.cc-about .ccab-edit .ccab-portal{width:min(100%,560px)}
+.cc-about .ccab-edit [data-about-art="art-07"]{
+ width:100%;
+ aspect-ratio:700/735;
+ overflow:visible;
+ border:0;
+ border-radius:0;
+ clip-path:none;
+ mask:none;
+ -webkit-mask:none;
+ background:transparent;
+}
+@media(max-width:1000px){
+ .cc-about .ccab-edit-left .ccab-bowl-wrap{
+  padding:0 var(--pad) var(--pad);
+ }
+ .cc-about .ccab-edit [data-about-art="art-06"]{margin-inline:auto}
+ .cc-about .ccab-edit .ccab-portal{transform:none}
+}
+
+/* Section 5 Art 7: native full 700x735 composition, unmasked and uniformly scaled.
+   The 700x700 authored backdrop is not a CSS circle or crop boundary. */
+.cc-about .ccab-edit .ccab-go{background:transparent}
+.cc-about .ccab-edit [data-about-art="art-07"]{isolation:isolate}
+.cc-about .ccab-edit [data-about-art="art-07"]::before,
+.cc-about .ccab-edit [data-about-art="art-07"]::after{display:none}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final,
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie{
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block;object-fit:contain;pointer-events:none;overflow:visible;
+}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final{z-index:0}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie{
+ z-index:1;opacity:0;transition:none
+}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie[data-visible]{opacity:1}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie svg{
+ display:block;width:100%;height:100%;overflow:visible
+}
+.cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final[aria-hidden="true"]{
+ visibility:hidden;transition:none
+}
+@media(prefers-reduced-motion:reduce){
+ .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-lottie,
+ .cc-about .ccab-edit [data-about-art="art-07"] .ccab-art7-final{transition:none}
+}
+
+/* Section 4 artwork swap: About now retains original monochromatic C05 art,
+   and all four original native Lottie/GSAP performances. Scope is Section 4. */
+.cc-about #values[data-c05-values="true"] .ccab-shape{height:auto;min-height:0;width:100%;display:grid;place-items:center}
+.cc-about #values[data-c05-values="true"] [data-c05-icon]{width:var(--values-composition);max-width:100%;height:auto;aspect-ratio:1;border:0;border-radius:0;overflow:visible;background:transparent!important;position:relative;display:grid;place-items:center}
+.cc-about #values[data-c05-values="true"] .c05-value-player,.cc-about #values[data-c05-values="true"] .c05-value-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cc-about #values[data-c05-values="true"] .ccab-value-list li{min-width:0}

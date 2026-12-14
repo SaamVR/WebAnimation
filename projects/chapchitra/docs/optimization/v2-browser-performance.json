@@ -1,0 +1,1997 @@
+{
+  "environment": "Local SAMAI Playwright Chromium/WebKit; independent original/candidate HTTP paths with Brotli Q6, alternated A/B startup, desktop native CPU and mobile Chromium 4x CPU throttle",
+  "caveat": "Small repeated synthetic lab; not real-user field Core Web Vitals; CPU/heap may vary between runs",
+  "summary": [
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "originalSamples": 4,
+      "candidateSamples": 4,
+      "parseMs": {
+        "originalMedian": 113.29999995231628,
+        "candidateMedian": 64.5
+      },
+      "initializeMs": {
+        "originalMedian": 154.70000004768372,
+        "candidateMedian": 128.59999990463257
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 34,
+        "candidateMedian": 49.90000009536743
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 1,
+        "candidateMedian": 0.8999998569488525
+      },
+      "actualCompressedBodyBytes": {
+        "original": 91632,
+        "candidate": 88861
+      },
+      "chromeHeapUsedBytes": {
+        "originalMedian": 58674820,
+        "candidateMedian": 36164216
+      },
+      "svgDOMNodes": {
+        "original": 498,
+        "candidate": 498
+      }
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "originalSamples": 4,
+      "candidateSamples": 4,
+      "parseMs": {
+        "originalMedian": 88.40000009536743,
+        "candidateMedian": 78.79999995231628
+      },
+      "initializeMs": {
+        "originalMedian": 63.90000009536743,
+        "candidateMedian": 73.20000004768372
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 44.799999952316284,
+        "candidateMedian": 43.10000014305115
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 0.10000014305114746,
+        "candidateMedian": 0.10000014305114746
+      },
+      "actualCompressedBodyBytes": {
+        "original": 578772,
+        "candidate": 576125
+      },
+      "chromeHeapUsedBytes": {
+        "originalMedian": 32349448,
+        "candidateMedian": 32142772
+      },
+      "svgDOMNodes": {
+        "original": 349,
+        "candidate": 349
+      }
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "originalSamples": 4,
+      "candidateSamples": 4,
+      "parseMs": {
+        "originalMedian": 51.700000047683716,
+        "candidateMedian": 53.299999952316284
+      },
+      "initializeMs": {
+        "originalMedian": 207,
+        "candidateMedian": 207.09999990463257
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 142,
+        "candidateMedian": 165.90000009536743
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 2.5,
+        "candidateMedian": 2.6000001430511475
+      },
+      "actualCompressedBodyBytes": {
+        "original": 719209,
+        "candidate": 712386
+      },
+      "chromeHeapUsedBytes": {
+        "originalMedian": 50316696,
+        "candidateMedian": 47453028
+      },
+      "svgDOMNodes": {
+        "original": 1618,
+        "candidate": 1618
+      }
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "originalSamples": 4,
+      "candidateSamples": 4,
+      "parseMs": {
+        "originalMedian": 124,
+        "candidateMedian": 76
+      },
+      "initializeMs": {
+        "originalMedian": 132,
+        "candidateMedian": 99
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 40,
+        "candidateMedian": 41
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 1,
+        "candidateMedian": 1
+      },
+      "actualCompressedBodyBytes": {
+        "original": 91632,
+        "candidate": 88861
+      },
+      "chromeHeapUsedBytes": null,
+      "svgDOMNodes": {
+        "original": 498,
+        "candidate": 498
+      }
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "originalSamples": 4,
+      "candidateSamples": 4,
+      "parseMs": {
+        "originalMedian": 92,
+        "candidateMedian": 91
+      },
+      "initializeMs": {
+        "originalMedian": 74,
+        "candidateMedian": 75
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 44,
+        "candidateMedian": 44
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 0,
+        "candidateMedian": 0
+      },
+      "actualCompressedBodyBytes": {
+        "original": 578772,
+        "candidate": 576125
+      },
+      "chromeHeapUsedBytes": null,
+      "svgDOMNodes": {
+        "original": 349,
+        "candidate": 349
+      }
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "originalSamples": 4,
+      "candidateSamples": 4,
+      "parseMs": {
+        "originalMedian": 52,
+        "candidateMedian": 50
+      },
+      "initializeMs": {
+        "originalMedian": 200,
+        "candidateMedian": 216
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 170,
+        "candidateMedian": 174
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 4,
+        "candidateMedian": 2
+      },
+      "actualCompressedBodyBytes": {
+        "original": 719209,
+        "candidate": 712386
+      },
+      "chromeHeapUsedBytes": null,
+      "svgDOMNodes": {
+        "original": 1618,
+        "candidate": 1618
+      }
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/worker4-people.json",
+      "originalSamples": 2,
+      "candidateSamples": 2,
+      "parseMs": {
+        "originalMedian": 409.7000000476837,
+        "candidateMedian": 272.2000000476837
+      },
+      "initializeMs": {
+        "originalMedian": 522.2999999523163,
+        "candidateMedian": 431.2000000476837
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 130.7999997138977,
+        "candidateMedian": 145.09999990463257
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 3.799999952316284,
+        "candidateMedian": 3
+      },
+      "actualCompressedBodyBytes": {
+        "original": 91632,
+        "candidate": 88861
+      },
+      "chromeHeapUsedBytes": {
+        "originalMedian": 58479768,
+        "candidateMedian": 36168556
+      },
+      "svgDOMNodes": {
+        "original": 498,
+        "candidate": 498
+      }
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "c05/icon01-final.json",
+      "originalSamples": 2,
+      "candidateSamples": 2,
+      "parseMs": {
+        "originalMedian": 295.2000000476837,
+        "candidateMedian": 272.09999990463257
+      },
+      "initializeMs": {
+        "originalMedian": 294.7999999523163,
+        "candidateMedian": 379.80000019073486
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 153.30000019073486,
+        "candidateMedian": 213.59999990463257
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 0.5,
+        "candidateMedian": 0.5999999046325684
+      },
+      "actualCompressedBodyBytes": {
+        "original": 578772,
+        "candidate": 576125
+      },
+      "chromeHeapUsedBytes": {
+        "originalMedian": 31880696,
+        "candidateMedian": 31926892
+      },
+      "svgDOMNodes": {
+        "original": 349,
+        "candidate": 349
+      }
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/section5/art7-worker5.json",
+      "originalSamples": 2,
+      "candidateSamples": 2,
+      "parseMs": {
+        "originalMedian": 176.79999995231628,
+        "candidateMedian": 185.79999995231628
+      },
+      "initializeMs": {
+        "originalMedian": 694.1000001430511,
+        "candidateMedian": 710.7999999523163
+      },
+      "frameWorkTotalMs": {
+        "originalMedian": 561.9000000953674,
+        "candidateMedian": 663.9999997615814
+      },
+      "frameWorkMedianMs": {
+        "originalMedian": 11.299999952316284,
+        "candidateMedian": 11.599999904632568
+      },
+      "actualCompressedBodyBytes": {
+        "original": 719209,
+        "candidate": 712386
+      },
+      "chromeHeapUsedBytes": {
+        "originalMedian": 49756648,
+        "candidateMedian": 66760960
+      },
+      "svgDOMNodes": {
+        "original": 1618,
+        "candidate": 1618
+      }
+    }
+  ],
+  "raw": [
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 112.5,
+      "initializeMs": 154.70000004768372,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 33.700000047683716,
+      "heapUsedBytesBeforeDestroy": 68000000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 17.800000190734863
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000076,
+        "ScriptDuration": 0.007352,
+        "TaskDuration": 0.382558,
+        "JSHeapUsedSize": 58518948
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 64.40000009536743,
+      "initializeMs": 127,
+      "frameWorkMedianMs": 0.7999999523162842,
+      "frameWorkTotalMs": 49,
+      "heapUsedBytesBeforeDestroy": 42100000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 11.5
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000078,
+        "ScriptDuration": 0.007594,
+        "TaskDuration": 0.29689,
+        "JSHeapUsedSize": 36164216
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 66,
+      "initializeMs": 130.30000019073486,
+      "frameWorkMedianMs": 0.8999998569488525,
+      "frameWorkTotalMs": 49.90000009536743,
+      "heapUsedBytesBeforeDestroy": 42100000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 13.700000047683716
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000074,
+        "ScriptDuration": 0.006773,
+        "TaskDuration": 0.308507,
+        "JSHeapUsedSize": 36151472
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 119.59999990463257,
+      "initializeMs": 153.30000019073486,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 33.89999985694885,
+      "heapUsedBytesBeforeDestroy": 68000000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 18.299999952316284
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000076,
+        "ScriptDuration": 0.0062,
+        "TaskDuration": 0.375919,
+        "JSHeapUsedSize": 58701732
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 2,
+      "parseMs": 113.29999995231628,
+      "initializeMs": 156.20000004768372,
+      "frameWorkMedianMs": 0.9000000953674316,
+      "frameWorkTotalMs": 34,
+      "heapUsedBytesBeforeDestroy": 68000000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 17.799999952316284
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000074,
+        "ScriptDuration": 0.00664,
+        "TaskDuration": 0.374915,
+        "JSHeapUsedSize": 58671452
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 2,
+      "parseMs": 64.5,
+      "initializeMs": 125.89999985694885,
+      "frameWorkMedianMs": 0.9000000953674316,
+      "frameWorkTotalMs": 48.39999961853027,
+      "heapUsedBytesBeforeDestroy": 42100000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 10.899999856948853
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000079,
+        "ScriptDuration": 0.006725,
+        "TaskDuration": 0.291536,
+        "JSHeapUsedSize": 36439672
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 3,
+      "parseMs": 63.60000014305115,
+      "initializeMs": 128.59999990463257,
+      "frameWorkMedianMs": 0.8999998569488525,
+      "frameWorkTotalMs": 52.10000014305115,
+      "heapUsedBytesBeforeDestroy": 42100000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 11.399999856948853
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000068,
+        "ScriptDuration": 0.006391,
+        "TaskDuration": 0.297348,
+        "JSHeapUsedSize": 36156512
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 3,
+      "parseMs": 112.59999990463257,
+      "initializeMs": 153.20000004768372,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 34.10000014305115,
+      "heapUsedBytesBeforeDestroy": 68000000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 18
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000103,
+        "ScriptDuration": 0.006135,
+        "TaskDuration": 0.370261,
+        "JSHeapUsedSize": 58674820
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 88.40000009536743,
+      "initializeMs": 63.09999990463257,
+      "frameWorkMedianMs": 0.19999980926513672,
+      "frameWorkTotalMs": 42.90000009536743,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 18.800000190734863
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000072,
+        "ScriptDuration": 0.006428,
+        "TaskDuration": 0.2475,
+        "JSHeapUsedSize": 32201948
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 67.5,
+      "initializeMs": 81.29999995231628,
+      "frameWorkMedianMs": 0.10000014305114746,
+      "frameWorkTotalMs": 42.09999990463257,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 19.699999809265137
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000075,
+        "ScriptDuration": 0.006035,
+        "TaskDuration": 0.244875,
+        "JSHeapUsedSize": 32005336
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 78.40000009536743,
+      "initializeMs": 69.59999990463257,
+      "frameWorkMedianMs": 0.10000014305114746,
+      "frameWorkTotalMs": 42.700000047683716,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 23.5
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000072,
+        "ScriptDuration": 0.00627,
+        "TaskDuration": 0.242104,
+        "JSHeapUsedSize": 32142772
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 94.90000009536743,
+      "initializeMs": 97.59999990463257,
+      "frameWorkMedianMs": 0.10000014305114746,
+      "frameWorkTotalMs": 55.299999952316284,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 22.90000009536743
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000074,
+        "ScriptDuration": 0.006316,
+        "TaskDuration": 0.299457,
+        "JSHeapUsedSize": 32050792
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 2,
+      "parseMs": 86.60000014305115,
+      "initializeMs": 60.90000009536743,
+      "frameWorkMedianMs": 0.10000014305114746,
+      "frameWorkTotalMs": 42.99999976158142,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 17.5
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000075,
+        "ScriptDuration": 0.006509,
+        "TaskDuration": 0.239545,
+        "JSHeapUsedSize": 32349448
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 2,
+      "parseMs": 78.79999995231628,
+      "initializeMs": 73.20000004768372,
+      "frameWorkMedianMs": 0.19999980926513672,
+      "frameWorkTotalMs": 44.19999980926514,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 20.399999856948853
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000076,
+        "ScriptDuration": 0.006999,
+        "TaskDuration": 0.252995,
+        "JSHeapUsedSize": 32183696
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 3,
+      "parseMs": 78.89999985694885,
+      "initializeMs": 68,
+      "frameWorkMedianMs": 0.10000014305114746,
+      "frameWorkTotalMs": 43.10000014305115,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 20.09999990463257
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000075,
+        "ScriptDuration": 0.006035,
+        "TaskDuration": 0.243144,
+        "JSHeapUsedSize": 31715360
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 3,
+      "parseMs": 87.90000009536743,
+      "initializeMs": 63.90000009536743,
+      "frameWorkMedianMs": 0.10000014305114746,
+      "frameWorkTotalMs": 44.799999952316284,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 19.5
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000073,
+        "ScriptDuration": 0.006277,
+        "TaskDuration": 0.244447,
+        "JSHeapUsedSize": 32381364
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 51.700000047683716,
+      "initializeMs": 206.90000009536743,
+      "frameWorkMedianMs": 2.3999998569488525,
+      "frameWorkTotalMs": 141.59999990463257,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 33.60000014305115
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.00008,
+        "ScriptDuration": 0.023135,
+        "TaskDuration": 0.463141,
+        "JSHeapUsedSize": 48524568
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 51.700000047683716,
+      "initializeMs": 253.70000004768372,
+      "frameWorkMedianMs": 3.700000047683716,
+      "frameWorkTotalMs": 168.10000014305115,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 20.90000009536743
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000073,
+        "ScriptDuration": 0.006317,
+        "TaskDuration": 0.528568,
+        "JSHeapUsedSize": 47142984
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 58.09999990463257,
+      "initializeMs": 204.10000014305115,
+      "frameWorkMedianMs": 2.6000001430511475,
+      "frameWorkTotalMs": 165.90000009536743,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 31.59999990463257
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000081,
+        "ScriptDuration": 0.007877,
+        "TaskDuration": 0.490894,
+        "JSHeapUsedSize": 47453028
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 61.19999980926514,
+      "initializeMs": 206.20000004768372,
+      "frameWorkMedianMs": 2.700000047683716,
+      "frameWorkTotalMs": 151.30000019073486,
+      "heapUsedBytesBeforeDestroy": 56800000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 40.90000009536743
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000191,
+        "ScriptDuration": 0.009897,
+        "TaskDuration": 0.476708,
+        "JSHeapUsedSize": 50316696
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 2,
+      "parseMs": 50.200000047683716,
+      "initializeMs": 210.20000004768372,
+      "frameWorkMedianMs": 2.299999952316284,
+      "frameWorkTotalMs": 140.29999995231628,
+      "heapUsedBytesBeforeDestroy": 56800000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 25.09999990463257
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000076,
+        "ScriptDuration": 0.006752,
+        "TaskDuration": 0.443075,
+        "JSHeapUsedSize": 50515684
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 2,
+      "parseMs": 51.39999985694885,
+      "initializeMs": 202,
+      "frameWorkMedianMs": 1.9000000953674316,
+      "frameWorkTotalMs": 138.90000009536743,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 18.299999952316284
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000107,
+        "ScriptDuration": 0.00655,
+        "TaskDuration": 0.445809,
+        "JSHeapUsedSize": 47384176
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 3,
+      "parseMs": 53.299999952316284,
+      "initializeMs": 207.09999990463257,
+      "frameWorkMedianMs": 2,
+      "frameWorkTotalMs": 139,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 23.600000143051147
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000077,
+        "ScriptDuration": 0.006253,
+        "TaskDuration": 0.456309,
+        "JSHeapUsedSize": 47608784
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 3,
+      "parseMs": 50.59999990463257,
+      "initializeMs": 207,
+      "frameWorkMedianMs": 2.5,
+      "frameWorkTotalMs": 142,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 25.5
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.00006,
+        "ScriptDuration": 0.006902,
+        "TaskDuration": 0.441623,
+        "JSHeapUsedSize": 48320836
+      },
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 124,
+      "initializeMs": 124,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 39,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 60
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 72,
+      "initializeMs": 99,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 38,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 47
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 74,
+      "initializeMs": 97,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 41,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 19
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 126,
+      "initializeMs": 134,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 40,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 28
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 2,
+      "parseMs": 119,
+      "initializeMs": 132,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 40,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 37
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 2,
+      "parseMs": 119,
+      "initializeMs": 144,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 45,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 29
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 3,
+      "parseMs": 76,
+      "initializeMs": 95,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 39,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 19
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 3,
+      "parseMs": 122,
+      "initializeMs": 124,
+      "frameWorkMedianMs": 1,
+      "frameWorkTotalMs": 39,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 36
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 103,
+      "initializeMs": 75,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 62,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 107
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 88,
+      "initializeMs": 104,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 66,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 100
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 91,
+      "initializeMs": 75,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 42,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 84
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 91,
+      "initializeMs": 74,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 41,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 101
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 2,
+      "parseMs": 92,
+      "initializeMs": 71,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 42,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 95
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 2,
+      "parseMs": 91,
+      "initializeMs": 75,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 41,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 104
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 3,
+      "parseMs": 91,
+      "initializeMs": 74,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 44,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 93
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 3,
+      "parseMs": 91,
+      "initializeMs": 70,
+      "frameWorkMedianMs": 0,
+      "frameWorkTotalMs": 44,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 100
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 53,
+      "initializeMs": 200,
+      "frameWorkMedianMs": 4,
+      "frameWorkTotalMs": 218,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 85
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 50,
+      "initializeMs": 188,
+      "frameWorkMedianMs": 2,
+      "frameWorkTotalMs": 174,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 94
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 50,
+      "initializeMs": 183,
+      "frameWorkMedianMs": 2,
+      "frameWorkTotalMs": 157,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 90
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 52,
+      "initializeMs": 265,
+      "frameWorkMedianMs": 4,
+      "frameWorkTotalMs": 170,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 87
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 2,
+      "parseMs": 49,
+      "initializeMs": 187,
+      "frameWorkMedianMs": 4,
+      "frameWorkTotalMs": 168,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 92
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 2,
+      "parseMs": 50,
+      "initializeMs": 234,
+      "frameWorkMedianMs": 2,
+      "frameWorkTotalMs": 170,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 83
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 3,
+      "parseMs": 60,
+      "initializeMs": 216,
+      "frameWorkMedianMs": 3,
+      "frameWorkTotalMs": 279,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 81
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "webkit-desktop",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 3,
+      "parseMs": 51,
+      "initializeMs": 192,
+      "frameWorkMedianMs": 4,
+      "frameWorkTotalMs": 158,
+      "heapUsedBytesBeforeDestroy": null,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 85
+      },
+      "fps": 60,
+      "duration": 5,
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 394.59999990463257,
+      "initializeMs": 522.2999999523163,
+      "frameWorkMedianMs": 3.5,
+      "frameWorkTotalMs": 130.7999997138977,
+      "heapUsedBytesBeforeDestroy": 68000000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 54.5
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000973,
+        "ScriptDuration": 0.029871,
+        "TaskDuration": 1.343806,
+        "JSHeapUsedSize": 58446300
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 237.20000004768372,
+      "initializeMs": 425.2000000476837,
+      "frameWorkMedianMs": 3,
+      "frameWorkTotalMs": 145.09999990463257,
+      "heapUsedBytesBeforeDestroy": 42100000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 33.39999985694885
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000079,
+        "ScriptDuration": 0.026826,
+        "TaskDuration": 1.030741,
+        "JSHeapUsedSize": 36166644
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/worker4-people.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 272.2000000476837,
+      "initializeMs": 431.2000000476837,
+      "frameWorkMedianMs": 3,
+      "frameWorkTotalMs": 141,
+      "heapUsedBytesBeforeDestroy": 42100000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 89161,
+        "encodedBodySize": 88861,
+        "decodedBodySize": 3735358,
+        "durationMs": 32
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000741,
+        "ScriptDuration": 0.030112,
+        "TaskDuration": 1.095876,
+        "JSHeapUsedSize": 36168556
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/worker4-people.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 409.7000000476837,
+      "initializeMs": 509.7999999523163,
+      "frameWorkMedianMs": 3.799999952316284,
+      "frameWorkTotalMs": 127.90000033378601,
+      "heapUsedBytesBeforeDestroy": 68000000,
+      "svgNodes": 498,
+      "paths": 242,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 91932,
+        "encodedBodySize": 91632,
+        "decodedBodySize": 5753327,
+        "durationMs": 59.799999952316284
+      },
+      "fps": 60,
+      "duration": 4.8,
+      "cdp": {
+        "Nodes": 540,
+        "LayoutDuration": 0.000963,
+        "ScriptDuration": 0.029904,
+        "TaskDuration": 1.352666,
+        "JSHeapUsedSize": 58479768
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 294.7000000476837,
+      "initializeMs": 224.30000019073486,
+      "frameWorkMedianMs": 0.5,
+      "frameWorkTotalMs": 151.09999990463257,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 46.40000009536743
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000714,
+        "ScriptDuration": 0.029561,
+        "TaskDuration": 0.9001,
+        "JSHeapUsedSize": 31880696
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 249.39999985694885,
+      "initializeMs": 269.39999985694885,
+      "frameWorkMedianMs": 0.5999999046325684,
+      "frameWorkTotalMs": 153.90000009536743,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 39.09999990463257
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000943,
+        "ScriptDuration": 0.029668,
+        "TaskDuration": 0.881391,
+        "JSHeapUsedSize": 31926892
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "c05/icon01-final.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 272.09999990463257,
+      "initializeMs": 379.80000019073486,
+      "frameWorkMedianMs": 0.40000009536743164,
+      "frameWorkTotalMs": 213.59999990463257,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 576425,
+        "encodedBodySize": 576125,
+        "decodedBodySize": 5737411,
+        "durationMs": 46.89999985694885
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000698,
+        "ScriptDuration": 0.030782,
+        "TaskDuration": 1.080334,
+        "JSHeapUsedSize": 31510316
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "c05/icon01-final.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 295.2000000476837,
+      "initializeMs": 294.7999999523163,
+      "frameWorkMedianMs": 0.19999980926513672,
+      "frameWorkTotalMs": 153.30000019073486,
+      "heapUsedBytesBeforeDestroy": 39600000,
+      "svgNodes": 349,
+      "paths": 154,
+      "svgWidth": "512",
+      "svgHeight": "512",
+      "transfer": {
+        "transferSize": 579072,
+        "encodedBodySize": 578772,
+        "decodedBodySize": 5867171,
+        "durationMs": 66.90000009536743
+      },
+      "fps": 30,
+      "duration": 5.033333333333333,
+      "cdp": {
+        "Nodes": 406,
+        "LayoutDuration": 0.000883,
+        "ScriptDuration": 0.025636,
+        "TaskDuration": 0.989463,
+        "JSHeapUsedSize": 31651336
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 0,
+      "parseMs": 167.40000009536743,
+      "initializeMs": 674.5999999046326,
+      "frameWorkMedianMs": 11.299999952316284,
+      "frameWorkTotalMs": 555.7000000476837,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 24.300000190734863
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.00008,
+        "ScriptDuration": 0.02626,
+        "TaskDuration": 1.564823,
+        "JSHeapUsedSize": 49756648
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 0,
+      "parseMs": 185.79999995231628,
+      "initializeMs": 710.7999999523163,
+      "frameWorkMedianMs": 9,
+      "frameWorkTotalMs": 532,
+      "heapUsedBytesBeforeDestroy": 72200000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 39.39999985694885
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000374,
+        "ScriptDuration": 0.02991,
+        "TaskDuration": 1.651616,
+        "JSHeapUsedSize": 66760960
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "flat",
+      "cycle": 1,
+      "parseMs": 181.20000004768372,
+      "initializeMs": 681.6999998092651,
+      "frameWorkMedianMs": 11.599999904632568,
+      "frameWorkTotalMs": 663.9999997615814,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 712686,
+        "encodedBodySize": 712386,
+        "decodedBodySize": 3145593,
+        "durationMs": 55
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.001066,
+        "ScriptDuration": 0.026838,
+        "TaskDuration": 1.747548,
+        "JSHeapUsedSize": 47039636
+      },
+      "errors": []
+    },
+    {
+      "profile": "chromium-mobile-4x",
+      "asset": "about/section5/art7-worker5.json",
+      "kind": "original",
+      "cycle": 1,
+      "parseMs": 176.79999995231628,
+      "initializeMs": 694.1000001430511,
+      "frameWorkMedianMs": 8.5,
+      "frameWorkTotalMs": 561.9000000953674,
+      "heapUsedBytesBeforeDestroy": 53500000,
+      "svgNodes": 1618,
+      "paths": 761,
+      "svgWidth": "700",
+      "svgHeight": "735",
+      "transfer": {
+        "transferSize": 719509,
+        "encodedBodySize": 719209,
+        "decodedBodySize": 3405002,
+        "durationMs": 25.600000143051147
+      },
+      "fps": 60,
+      "duration": 5,
+      "cdp": {
+        "Nodes": 1694,
+        "LayoutDuration": 0.000077,
+        "ScriptDuration": 0.02996,
+        "TaskDuration": 1.602362,
+        "JSHeapUsedSize": 48372224
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,1310 @@
+[
+  {
+    "engine": "chromium",
+    "file": "worktable-workers/worker2-roller.json",
+    "mode": "flat",
+    "samples": [
+      {
+        "frame": 0,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 5.05,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 10.1,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 15.15,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 20.2,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 25.25,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 30.3,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 35.35,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 40.4,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 45.45,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 50.5,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 55.55,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 60.6,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 65.65,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 70.7,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 75.75,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 80.8,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 85.85,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 90.9,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 95.95,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 101,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      }
+    ],
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "file": "about/worker2-about.json",
+    "mode": "flat",
+    "samples": [
+      {
+        "frame": 0,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 5.05,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 10.1,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 15.15,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 20.2,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 25.25,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 30.3,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 35.35,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 40.4,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 45.45,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 50.5,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 55.55,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 60.6,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 65.65,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 70.7,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 75.75,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 80.8,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 85.85,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 90.9,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 95.95,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 101,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      }
+    ],
+    "pass": true
+  },
+  {
+    "engine": "chromium",
+    "file": "about/section4/unpacking.json",
+    "mode": "flat",
+    "samples": [
+      {
+        "frame": 0,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 7.45,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 14.9,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 22.35,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 29.8,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 37.25,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 44.7,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 52.15,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 59.6,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 67.05,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 74.5,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 81.95,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 89.4,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 96.85,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 104.3,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 111.75,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 119.2,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 126.65,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 134.1,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 141.55,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 149,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      }
+    ],
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "file": "worktable-workers/worker2-roller.json",
+    "mode": "flat",
+    "samples": [
+      {
+        "frame": 0,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 5.05,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 10.1,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 15.15,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 20.2,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 25.25,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 30.3,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 35.35,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 40.4,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 45.45,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 50.5,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 55.55,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 60.6,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 65.65,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 70.7,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 75.75,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 80.8,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 85.85,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 90.9,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 95.95,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 101,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      }
+    ],
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "file": "about/worker2-about.json",
+    "mode": "flat",
+    "samples": [
+      {
+        "frame": 0,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 5.05,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 10.1,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 15.15,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 20.2,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 25.25,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 30.3,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 35.35,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 40.4,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 45.45,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 50.5,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 55.55,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 60.6,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 65.65,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 70.7,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 75.75,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 80.8,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 85.85,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 90.9,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 95.95,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 101,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      }
+    ],
+    "pass": true
+  },
+  {
+    "engine": "webkit",
+    "file": "about/section4/unpacking.json",
+    "mode": "flat",
+    "samples": [
+      {
+        "frame": 0,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 7.45,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 14.9,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 22.35,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 29.8,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 37.25,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 44.7,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 52.15,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 59.6,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 67.05,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 74.5,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 81.95,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 89.4,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 96.85,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 104.3,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 111.75,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 119.2,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 126.65,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 134.1,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 141.55,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      },
+      {
+        "frame": 149,
+        "changed": 0,
+        "max": 0,
+        "mean": 0,
+        "rmse": 0,
+        "affectedPct": 0,
+        "globalSSIM": 1,
+        "edgeMean": 0
+      }
+    ],
+    "pass": true
+  }
+]

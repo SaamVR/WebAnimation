@@ -1,0 +1,90 @@
+[
+  {
+    "file": "about/worker4-people.json",
+    "mode": "flat",
+    "removed": 2645,
+    "rounded": 0,
+    "original": 5753327,
+    "candidate": 3735358,
+    "originalBr": 91632,
+    "candidateBr": 88861,
+    "parseMedianMs": 103.34599100000003
+  },
+  {
+    "file": "about/worker4-people.json",
+    "mode": "precision2",
+    "removed": 0,
+    "rounded": 202379,
+    "original": 5753327,
+    "candidate": 5368157,
+    "originalBr": 91632,
+    "candidateBr": 86673,
+    "parseMedianMs": 173.805112
+  },
+  {
+    "file": "c05/icon01-final.json",
+    "mode": "flat",
+    "removed": 236,
+    "rounded": 0,
+    "original": 5867171,
+    "candidate": 5737411,
+    "originalBr": 578772,
+    "candidateBr": 576125,
+    "parseMedianMs": 113.28743600000007
+  },
+  {
+    "file": "c05/icon01-final.json",
+    "mode": "precision2",
+    "removed": 0,
+    "rounded": 514762,
+    "original": 5867171,
+    "candidate": 4713799,
+    "originalBr": 578772,
+    "candidateBr": 349201,
+    "parseMedianMs": 114.42932099999962
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "flat",
+    "removed": 841,
+    "rounded": 0,
+    "original": 3405002,
+    "candidate": 3145593,
+    "originalBr": 719209,
+    "candidateBr": 712386,
+    "parseMedianMs": 75.36134300000049
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "precision2",
+    "removed": 0,
+    "rounded": 194474,
+    "original": 3405002,
+    "candidate": 2850500,
+    "originalBr": 719209,
+    "candidateBr": 472860,
+    "parseMedianMs": 71.79248699999971
+  },
+  {
+    "file": "c01/icon-03-delivery-v2.json",
+    "mode": "flat",
+    "removed": 0,
+    "rounded": 0,
+    "original": 1579896,
+    "candidate": 1579192,
+    "originalBr": 1156498,
+    "candidateBr": 1156423,
+    "parseMedianMs": 7.095151999999871
+  },
+  {
+    "file": "c01/icon-03-delivery-v2.json",
+    "mode": "precision2",
+    "removed": 0,
+    "rounded": 0,
+    "original": 1579896,
+    "candidate": 1579192,
+    "originalBr": 1156498,
+    "candidateBr": 1156423,
+    "parseMedianMs": 7.034071999999469
+  }
+]

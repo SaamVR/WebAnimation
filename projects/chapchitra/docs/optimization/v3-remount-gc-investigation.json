@@ -1,0 +1,313 @@
+{
+  "description": "5 consecutive native Lottie mount/destroy cycles on SAME mobile Chromium page for Worker4/Art7 original & V2 optimized, two forced V8 GCs at each lifecycle checkpoint, actors and SVG nodes absent after each destruction",
+  "rows": [
+    {
+      "asset": "about/worker4-people.json",
+      "mode": "original",
+      "repeats": [
+        {
+          "cycle": 0,
+          "initializationMs": 501.89999985694885,
+          "mounted": {
+            "heapUsedBytes": 39473744,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 29658404,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "initializationMs": 488.09999990463257,
+          "mounted": {
+            "heapUsedBytes": 67384548,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 29717188,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "initializationMs": 569.4000000953674,
+          "mounted": {
+            "heapUsedBytes": 67403304,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 29761520,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "initializationMs": 647.3000001907349,
+          "mounted": {
+            "heapUsedBytes": 67398608,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 29761756,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "initializationMs": 447.09999990463257,
+          "mounted": {
+            "heapUsedBytes": 67415928,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 29775440,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "asset": "about/worker4-people.json",
+      "mode": "v2",
+      "repeats": [
+        {
+          "cycle": 0,
+          "initializationMs": 455.7000000476837,
+          "mounted": {
+            "heapUsedBytes": 27341496,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 17531636,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "initializationMs": 382.40000009536743,
+          "mounted": {
+            "heapUsedBytes": 43124756,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 17587980,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "initializationMs": 386,
+          "mounted": {
+            "heapUsedBytes": 43147868,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 17634852,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "initializationMs": 380.09999990463257,
+          "mounted": {
+            "heapUsedBytes": 43150180,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 17635560,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "initializationMs": 426.7999999523163,
+          "mounted": {
+            "heapUsedBytes": 43170852,
+            "registered": 1,
+            "svgNodes": 498
+          },
+          "after": {
+            "heapUsedBytes": 17649620,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "asset": "about/section5/art7-worker5.json",
+      "mode": "original",
+      "repeats": [
+        {
+          "cycle": 0,
+          "initializationMs": 757.9000000953674,
+          "mounted": {
+            "heapUsedBytes": 39666964,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10903196,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "initializationMs": 652.6000001430511,
+          "mounted": {
+            "heapUsedBytes": 48910988,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10969224,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "initializationMs": 748.3000001907349,
+          "mounted": {
+            "heapUsedBytes": 48934972,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10978152,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "initializationMs": 646.3000001907349,
+          "mounted": {
+            "heapUsedBytes": 48938912,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10980996,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "initializationMs": 694.1000001430511,
+          "mounted": {
+            "heapUsedBytes": 48947540,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10999816,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "asset": "about/section5/art7-worker5.json",
+      "mode": "v2",
+      "repeats": [
+        {
+          "cycle": 0,
+          "initializationMs": 741.2999999523163,
+          "mounted": {
+            "heapUsedBytes": 39084808,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10321888,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 1,
+          "initializationMs": 632.9000000953674,
+          "mounted": {
+            "heapUsedBytes": 47758656,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10386268,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 2,
+          "initializationMs": 629.5,
+          "mounted": {
+            "heapUsedBytes": 47765332,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10397712,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 3,
+          "initializationMs": 703.7000000476837,
+          "mounted": {
+            "heapUsedBytes": 47785960,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10400544,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        },
+        {
+          "cycle": 4,
+          "initializationMs": 646.4000000953674,
+          "mounted": {
+            "heapUsedBytes": 47778132,
+            "registered": 1,
+            "svgNodes": 1618
+          },
+          "after": {
+            "heapUsedBytes": 10418924,
+            "registered": 0,
+            "svgNodes": 0
+          }
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

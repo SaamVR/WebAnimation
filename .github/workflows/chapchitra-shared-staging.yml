@@ -74,6 +74,9 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
+      # Full motion/web SVG WebKit QA needs > Docker default 64 MiB /dev/shm.
+      # Isolated container IPC; no broader host IPC or relaxed test assertions.
+      options: --shm-size=1g
     timeout-minutes: 45
     needs: source-integrity
     steps:
@@ -85,6 +88,11 @@ jobs:
           cache-dependency-path: projects/chapchitra/package-lock.json
       - name: Trust checked-out repository inside pinned browser container
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Verify pinned browser container has adequate shared memory
+        shell: bash
+        run: |
+          df -h /dev/shm
+          test "$(df -B1 /dev/shm | awk 'NR==2 {print $2}')" -ge 1073741824
       - name: Prepare the isolated candidate
         working-directory: projects/chapchitra
         run: |
@@ -105,6 +113,21 @@ jobs:
           CC_QA_ROOT: http://127.0.0.1:4272
           CC_QA_OUT: perf-results/shared-stage-navbar-favorites
         run: node scripts/navbar-favorites-qa.mjs
+      - name: Section 5 design target and desktop/tablet/mobile visual comparison
+        if: ${{ hashFiles('projects/chapchitra/scripts/about-section5-browser-qa.mjs') != '' && github.event_name == 'pull_request' }}
+        working-directory: projects/chapchitra
+        env:
+          CC_QA_ROOT: http://127.0.0.1:4272
+          CC_QA_OUT: perf-results/shared-stage-section5
+          CC_QA_BASELINE: https://chapchitra-webanimation.onrender.com
+        run: node scripts/about-section5-browser-qa.mjs
+      - name: Section 4 native Lottie playback and responsive review
+        if: ${{ hashFiles('projects/chapchitra/scripts/about-section4-browser-qa.mjs') != '' }}
+        working-directory: projects/chapchitra
+        env:
+          CC_QA_ROOT: http://127.0.0.1:4272
+          CC_QA_OUT: perf-results/shared-stage-section4
+        run: node scripts/about-section4-browser-qa.mjs
       - name: Front/back pricing, invoice, and demo bag
         working-directory: projects/chapchitra
         env:
@@ -260,4 +283,45 @@ jobs:
           name: chapchitra-navbar-favorites-focused
           path: projects/chapchitra/perf-results/navbar-favorites-focused/
           if-no-files-found: error
+          retention-days: 14
+
+  section4-live-review:
+    name: Published Render Section 4 native playback
+    if: github.event_name == 'push' && github.ref == 'refs/heads/deploy/chapchitra-render-review'
+    runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-noble
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: projects/chapchitra/package-lock.json
+      - name: Wait for exact published revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          for n in $(seq 1 60); do
+            if curl -fsS "https://chapchitra-webanimation.onrender.com/releases/${GITHUB_SHA}/release.json" | grep -q "\"sourceSHA\": *\"${GITHUB_SHA}\""; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Exercise actual live Render replay in Chromium and WebKit
+        working-directory: projects/chapchitra
+        env:
+          CC_QA_ROOT: https://chapchitra-webanimation.onrender.com
+          CC_QA_OUT: perf-results/shared-stage-section4-live
+          CC_QA_LIVE: '1'
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/about-section4-browser-qa.mjs
+      - name: Preserve live screenshots, videos, report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: chapchitra-section4-live
+          path: projects/chapchitra/perf-results/shared-stage-section4-live/
+          if-no-files-found: warn
           retention-days: 14
