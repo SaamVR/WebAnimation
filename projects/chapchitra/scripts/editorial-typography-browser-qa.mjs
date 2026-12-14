@@ -10,13 +10,13 @@ import sharp from 'sharp';
 const root=(process.env.CC_TYPO_QA_ROOT||process.env.CC_QA_ROOT||'http://127.0.0.1:4483').replace(/\/$/,'');
 const beforeRoot=(process.env.CC_TYPO_BEFORE_ROOT||'').replace(/\/$/,'');
 const out=path.resolve(process.env.CC_TYPO_QA_OUT||'perf-results/shared-stage-typography');
-const originalSHA='91daa2957fdd94350a8f5562789fab54f5dd4031';
+const originalSHA='59fae36e9fe5982d3bb6b8d76572d90803a712d5';
 const article='/journal/fashion-trends-bangladesh-2026/';
 const routes=[
  {key:'home',url:'/',headings:[
-  {id:'categories',s:'#categories .section-title h2',case:'uppercase'},
-  {id:'collection',s:'#collection .section-title h2',case:'uppercase'},
-  {id:'featured',s:'#featured .section-title h2',case:'uppercase'},
+  {id:'categories',s:'#categories .section-title h2',case:'none',text:'Category'},
+  {id:'collection',s:'#collection .section-title h2',case:'none',text:'Our Collection'},
+  {id:'featured',s:'#featured .section-title h2',case:'uppercase',text:'Featured Prints'},
   {id:'story',s:'#story .story-top h2',case:'none'}
  ]},
  {key:'shop',url:'/shop/',headings:[
@@ -110,6 +110,7 @@ function checkHeading(s,spec,profile,route){
  guard(near(relative,-.02,.003),'Wrong tracking',{profile:profile.name,route,selector:spec.s,value:s.letterSpacing,size});
  guard(near(parseFloat(s.lineHeight)/size,1.04,.025),'Wrong editorial leading',{profile:profile.name,route,selector:spec.s,value:s.lineHeight,size});
  guard(s.textTransform===spec.case,'Wrong casing',{profile:profile.name,route,selector:spec.s,value:s.textTransform,expected:spec.case});
+ if(spec.text)guard(s.text===spec.text,'Wrong exact homepage heading copy',{profile:profile.name,route,selector:spec.s,value:s.text,expected:spec.text});
  guard(s.fontStyle==='normal','Italic source used on non-italic editorial title',{profile:profile.name,route,selector:spec.s,value:s.fontStyle});
  guard(s.width>0&&s.height>0&&!s.clippedX&&!s.clippedY,'Title missing or clipped',{profile:profile.name,route,selector:spec.s,measurement:s});
  if(route==='journal'||route==='article'){
@@ -133,7 +134,7 @@ async function compareEvidence(browser,profile,route,candidatePage){
    await writeFile(path.join(dir,p+'-after.png'),after);
    const a=await sharp(before).metadata(),b=await sharp(after).metadata(),gap=14,labels=36;
    const width=a.width+b.width+gap, height=Math.max(a.height,b.height)+labels;
-   const label=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+labels+'"><rect width="100%" height="100%" fill="#F6F7F5"/><text x="10" y="24" fill="#172419" font-family="sans-serif" font-size="15">BEFORE · Final V3 optimization</text><text x="'+(a.width+gap+10)+'" y="24" fill="#172419" font-family="sans-serif" font-size="15">AFTER · Editorial refinement</text></svg>');
+   const label=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+labels+'"><rect width="100%" height="100%" fill="#F6F7F5"/><text x="10" y="24" fill="#172419" font-family="sans-serif" font-size="15">BEFORE · Typography PR #210</text><text x="'+(a.width+gap+10)+'" y="24" fill="#172419" font-family="sans-serif" font-size="15">AFTER · Editorial refinement</text></svg>');
    await sharp({create:{width,height,channels:4,background:'#F6F7F5'}})
     .composite([{input:label,top:0,left:0},{input:before,top:labels,left:0},{input:after,top:labels,left:a.width+gap}])
     .png().toFile(path.join(dir,p+'-comparison.png'));
@@ -163,6 +164,12 @@ async function run(){
       record.headings.push({route:route.key,id:spec.id,...s});
      }
      if(route.key==='home'){
+      // Match the approved Values display *computed* size at every viewport.
+      const target=await inspect(page,'#values .section-title h2');
+      const gallery=record.headings.find(h=>h.route==='home'&&h.id==='featured');
+      guard(Math.abs(parseFloat(gallery.fontSize)-parseFloat(target.fontSize))<.02,
+       'Featured Prints font-size differs from More Than a T-Shirt',
+       {profile:profile.name,featured:gallery.fontSize,values:target.fontSize});
       for(const selector of ['.hero-cover h1','.hero-slide-copy h2','#values .section-title h2','.editorial-banner h2']){
        const s=await inspect(page,selector);
        guard(parseFloat(s.weight)!==450||selector==='#values .section-title h2',
