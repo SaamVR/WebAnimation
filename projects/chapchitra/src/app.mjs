@@ -1,6 +1,7 @@
 import {bagMarkup,renderBag,checkoutMarkup,confirmationMarkup,prefs,qtyFor,rowsFor,PREFS,ORDER,COUPON,makeOrder,readOrder,mountCheckout,mountConfirmation,hydratePreviews,armPackingPlayback,consumePackingPlayback} from './purchase-flow.mjs';
 import {saveArtwork,removeArtwork,pruneArtwork} from './purchase-artwork.mjs';
 import {aboutMarkup,mountAbout} from './about-content.mjs';
+import {mountValueAnimations} from './about-values-lottie.mjs';
 import { journalEditorial, articleEditorial } from './journal-editorial.mjs';
 import { DEMO_SIZES, DEMO_COLORS, variantKey, readVariantKey, colorLabel } from './demo-variants.mjs';
 import { mountOriginalThemeToggle } from './illustrated-theme-toggle.mjs';
@@ -592,13 +593,15 @@ async function boot(){
    '<p id="featuredHint" class="sr-only">Select side cards or swipe to change print · Sample imagery and prices are pending</p></div></section>';
  }
  function values(){
-  const items=[["01","Stories You Can Wear","Wear a story, not just a T-shirt. Art that feels personal, expressive, and unmistakably you."],["02","Rooted in Bengal","Inspired by the colours, culture, and everyday creative energy of Bengal."],["03","Anything but Ordinary","Original prints with personality, thoughtful details, and a style that refuses to blend in."],["04","Onto What You Wear","Find your favourite fit, add your own touch, and make it entirely yours."]];
-  return '<section id="values" data-c05-values="true" class="section-pad wrap" aria-labelledby="valuesTitle">'+
+  // Transfer approved About Section 4 compositions without touching their sources.
+  const titles=["Stories You Can Wear","Rooted in Bengal","Anything but Ordinary","Onto What You Wear"];
+  const copy=["Wear a story, not just a T-shirt.","Inspired by the colours, culture and everyday creative energy of Bengal.","Original prints with personality.","Find your favourite fit. Add your own touch."];
+  const art=["<div class=\"ccab-shape\"><div class=\"ccab-seal ccab-grow\">\n        <svg class=\"ccab-ring\" viewBox=\"0 0 420 420\" aria-hidden=\"true\"><defs><path id=\"ccab-c3\" d=\"M210 17a193 193 0 1 1 0 386a193 193 0 1 1 0 -386\"/></defs><text><textPath href=\"#ccab-c3\" startOffset=\"4\" textLength=\"1203\" lengthAdjust=\"spacing\">Stories you can wear · Stories you can wear ·</textPath></text></svg>\n        <div class=\"ccab-ph ccab-circle ccab-sage\" data-label=\"Icon 1&#10;Circle\" data-about-art=\"value-01\"><svg class=\"ccab-value-person\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"50\" cy=\"28\" r=\"13\"/><path d=\"M25 79V65c0-15 11-24 25-24s25 9 25 24v14z\"/></svg></div></div></div>","<div class=\"ccab-shape\"><div class=\"ccab-ph ccab-pointed-arch ccab-clay ccab-grow\" data-label=\"Icon 2&#10;Pointed arch&#10;800 × 1000\" data-about-art=\"value-02\"></div></div>","<div class=\"ccab-shape\"><div class=\"ccab-seal ccab-grow\"><svg class=\"ccab-ring ccab-reverse\" viewBox=\"0 0 420 420\" aria-hidden=\"true\"><defs><path id=\"ccab-value-ring-03\" d=\"M210 17a193 193 0 1 1 0 386a193 193 0 1 1 0 -386\"/></defs><text><textPath href=\"#ccab-value-ring-03\" startOffset=\"4\" textLength=\"1203\" lengthAdjust=\"spacing\">Anything but ordinary · Anything but ordinary ·</textPath></text></svg><div class=\"ccab-ph ccab-circle ccab-forest\" data-label=\"Icon 3&#10;Circle\" data-about-art=\"value-03\"><svg class=\"ccab-value-person\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"50\" cy=\"28\" r=\"12\"/><path d=\"M23 80V65c0-12 10-23 27-23 14 0 27 11 27 23v15z\"/><path class=\"ccab-person-detail\" d=\"M36 46l14 17 14-17\" fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></div></div></div>","<div class=\"ccab-shape\"><div class=\"ccab-ph ccab-inverted-arch ccab-grow\" data-label=\"Icon 4&#10;Inverted arch&#10;800 × 1000\" data-about-art=\"value-04\"></div></div>"];
+  return '<section id="values" data-home-rich-values="true" class="section-pad cc-home-rich-values" aria-labelledby="valuesTitle">'+
    '<div class="section-title"><div><h2 id="valuesTitle">More Than a T-Shirt</h2></div></div>'+
-   '<div class="values-grid">'+items.map(([num,title,desc])=>
-    '<article class="value-card" data-motion-slot="C05-'+num+'"><div class="value-art" role="img" data-c05-icon="'+num+'" aria-label="'+esc(title)+' animated illustration">'+
-    '<img class="c05-value-poster" src="/assets/c05/icon'+num+'-poster.svg" width="512" height="512" loading="lazy" decoding="async" alt="" aria-hidden="true">'+
-    '<div class="c05-value-player" aria-hidden="true"></div></div><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></article>').join('')+
+   '<div class="values-grid">'+titles.map((title,i)=>
+    '<article class="value-card"><div class="value-art cc-home-value-art" role="group" aria-label="'+esc(title)+' illustration">'+art[i]+'</div>'+
+    '<h3>'+esc(title)+'</h3><p>'+esc(copy[i])+'</p></article>').join('')+
    '</div></section>';
  }
  function story(){
@@ -1064,10 +1067,8 @@ async function boot(){
 
  // Hero rotation, exactly one timer. Keyboard focus and pointer hover pause.
  if(route==='home'){
-  const c05Root=$('#values[data-c05-values="true"]');
-  if(c05Root)import('/motion/c05/values.mjs')
-   .then(({mountC05Values})=>mountC05Values(c05Root))
-   .catch(error=>console.warn('C05 original artwork fallback retained:',error));
+  // Hero takes priority; illustrated JSON fetches begin only near viewport.
+  if($('#values[data-home-rich-values="true"]'))mountValueAnimations(document);
   const c01Stage=$('#benefits .c01-stage');
   const c01Initialized=c01Stage
    ? import('./motion/c01/connected-benefits.mjs')

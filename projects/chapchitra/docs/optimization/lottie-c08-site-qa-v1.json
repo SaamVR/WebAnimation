@@ -1,0 +1,92 @@
+{
+  "sourceSHA": "3825c8d5e22d5489a4dd1d32d8b86a68f7701634",
+  "outcomes": [
+    {
+      "engine": "chromium",
+      "profile": "desktop",
+      "reduced": false,
+      "lightReady": true,
+      "darkReady": true,
+      "returnedTheme": "light",
+      "nativeJSONRequestCount": 2,
+      "uniqueNativeJSONs": 2,
+      "runtimeScripts": 1,
+      "errors": [],
+      "duplicateJSON": [],
+      "variants": {
+        "light": {
+          "status": "ready",
+          "decoded": true,
+          "error": null,
+          "loadMs": 250.19999980926514
+        },
+        "dark": {
+          "status": "ready",
+          "decoded": true,
+          "error": null,
+          "loadMs": 365.59999990463257
+        }
+      },
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "profile": "desktop",
+      "reduced": false,
+      "lightReady": true,
+      "darkReady": true,
+      "returnedTheme": "light",
+      "nativeJSONRequestCount": 2,
+      "uniqueNativeJSONs": 2,
+      "runtimeScripts": 1,
+      "errors": [],
+      "duplicateJSON": [],
+      "variants": {
+        "light": {
+          "status": "ready",
+          "decoded": true,
+          "error": null,
+          "loadMs": 1368
+        },
+        "dark": {
+          "status": "ready",
+          "decoded": true,
+          "error": null,
+          "loadMs": 504
+        }
+      },
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "profile": "mobile",
+      "reduced": true,
+      "lightReady": false,
+      "darkReady": false,
+      "returnedTheme": "light",
+      "nativeJSONRequestCount": 0,
+      "uniqueNativeJSONs": 0,
+      "runtimeScripts": 0,
+      "errors": [],
+      "duplicateJSON": [],
+      "variants": {},
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "profile": "mobile",
+      "reduced": true,
+      "lightReady": false,
+      "darkReady": false,
+      "returnedTheme": "light",
+      "nativeJSONRequestCount": 0,
+      "uniqueNativeJSONs": 0,
+      "runtimeScripts": 0,
+      "errors": [],
+      "duplicateJSON": [],
+      "variants": {},
+      "pass": true
+    }
+  ],
+  "pass": true
+}

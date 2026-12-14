@@ -1,0 +1,302 @@
+{
+  "passed": true,
+  "fatal": null,
+  "comparisons": 22,
+  "source": "Actual source-preserving V3 built website and Worktable Worker2 component, native Chromium/WebKit",
+  "results": [
+    {
+      "caseName": "worktable-three-cycle-replay",
+      "engine": "chromium",
+      "pass": true,
+      "state": {
+        "ready": "true",
+        "workerState": "rest",
+        "native": true,
+        "count": 3
+      },
+      "durationsMs": [
+        10189,
+        10182
+      ],
+      "created": [
+        {
+          "id": "worker-1",
+          "frames": 120
+        },
+        {
+          "id": "worker-2",
+          "frames": 102
+        },
+        {
+          "id": "worker-3",
+          "frames": 102
+        }
+      ]
+    },
+    {
+      "caseName": "worktable-destroy",
+      "engine": "chromium",
+      "pass": true,
+      "after": {
+        "players": 0,
+        "registered": 0
+      }
+    },
+    {
+      "caseName": "worktable-reduced-motion",
+      "engine": "chromium",
+      "pass": true,
+      "state": {
+        "ready": "true",
+        "workerState": "rest",
+        "native": true,
+        "count": 3
+      },
+      "run": {
+        "seq": "0",
+        "state": "rest"
+      }
+    },
+    {
+      "caseName": "worktable-destroy",
+      "engine": "chromium",
+      "pass": true,
+      "after": {
+        "players": 0,
+        "registered": 0
+      }
+    },
+    {
+      "caseName": "worktable-error-contract",
+      "engine": "chromium",
+      "pass": true,
+      "state": {
+        "ready": "failed",
+        "workerState": "loading",
+        "native": false,
+        "count": 0
+      },
+      "errors": []
+    },
+    {
+      "caseName": "about-three-cycle-rest",
+      "engine": "chromium",
+      "pass": true,
+      "initial": {
+        "state": "playing",
+        "native": true,
+        "cycles": 0
+      },
+      "done": {
+        "cycles": 3,
+        "state": "rest"
+      }
+    },
+    {
+      "caseName": "about-reduced-motion",
+      "engine": "chromium",
+      "pass": true,
+      "initial": {
+        "state": "rest",
+        "native": true,
+        "cycles": 0
+      },
+      "now": "rest"
+    },
+    {
+      "caseName": "unpacking-two-cycle-offscreen",
+      "engine": "chromium",
+      "pass": true,
+      "result": {
+        "state": "complete",
+        "cycles": 2,
+        "native": true,
+        "fallback": true
+      },
+      "pausedCycles": "2"
+    },
+    {
+      "caseName": "unpacking-reduced-motion",
+      "engine": "chromium",
+      "pass": true,
+      "result": {
+        "state": "reduced",
+        "cycles": "0",
+        "fallbackLoaded": true,
+        "native": false
+      }
+    },
+    {
+      "caseName": "stories-webp-reduced-motion",
+      "engine": "chromium",
+      "pass": true,
+      "result": {
+        "state": "reduced",
+        "src": "http://127.0.0.1:33203/assets/about/section4/stories-final.webp",
+        "width": 512,
+        "cycles": "0"
+      },
+      "errors": []
+    },
+    {
+      "caseName": "stories-webp-error-png-fallback",
+      "engine": "chromium",
+      "pass": true,
+      "result": {
+        "state": "reduced",
+        "src": "http://127.0.0.1:33203/assets/about/section4/stories-final.png",
+        "width": 512,
+        "cycles": "0"
+      },
+      "errors": []
+    },
+    {
+      "caseName": "worktable-three-cycle-replay",
+      "engine": "webkit",
+      "pass": true,
+      "state": {
+        "ready": "true",
+        "workerState": "rest",
+        "native": true,
+        "count": 3
+      },
+      "durationsMs": [
+        10296,
+        10173
+      ],
+      "created": [
+        {
+          "id": "worker-1",
+          "frames": 120
+        },
+        {
+          "id": "worker-2",
+          "frames": 102
+        },
+        {
+          "id": "worker-3",
+          "frames": 102
+        }
+      ]
+    },
+    {
+      "caseName": "worktable-destroy",
+      "engine": "webkit",
+      "pass": true,
+      "after": {
+        "players": 0,
+        "registered": 0
+      }
+    },
+    {
+      "caseName": "worktable-reduced-motion",
+      "engine": "webkit",
+      "pass": true,
+      "state": {
+        "ready": "true",
+        "workerState": "rest",
+        "native": true,
+        "count": 3
+      },
+      "run": {
+        "seq": "0",
+        "state": "rest"
+      }
+    },
+    {
+      "caseName": "worktable-destroy",
+      "engine": "webkit",
+      "pass": true,
+      "after": {
+        "players": 0,
+        "registered": 0
+      }
+    },
+    {
+      "caseName": "worktable-error-contract",
+      "engine": "webkit",
+      "pass": true,
+      "state": {
+        "ready": "failed",
+        "workerState": "loading",
+        "native": false,
+        "count": 0
+      },
+      "errors": []
+    },
+    {
+      "caseName": "about-three-cycle-rest",
+      "engine": "webkit",
+      "pass": true,
+      "initial": {
+        "state": "playing",
+        "native": true,
+        "cycles": 0
+      },
+      "done": {
+        "cycles": 3,
+        "state": "rest"
+      }
+    },
+    {
+      "caseName": "about-reduced-motion",
+      "engine": "webkit",
+      "pass": true,
+      "initial": {
+        "state": "rest",
+        "native": true,
+        "cycles": 0
+      },
+      "now": "rest"
+    },
+    {
+      "caseName": "unpacking-two-cycle-offscreen",
+      "engine": "webkit",
+      "pass": true,
+      "result": {
+        "state": "complete",
+        "cycles": 2,
+        "native": true,
+        "fallback": true
+      },
+      "pausedCycles": "2"
+    },
+    {
+      "caseName": "unpacking-reduced-motion",
+      "engine": "webkit",
+      "pass": true,
+      "result": {
+        "state": "reduced",
+        "cycles": "0",
+        "fallbackLoaded": true,
+        "native": false
+      }
+    },
+    {
+      "caseName": "stories-webp-reduced-motion",
+      "engine": "webkit",
+      "pass": true,
+      "result": {
+        "state": "reduced",
+        "src": "http://127.0.0.1:33203/assets/about/section4/stories-final.webp",
+        "width": 512,
+        "cycles": "0"
+      },
+      "errors": []
+    },
+    {
+      "caseName": "stories-webp-error-png-fallback",
+      "engine": "webkit",
+      "pass": true,
+      "result": {
+        "state": "reduced",
+        "src": "http://127.0.0.1:33203/assets/about/section4/stories-final.png",
+        "width": 512,
+        "cycles": "0"
+      },
+      "errors": []
+    }
+  ],
+  "expectedComparisons": 22,
+  "reportCorrection": "The initial reporting threshold counted 18 cases but the suite correctly emitted 22: worktable normal/reduced scenarios also each produce an independent destroy result. All 22 recorded browser tests passed, with no failure or exception. No browser behavior or candidate changed."
+}

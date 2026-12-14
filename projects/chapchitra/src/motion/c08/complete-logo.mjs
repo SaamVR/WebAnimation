@@ -29,7 +29,7 @@ function player(){
  return enginePromise;
 }
 function validate(data){
- const patch=data.assets?.find(a=>a.e===1&&typeof a.p==='string'&&a.p.startsWith('data:image/png;base64,'));
+ const patch=data.assets?.find(a=>a.e===1&&typeof a.p==='string'&&/^data:image\/(?:png|webp);base64,/.test(a.p));
  const precomp=data.assets?.find(a=>Array.isArray(a.layers));
  if(data.w!==2400||data.h!==2400||data.fr!==60||data.ip!==0||data.op!==FRAMES||
     data.layers?.length!==2||data.assets?.length!==2||
@@ -243,7 +243,7 @@ export function mountC08Hero({heroImage,remainingDwell}){
    await abortable(new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))),signal);
    const svg=holder.querySelector('svg'),embedded=[...holder.querySelectorAll('svg image')].find(image=>!image.closest('defs'));
    const href=embedded?.getAttribute('href')||embedded?.getAttributeNS('http://www.w3.org/1999/xlink','href')||embedded?.getAttribute('xlink:href');
-   if(!svg||!embedded||!href?.startsWith('data:image/png;base64,'))
+   if(!svg||!embedded||!/^data:image\/(?:png|webp);base64,/.test(href||''))
     throw Error('C08 renderer missing embedded clothing image');
    animation.addEventListener('complete',()=>finish(rec));
    rec.readyAt=now();rec.status='ready';holder.dataset.c08Ready='true';
