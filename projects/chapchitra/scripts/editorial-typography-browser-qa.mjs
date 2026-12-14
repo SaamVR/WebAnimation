@@ -10,7 +10,7 @@ import sharp from 'sharp';
 const root=(process.env.CC_TYPO_QA_ROOT||process.env.CC_QA_ROOT||'http://127.0.0.1:4483').replace(/\/$/,'');
 const beforeRoot=(process.env.CC_TYPO_BEFORE_ROOT||'').replace(/\/$/,'');
 const out=path.resolve(process.env.CC_TYPO_QA_OUT||'perf-results/shared-stage-typography');
-const originalSHA='ce9b62883f28a63bb6b023b358b6b674148baf20';
+const originalSHA='91daa2957fdd94350a8f5562789fab54f5dd4031';
 const article='/journal/fashion-trends-bangladesh-2026/';
 const routes=[
  {key:'home',url:'/',headings:[
@@ -40,7 +40,8 @@ const profiles=[
  {name:'tablet-light',engine:'webkit',width:834,height:1112,theme:'light'},
  {name:'tablet-dark',engine:'webkit',width:834,height:1112,theme:'dark'},
  {name:'mobile-light',engine:'chromium',width:390,height:844,theme:'light'},
- {name:'mobile-dark',engine:'webkit',width:390,height:844,theme:'dark',shots:true}
+ {name:'mobile-dark',engine:'webkit',width:390,height:844,theme:'dark',shots:true},
+ {name:'narrow-mobile-webkit',engine:'webkit',width:320,height:844,theme:'light'}
 ];
 const report={candidate:root,baseline:beforeRoot||null,baselineSHA:originalSHA,profiles:[],errors:[],comparisons:[]};
 const guard=(ok,message,meta={})=>{if(!ok)throw Error(message+' '+JSON.stringify(meta))};
@@ -108,7 +109,7 @@ async function compareEvidence(browser,profile,route,candidatePage){
    await writeFile(path.join(dir,p+'-after.png'),after);
    const a=await sharp(before).metadata(),b=await sharp(after).metadata(),gap=14,labels=36;
    const width=a.width+b.width+gap, height=Math.max(a.height,b.height)+labels;
-   const label=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+labels+'"><rect width="100%" height="100%" fill="#F6F7F5"/><text x="10" y="24" fill="#172419" font-family="sans-serif" font-size="15">BEFORE · Optimization Batch 1</text><text x="'+(a.width+gap+10)+'" y="24" fill="#172419" font-family="sans-serif" font-size="15">AFTER · Editorial refinement</text></svg>');
+   const label=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+labels+'"><rect width="100%" height="100%" fill="#F6F7F5"/><text x="10" y="24" fill="#172419" font-family="sans-serif" font-size="15">BEFORE · Final V3 optimization</text><text x="'+(a.width+gap+10)+'" y="24" fill="#172419" font-family="sans-serif" font-size="15">AFTER · Editorial refinement</text></svg>');
    await sharp({create:{width,height,channels:4,background:'#F6F7F5'}})
     .composite([{input:label,top:0,left:0},{input:before,top:labels,left:0},{input:after,top:labels,left:a.width+gap}])
     .png().toFile(path.join(dir,p+'-comparison.png'));

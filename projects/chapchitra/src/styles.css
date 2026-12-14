@@ -2853,6 +2853,18 @@ h1,h2,h3,h4,h5,h6,.editorial-phrase{
   #app > .site-header .logo-word.logo-word--image{width:104px}
 }
 
+/* CHAPCHITRA V3 typography mobile ring overflow correction.
+   The unchanged 30s SVG letter rings have circular painted bounds inside
+   .ccab-seal, but WebKit/Chromium include their rotated square border boxes
+   in horizontal scroll width. Constrain those invisible corners at the seal,
+   never the page, artwork, A3/A4 editor or animation itself. Frozen-frame
+   native browser comparisons confirmed no change to painted ring pixels. */
+@media (max-width:540px){
+  body[data-page="home"] #values.cc-home-rich-values .ccab-seal{
+    overflow:clip;
+  }
+}
+
 /* CHAPCHITRA PR154: viewport-bound desktop hero only.
    The original 34px announcement + 64px Hero01 special header (65px normal)
    remain unchanged. Do NOT reset global .wrap, tablet/mobile hero dimensions,
