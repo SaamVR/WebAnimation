@@ -3087,5 +3087,15 @@ body[data-page="home"] #story .story-top h2,
 body[data-page="shop"] .shop-result-heading h2{
   text-transform:none;
 }
+/* Homepage-only owner refinement: keep original Fraunces roles/metrics.
+   Category and Our Collection render their authored mixed case; Featured
+   Prints remains uppercase and uses the exact approved Values size curve. */
+body[data-page="home"] :is(#categories,#collection) .section-title h2{
+  text-transform:none;
+}
+body[data-page="home"] #featured .section-title h2{
+  font-size:clamp(2.25rem,4.2vw,3.8rem);
+}
+
 /* Artist's Edit contains only a visually hidden semantic h1. Styling its
    type role must not introduce a visible heading above the approved desk. */

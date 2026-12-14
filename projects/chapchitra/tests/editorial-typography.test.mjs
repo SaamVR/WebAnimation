@@ -48,3 +48,17 @@ test('Journal retains mixed case, original layout and DM Sans article copy',()=>
  assert.doesNotMatch(jr,/@font-face|@import|url\(|\.je-teaser|\.je-v1-prose|\.je-categories button/);
  assert.match(journal,/\.je-article-body p:not\(\.je-kicker\)\{font:400 17px\/1\.8 var\(--font-ui\)/);
 });
+
+test('Homepage owner-refined section copy and selective casing preserve editorial role',()=>{
+ const app=readFileSync(new URL('../src/app.mjs',import.meta.url),'utf8');
+ const values=readFileSync(new URL('../src/motion/c05/values-rich-home.css',import.meta.url),'utf8');
+ assert.match(app,/titleBlock\('01 \/ SHOP BY FIT','Category',/);
+ assert.match(app,/titleBlock\('02 \/ THE COLLECTION','Our Collection',/);
+ assert.match(app,/titleBlock\('03 \/ THE GALLERY','Featured Prints',/);
+ assert.match(app,/<h2 id="valuesTitle">More Than a T-Shirt<\/h2>/);
+ assert.match(roles,/body\[data-page="home"\] :is\(#categories,#collection\) \.section-title h2\{\s*text-transform:none;/);
+ const featured=roles.match(/body\[data-page="home"\] #featured \.section-title h2\{\s*font-size:([^;]+);/);
+ const reference=values.match(/#values\.cc-home-rich-values>\.section-title h2\{[\s\S]*?font-size:([^;]+);/);
+ assert.ok(featured&&reference,'Both responsive heading size rules must exist');
+ assert.equal(featured[1],reference[1]);
+});

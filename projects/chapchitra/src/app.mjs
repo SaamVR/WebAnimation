@@ -540,7 +540,7 @@ async function boot(){
  }
  function titleBlock(label,title,desc){return '<div class="section-title"><div>'+(/^\d{2}\s*\//.test(label)?'':'<p class="eyebrow">'+label+'</p>')+'<h2>'+title+'</h2></div><p>'+desc+'</p></div>'}
  function categoriesSection(){
-  return '<section id="categories" class="section-pad wrap" aria-labelledby="categoriesTitle">'+titleBlock('01 / SHOP BY FIT','Shop by category','Wearable art in familiar silhouettes, awaiting the final product catalogue.')+
+  return '<section id="categories" class="section-pad wrap" aria-labelledby="categoriesTitle">'+titleBlock('01 / SHOP BY FIT','Category','Wearable art in familiar silhouettes, awaiting the final product catalogue.')+
   '<div class="category-grid">'+categories.map((cat,i)=>'<article class="category-card"><div class="category-image">'+shirtSilhouette(i)+'<span class="proof-tag">Sample silhouette</span></div><div class="category-copy"><h3>'+cat.title+'</h3><p>'+cat.desc+'</p><div class="filter-chips" aria-label="'+cat.title+' filters"><a href="'+linkFiltered(cat.id,'')+'">All</a><a href="'+linkFiltered(cat.id,'men')+'">Men</a><a href="'+linkFiltered(cat.id,'women')+'">Women</a></div></div></article>').join('')+'</div></section>';
  }
  function productCard(item){
