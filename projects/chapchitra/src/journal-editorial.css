@@ -231,3 +231,20 @@ html.je-boot .je-paper :is(.je-masthead h1,.je-article-mast a,.je-front .je-imag
  .je-article.je-v1 .je-mag-section{margin-bottom:42px}
  .je-article.je-v1 .je-mag-pair>.je-v1-figure,.je-article.je-v1 .je-mag-band>.je-v1-figure,.je-article.je-v1 .je-mag-wrap>.je-v1-figure{width:100%}
 }
+
+
+/* CHAPCHITRA editorial typography V1 — only editorial Journal titles.
+   Match the About Us Fraunces role, preserve newspaper proportions,
+   mixed-case story names, per-article compositions, motion and DM Sans copy. */
+body[data-page="journal"] .je-paper :is(.je-masthead h1,.je-feature h2,.je-story h3,.je-notes article h3,.je-rule-heading h2),
+body[data-page="article"] .je-paper :is(.je-article-opening h1,.je-v1-section h2,.je-story h3,.je-rule-heading h2){
+  font-family:var(--font-editorial);
+  font-style:normal;
+  font-weight:var(--cc-editorial-heading-weight,450);
+  font-variation-settings:"opsz" var(--cc-editorial-heading-opsz,144);
+  font-optical-sizing:none;
+  font-synthesis:none;
+  letter-spacing:var(--cc-editorial-heading-tracking,-.02em);
+  line-height:var(--cc-editorial-heading-leading,1.04);
+  text-transform:none;
+}

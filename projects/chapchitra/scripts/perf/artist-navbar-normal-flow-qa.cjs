@@ -281,6 +281,30 @@ async function run(browser,engine,width,height){
   }
  }
 
+ // Website typography V1: source-pinned before/after visual review for only
+ // this candidate PR; post-merge reuse the same computed role gate on live
+ // Render, after the exact SHA marker verification above. No new host.
+ {
+  const typographyCandidate=process.env.GITHUB_HEAD_REF==='feature/chapchitra-editorial-typography-20261213';
+  const typographyStaging=process.env.GITHUB_REF==='refs/heads/deploy/chapchitra-render-review';
+  if(typographyCandidate||typographyStaging){
+   const {spawnSync}=require('node:child_process');
+   const qa=path.resolve(__dirname,'../editorial-typography-browser-qa.mjs');
+   const result=spawnSync(process.execPath,[qa],{
+    cwd:path.resolve(__dirname,'../..'),
+    env:{...process.env,
+     CC_TYPO_QA_ROOT:typographyStaging?'https://chapchitra-webanimation.onrender.com':origin,
+     CC_TYPO_BEFORE_ROOT:typographyCandidate?'https://chapchitra-webanimation.onrender.com':'',
+     CC_TYPO_QA_OUT:path.resolve('perf-results/shared-stage-typography')},
+    encoding:'utf8',stdio:'inherit',timeout:14*60*1000
+   });
+   if(result.error||result.status!==0){
+    console.error('CHAPCHITRA editorial typography browser QA failed',result.error?.message||result.status);
+    process.exitCode=2;
+   }
+  }
+ }
+
  // C09 Illustrator toggle: strict native browser test in PR149; on the
  // STAGING PUSH the same test must use the PUBLIC Render URL, not localhost.
  // Wait until the live release marker proves Render deployed this exact SHA.
