@@ -1,0 +1,526 @@
+{
+  "evidence": "Real CHAPCHITRA homepage C01 mounted animation with browser route intercept, static poster must remain until all 4 actors ready",
+  "allPassed": false,
+  "results": [
+    {
+      "engine": "chromium",
+      "name": "original",
+      "external": false,
+      "delay": 0,
+      "pass": true,
+      "early": {
+        "mode": "animated",
+        "ready": "true",
+        "posters": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "data:image/webp;base64,UklGRhhyEQBXRUJQVlA4TAxyEQA",
+          "data:image/webp;base64,UklGRhhyEQBXRUJQVlA4TAxyEQA"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 0,
+      "imageFulfilled": 0,
+      "interceptedJSON": 0,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "name": "external-fast",
+      "external": true,
+      "delay": 0,
+      "pass": true,
+      "early": {
+        "mode": "animated",
+        "ready": "true",
+        "posters": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "/assets/c01/delivery-truck-logo.webp",
+          "/assets/c01/delivery-truck-logo.webp"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 1,
+      "imageFulfilled": 1,
+      "interceptedJSON": 1,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "name": "external-800ms",
+      "external": true,
+      "delay": 800,
+      "pass": false,
+      "early": {
+        "mode": "animated",
+        "ready": "true",
+        "posters": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "/assets/c01/delivery-truck-logo.webp",
+          "/assets/c01/delivery-truck-logo.webp"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 1,
+      "imageFulfilled": 0,
+      "interceptedJSON": 1,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "name": "external-2500ms",
+      "external": true,
+      "delay": 2500,
+      "pass": false,
+      "early": {
+        "mode": "poster",
+        "ready": null,
+        "posters": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "/assets/c01/delivery-truck-logo.webp",
+          "/assets/c01/delivery-truck-logo.webp"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 1,
+      "imageFulfilled": 0,
+      "interceptedJSON": 1,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "name": "original",
+      "external": false,
+      "delay": 0,
+      "pass": true,
+      "early": {
+        "mode": "animated",
+        "ready": "true",
+        "posters": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "data:image/webp;base64,UklGRhhyEQBXRUJQVlA4TAxyEQA",
+          "data:image/webp;base64,UklGRhhyEQBXRUJQVlA4TAxyEQA"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 0,
+      "imageFulfilled": 0,
+      "interceptedJSON": 0,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "name": "external-fast",
+      "external": true,
+      "delay": 0,
+      "pass": true,
+      "early": {
+        "mode": null,
+        "ready": null,
+        "posters": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "/assets/c01/delivery-truck-logo.webp",
+          "/assets/c01/delivery-truck-logo.webp"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 1,
+      "imageFulfilled": 1,
+      "interceptedJSON": 1,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "name": "external-800ms",
+      "external": true,
+      "delay": 800,
+      "pass": false,
+      "early": {
+        "mode": "animated",
+        "ready": "true",
+        "posters": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "/assets/c01/delivery-truck-logo.webp",
+          "/assets/c01/delivery-truck-logo.webp"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 1,
+      "imageFulfilled": 0,
+      "interceptedJSON": 1,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "name": "external-2500ms",
+      "external": true,
+      "delay": 2500,
+      "pass": false,
+      "early": {
+        "mode": "animated",
+        "ready": "true",
+        "posters": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ]
+      },
+      "ready": {
+        "mode": "animated",
+        "ready": "true",
+        "posterVisibility": [
+          "hidden",
+          "hidden",
+          "hidden",
+          "hidden"
+        ],
+        "canvases": [
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 907,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 26,
+            "images": 0
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 43,
+            "images": 2
+          },
+          {
+            "svg": 1,
+            "visible": "visible",
+            "paths": 44,
+            "images": 0
+          }
+        ],
+        "imageHref": [
+          "/assets/c01/delivery-truck-logo.webp",
+          "/assets/c01/delivery-truck-logo.webp"
+        ]
+      },
+      "replay": {
+        "mode": "animated",
+        "posterHidden": true
+      },
+      "imageRequested": 1,
+      "imageFulfilled": 0,
+      "interceptedJSON": 1,
+      "errors": []
+    }
+  ]
+}

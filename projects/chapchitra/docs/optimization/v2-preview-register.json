@@ -1,0 +1,56 @@
+[
+  {
+    "asset": "worker4-people",
+    "frame": 0,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/worker4-people-frame-0.png"
+  },
+  {
+    "asset": "worker4-people",
+    "frame": 143,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/worker4-people-frame-143.png"
+  },
+  {
+    "asset": "worker4-people",
+    "frame": 287,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/worker4-people-frame-287.png"
+  },
+  {
+    "asset": "monochrome-book",
+    "frame": 0,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/monochrome-book-frame-0.png"
+  },
+  {
+    "asset": "monochrome-book",
+    "frame": 75,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/monochrome-book-frame-75.png"
+  },
+  {
+    "asset": "monochrome-book",
+    "frame": 150,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/monochrome-book-frame-150.png"
+  },
+  {
+    "asset": "art7-worker5-v21",
+    "frame": 0,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/art7-worker5-v21-frame-0.png"
+  },
+  {
+    "asset": "art7-worker5-v21",
+    "frame": 149,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/art7-worker5-v21-frame-149.png"
+  },
+  {
+    "asset": "art7-worker5-v21",
+    "frame": 299,
+    "pixelsEqual": true,
+    "path": "docs/optimization/evidence/v2/art7-worker5-v21-frame-299.png"
+  }
+]

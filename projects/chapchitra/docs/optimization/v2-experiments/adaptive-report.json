@@ -1,0 +1,306 @@
+[
+  {
+    "file": "about/worker4-people.json",
+    "mode": "adaptive001",
+    "changes": 163365,
+    "maxCoordinateError": 0.0009999999999976694,
+    "raw": 5753327,
+    "candidate": 5559524,
+    "originalBr": 91632,
+    "candidateBr": 89113,
+    "parseMedianMs": {
+      "original": 276.77937799999995,
+      "candidate": 212.79376700000012
+    },
+    "sourceSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+    "candidateSha": "4ac117637f408e2c6695fa0e30cb29462b6295c4c1d8ca87be24ba90afd62825",
+    "fps": 60,
+    "duration": 4.8
+  },
+  {
+    "file": "about/worker4-people.json",
+    "mode": "adaptive0001",
+    "changes": 10056,
+    "maxCoordinateError": 0.00009999999999976694,
+    "raw": 5753327,
+    "candidate": 5742789,
+    "originalBr": 91632,
+    "candidateBr": 91644,
+    "parseMedianMs": {
+      "original": 191.3981100000001,
+      "candidate": 184.34535799999958
+    },
+    "sourceSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+    "candidateSha": "a172e83290ee282f2e4e9f812f582b3544fa32a2d10f497baa27a41070f5c295",
+    "fps": 60,
+    "duration": 4.8
+  },
+  {
+    "file": "about/worker4-people.json",
+    "mode": "flat-adaptive001",
+    "changes": 163365,
+    "maxCoordinateError": 0.0009999999999976694,
+    "raw": 5753327,
+    "candidate": 3541555,
+    "originalBr": 91632,
+    "candidateBr": 86554,
+    "parseMedianMs": {
+      "original": 181.6120659999997,
+      "candidate": 103.70479100000011
+    },
+    "sourceSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+    "candidateSha": "c63d0b43ecef3abc9e7cce04a65873798884fa30a95686df3e8a7ffdcdf4bac8",
+    "fps": 60,
+    "duration": 4.8
+  },
+  {
+    "file": "about/worker4-people.json",
+    "mode": "flat-adaptive0001",
+    "changes": 10056,
+    "maxCoordinateError": 0.00009999999999976694,
+    "raw": 5753327,
+    "candidate": 3724820,
+    "originalBr": 91632,
+    "candidateBr": 88786,
+    "parseMedianMs": {
+      "original": 188.69221800000014,
+      "candidate": 101.85542300000088
+    },
+    "sourceSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+    "candidateSha": "d83af6582984dfde2e3d8462fb54bc8c4dd537c6858702bf8b271f49edd77f11",
+    "fps": 60,
+    "duration": 4.8
+  },
+  {
+    "file": "about/worker4-people.json",
+    "mode": "geometry",
+    "removedCorrespondingVertices": 0,
+    "groups": 0,
+    "raw": 5753327,
+    "candidate": 5753327,
+    "originalBr": 91632,
+    "candidateBr": 91632,
+    "parseMedianMs": {
+      "original": 182.72383000000082,
+      "candidate": 191.26794900000095
+    },
+    "sourceSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+    "candidateSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+    "fps": 60,
+    "duration": 4.8
+  },
+  {
+    "file": "about/worker4-people.json",
+    "mode": "fps30",
+    "method": "time-coordinate rescale including fractional keys; no sampling reduction",
+    "raw": 5753327,
+    "candidate": 5757243,
+    "originalBr": 91632,
+    "candidateBr": 92986,
+    "parseMedianMs": {
+      "original": 186.4532880000006,
+      "candidate": 188.48285699999906
+    },
+    "sourceSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+    "candidateSha": "f3779dacca6c4934d9ea7a7bb2e12eceb39bb22b2200b7394084e49a28f6ad87",
+    "fps": 30,
+    "duration": 4.8
+  },
+  {
+    "file": "c05/icon01-final.json",
+    "mode": "adaptive001",
+    "changes": 471377,
+    "maxCoordinateError": 0.001,
+    "raw": 5867171,
+    "candidate": 5189697,
+    "originalBr": 578772,
+    "candidateBr": 448600,
+    "parseMedianMs": {
+      "original": 142.60388799999782,
+      "candidate": 127.98630200000116
+    },
+    "sourceSha": "221856b3a58bfd493622b40d2149d0c43fb76a85f73e3704f30695f9aee57838",
+    "candidateSha": "fb08ac904d5b86f435ac2ece4b7b8e4f89a52ee9a2e3e649c049c70a99cd7372",
+    "fps": 30,
+    "duration": 5.033333333333333
+  },
+  {
+    "file": "c05/icon01-final.json",
+    "mode": "adaptive0001",
+    "changes": 64182,
+    "maxCoordinateError": 0.0001,
+    "raw": 5867171,
+    "candidate": 5702243,
+    "originalBr": 578772,
+    "candidateBr": 569361,
+    "parseMedianMs": {
+      "original": 133.3146059999999,
+      "candidate": 127.68233999999939
+    },
+    "sourceSha": "221856b3a58bfd493622b40d2149d0c43fb76a85f73e3704f30695f9aee57838",
+    "candidateSha": "bb1671ea55a22554e091624aef7eed5218398447df6ee5cf355d1115a912edb3",
+    "fps": 30,
+    "duration": 5.033333333333333
+  },
+  {
+    "file": "c05/icon01-final.json",
+    "mode": "flat-adaptive001",
+    "changes": 470433,
+    "maxCoordinateError": 0.001,
+    "raw": 5867171,
+    "candidate": 5152799,
+    "originalBr": 578772,
+    "candidateBr": 447830,
+    "parseMedianMs": {
+      "original": 128.0214620000006,
+      "candidate": 165.96511399999872
+    },
+    "sourceSha": "221856b3a58bfd493622b40d2149d0c43fb76a85f73e3704f30695f9aee57838",
+    "candidateSha": "30c29ce31c092b1cd0f73c41141c0ec6c3d6de9590145829f30decf7491ba439",
+    "fps": 30,
+    "duration": 5.033333333333333
+  },
+  {
+    "file": "c05/icon01-final.json",
+    "mode": "flat-adaptive0001",
+    "changes": 64182,
+    "maxCoordinateError": 0.0001,
+    "raw": 5867171,
+    "candidate": 5664047,
+    "originalBr": 578772,
+    "candidateBr": 568387,
+    "parseMedianMs": {
+      "original": 186.68876900000032,
+      "candidate": 168.40392599999905
+    },
+    "sourceSha": "221856b3a58bfd493622b40d2149d0c43fb76a85f73e3704f30695f9aee57838",
+    "candidateSha": "2c4955704d23a649d554ac0e98ac19901569e1609286d7d701f4a2ad08273b2f",
+    "fps": 30,
+    "duration": 5.033333333333333
+  },
+  {
+    "file": "c05/icon01-final.json",
+    "mode": "geometry",
+    "removedCorrespondingVertices": 0,
+    "groups": 0,
+    "raw": 5867171,
+    "candidate": 5775607,
+    "originalBr": 578772,
+    "candidateBr": 576212,
+    "parseMedianMs": {
+      "original": 149.4110789999977,
+      "candidate": 157.72211699999752
+    },
+    "sourceSha": "221856b3a58bfd493622b40d2149d0c43fb76a85f73e3704f30695f9aee57838",
+    "candidateSha": "298b24ac4951662a8551292822b46f3b987eba7fa1a88ce18bb13c08f0713bd6",
+    "fps": 30,
+    "duration": 5.033333333333333
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "adaptive001",
+    "changes": 107741,
+    "maxCoordinateError": 0.001,
+    "raw": 3405002,
+    "candidate": 3040513,
+    "originalBr": 719209,
+    "candidateBr": 581499,
+    "parseMedianMs": {
+      "original": 92.34414000000106,
+      "candidate": 93.55726499999582
+    },
+    "sourceSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+    "candidateSha": "b5ddab7f2c14ac1df8019c4d1284d6a23e7cd954d79d4e90e058d5109fa0e788",
+    "fps": 60,
+    "duration": 5
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "adaptive0001",
+    "changes": 29995,
+    "maxCoordinateError": 0.0001,
+    "raw": 3405002,
+    "candidate": 3156189,
+    "originalBr": 719209,
+    "candidateBr": 621683,
+    "parseMedianMs": {
+      "original": 90.30053100000077,
+      "candidate": 100.7810180000015
+    },
+    "sourceSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+    "candidateSha": "824f209c27784b486305984854e11359c391b8721b1afbcd82059f6f0230438b",
+    "fps": 60,
+    "duration": 5
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "flat-adaptive001",
+    "changes": 105601,
+    "maxCoordinateError": 0.001,
+    "raw": 3405002,
+    "candidate": 2831907,
+    "originalBr": 719209,
+    "candidateBr": 578549,
+    "parseMedianMs": {
+      "original": 88.86920400000236,
+      "candidate": 85.04410700000153
+    },
+    "sourceSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+    "candidateSha": "585f8dff417fbffb42cbaa29b31373632287c470590bea4d28294e9e90a5a8c0",
+    "fps": 60,
+    "duration": 5
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "flat-adaptive0001",
+    "changes": 29797,
+    "maxCoordinateError": 0.0001,
+    "raw": 3405002,
+    "candidate": 2945287,
+    "originalBr": 719209,
+    "candidateBr": 618628,
+    "parseMedianMs": {
+      "original": 115.24336399999447,
+      "candidate": 101.51150100000086
+    },
+    "sourceSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+    "candidateSha": "fe19791d4d67415a78e187dc6a52e6746c8fe9e421721484120405354d824166",
+    "fps": 60,
+    "duration": 5
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "geometry",
+    "removedCorrespondingVertices": 0,
+    "groups": 0,
+    "raw": 3405002,
+    "candidate": 3356693,
+    "originalBr": 719209,
+    "candidateBr": 715378,
+    "parseMedianMs": {
+      "original": 81.58249100000103,
+      "candidate": 108.45485300000291
+    },
+    "sourceSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+    "candidateSha": "744563111fb16e05b19f27af1686042be66ef0ff5ce2e42eaca8a66d1b355618",
+    "fps": 60,
+    "duration": 5
+  },
+  {
+    "file": "about/section5/art7-worker5.json",
+    "mode": "fps30",
+    "method": "time-coordinate rescale including fractional keys; no sampling reduction",
+    "raw": 3405002,
+    "candidate": 3357751,
+    "originalBr": 719209,
+    "candidateBr": 714892,
+    "parseMedianMs": {
+      "original": 92.8757820000028,
+      "candidate": 96.37639800000034
+    },
+    "sourceSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+    "candidateSha": "1aab3e6c525d6c4c3b25c66dcac9aed164394e2a20ab16d720b33483555c533b",
+    "fps": 30,
+    "duration": 5
+  }
+]

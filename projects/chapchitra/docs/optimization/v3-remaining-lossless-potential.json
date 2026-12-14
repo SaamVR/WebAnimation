@@ -1,0 +1,82 @@
+{
+  "method": "READ ONLY post-V3 built JSON scan; hypothetical additional constant spans, NOT accepted or production-modified; requires pixel-exact and replay QA if ever pursued",
+  "total": {
+    "eligible": 9,
+    "totalPossibleRawSaved": 160959,
+    "totalPossibleBrotliSaved": 5181
+  },
+  "candidates": [
+    {
+      "file": "c05/icon02-final.json",
+      "sourceRaw": 443579,
+      "possibleRawSaved": 53937,
+      "possibleBrotliSaved": 1035,
+      "redundantConstantKeyframes": 433,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "about/section4/bengal.json",
+      "sourceRaw": 1221445,
+      "possibleRawSaved": 40769,
+      "possibleBrotliSaved": 1947,
+      "redundantConstantKeyframes": 119,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "worktable-workers/worker3-cloth-v2.json",
+      "sourceRaw": 275487,
+      "possibleRawSaved": 29848,
+      "possibleBrotliSaved": 1180,
+      "redundantConstantKeyframes": 238,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "c07/chapchitra-c07.json",
+      "sourceRaw": 345157,
+      "possibleRawSaved": 16109,
+      "possibleBrotliSaved": 273,
+      "redundantConstantKeyframes": 38,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "c05/icon04-final.json",
+      "sourceRaw": 385190,
+      "possibleRawSaved": 5963,
+      "possibleBrotliSaved": 172,
+      "redundantConstantKeyframes": 71,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "worktable-workers/Worker1_Brush_Presentation_VECTOR.json",
+      "sourceRaw": 316989,
+      "possibleRawSaved": 5862,
+      "possibleBrotliSaved": 458,
+      "redundantConstantKeyframes": 5,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "c08-final/CHAPCHITRA_C08_INVERTED_WORDMARK_REPRINT.json",
+      "sourceRaw": 555010,
+      "possibleRawSaved": 4067,
+      "possibleBrotliSaved": 40,
+      "redundantConstantKeyframes": 3,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "c08-final/CHAPCHITRA_C08_WORDMARK_REPRINT_NEG90_WITH_CLOTHING_PATCH.json",
+      "sourceRaw": 533025,
+      "possibleRawSaved": 4051,
+      "possibleBrotliSaved": 68,
+      "redundantConstantKeyframes": 3,
+      "status": "UNCHANGED"
+    },
+    {
+      "file": "about/worker1-about.json",
+      "sourceRaw": 312455,
+      "possibleRawSaved": 353,
+      "possibleBrotliSaved": 8,
+      "redundantConstantKeyframes": 5,
+      "status": "UNCHANGED"
+    }
+  ]
+}
