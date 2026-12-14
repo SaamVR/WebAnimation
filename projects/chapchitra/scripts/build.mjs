@@ -105,6 +105,8 @@ console.log('CHAPCHITRA typography: only two critical Latin preloads on',fontPre
 // C05: materialize only the exact, checksum-verified owner-final art (V7/V1/GSAP/V3).
 const {materializeC05Assets}=await import('./materialize-c05-assets.mjs');
 await materializeC05Assets({src,output});
+const {applyLosslessV2}=await import('./lottie-v2-lossless-build.mjs');
+await applyLosslessV2({root});
 // C02: preserve the owner's Illustrator roller master byte-for-byte.
 // The derived playback copy changes ONLY the second group's name.
 const rollerBytes=await readFile(resolve(src,'assets/c02/roller-original.svg'));

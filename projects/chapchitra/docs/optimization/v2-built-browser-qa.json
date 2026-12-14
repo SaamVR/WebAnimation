@@ -1,0 +1,222 @@
+{
+  "passed": true,
+  "failed": null,
+  "results": [
+    {
+      "engine": "chromium",
+      "asset": "about/worker4-people.json",
+      "passed": true,
+      "framesSampled": [
+        0,
+        1,
+        0.5,
+        3.25,
+        36,
+        144,
+        216,
+        287
+      ],
+      "playbackCycles": 2,
+      "playback": [
+        {
+          "cycle": 0,
+          "finishedFrames": [
+            287,
+            287
+          ],
+          "elapsedMs": 4819.5
+        },
+        {
+          "cycle": 1,
+          "finishedFrames": [
+            287,
+            287
+          ],
+          "elapsedMs": 4812.899999856949
+        }
+      ],
+      "originalSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+      "candidateSha": "5d31ddcbf38f4053d27d062156e0b45ebc9a5af32b1732f5d882700fd7fd8d0e"
+    },
+    {
+      "engine": "chromium",
+      "asset": "c05/icon01-final.json",
+      "passed": true,
+      "framesSampled": [
+        0,
+        1,
+        0.5,
+        3.25,
+        18.875,
+        75.5,
+        113.25,
+        150
+      ],
+      "playbackCycles": 2,
+      "playback": [
+        {
+          "cycle": 0,
+          "finishedFrames": [
+            150,
+            150
+          ],
+          "elapsedMs": 5031.400000095367
+        },
+        {
+          "cycle": 1,
+          "finishedFrames": [
+            150,
+            150
+          ],
+          "elapsedMs": 5032.899999856949
+        }
+      ],
+      "originalSha": "221856b3a58bfd493622b40d2149d0c43fb76a85f73e3704f30695f9aee57838",
+      "candidateSha": "2e439628de9a578e74da61550959296aedb4abe58a6e3c8cdffc1c609dbc9fec"
+    },
+    {
+      "engine": "chromium",
+      "asset": "about/section5/art7-worker5.json",
+      "passed": true,
+      "framesSampled": [
+        0,
+        1,
+        0.5,
+        3.25,
+        37.5,
+        150,
+        225,
+        299
+      ],
+      "playbackCycles": 2,
+      "playback": [
+        {
+          "cycle": 0,
+          "finishedFrames": [
+            299,
+            299
+          ],
+          "elapsedMs": 5012.400000095367
+        },
+        {
+          "cycle": 1,
+          "finishedFrames": [
+            299,
+            299
+          ],
+          "elapsedMs": 5016.400000095367
+        }
+      ],
+      "originalSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+      "candidateSha": "4da99c0acc619f252bfcce7b16603269320949e654b6d6d1cd8e7ee61a3ec66c"
+    },
+    {
+      "engine": "webkit",
+      "asset": "about/worker4-people.json",
+      "passed": true,
+      "framesSampled": [
+        0,
+        1,
+        0.5,
+        3.25,
+        36,
+        144,
+        216,
+        287
+      ],
+      "playbackCycles": 2,
+      "playback": [
+        {
+          "cycle": 0,
+          "finishedFrames": [
+            287,
+            287
+          ],
+          "elapsedMs": 4799
+        },
+        {
+          "cycle": 1,
+          "finishedFrames": [
+            287,
+            287
+          ],
+          "elapsedMs": 4809
+        }
+      ],
+      "originalSha": "27245746e7bac45b8c130cbe78b7fa148b8a610cc85d8c8af9b5cbe2bfdc1e2f",
+      "candidateSha": "5d31ddcbf38f4053d27d062156e0b45ebc9a5af32b1732f5d882700fd7fd8d0e"
+    },
+    {
+      "engine": "webkit",
+      "asset": "c05/icon01-final.json",
+      "passed": true,
+      "framesSampled": [
+        0,
+        1,
+        0.5,
+        3.25,
+        18.875,
+        75.5,
+        113.25,
+        150
+      ],
+      "playbackCycles": 2,
+      "playback": [
+        {
+          "cycle": 0,
+          "finishedFrames": [
+            150,
+            150
+          ],
+          "elapsedMs": 5024
+        },
+        {
+          "cycle": 1,
+          "finishedFrames": [
+            150,
+            150
+          ],
+          "elapsedMs": 5090
+        }
+      ],
+      "originalSha": "221856b3a58bfd493622b40d2149d0c43fb76a85f73e3704f30695f9aee57838",
+      "candidateSha": "2e439628de9a578e74da61550959296aedb4abe58a6e3c8cdffc1c609dbc9fec"
+    },
+    {
+      "engine": "webkit",
+      "asset": "about/section5/art7-worker5.json",
+      "passed": true,
+      "framesSampled": [
+        0,
+        1,
+        0.5,
+        3.25,
+        37.5,
+        150,
+        225,
+        299
+      ],
+      "playbackCycles": 2,
+      "playback": [
+        {
+          "cycle": 0,
+          "finishedFrames": [
+            299,
+            299
+          ],
+          "elapsedMs": 5005
+        },
+        {
+          "cycle": 1,
+          "finishedFrames": [
+            299,
+            299
+          ],
+          "elapsedMs": 5027
+        }
+      ],
+      "originalSha": "5eece06927efcd98486e83903a620fd14e6d00aac667ee854aec702c38c7aa91",
+      "candidateSha": "4da99c0acc619f252bfcce7b16603269320949e654b6d6d1cd8e7ee61a3ec66c"
+    }
+  ]
+}
