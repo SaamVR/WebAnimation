@@ -27,9 +27,9 @@ test('Only the dark homepage Edit promo receives Mushroom Grey and legible ink',
   assert.doesNotMatch(section,/#banners > \.tie-banner|#featured|#story|#categories|#collection/);
 });
 test('Walnut editor hint and estimate preserve cream pricing, no changes to controls',()=>{
-  assert.match(section,/\.cc-worktable-hint,\s*:root\[data-theme="dark"\] body\[data-page="artists-edit"\] \.cc-worktable-price\{\s*background:var\(--color-walnut\)/);
+  assert.match(section,/\.cc-worktable-palette > \.cc-worktable-artwork-zone,\s*:root\[data-theme="dark"\] body\[data-page="artists-edit"\] \.cc-worktable-hint,\s*:root\[data-theme="dark"\] body\[data-page="artists-edit"\] \.cc-worktable-price\{\s*background:var\(--color-walnut\)/);
   assert.match(section,/\.cc-worktable-price \.cc-worktable-price-total\{\s*color:var\(--color-cream\)/);
-  assert.doesNotMatch(section,/#worktablePrice|\.cc-worktable-stage|\.cc-worktable-garment|\.cc-worktable-rail|\.cc-worktable-upload/);
+  assert.doesNotMatch(section,/#worktablePrice|\.cc-worktable-stage|\.cc-worktable-garment|\.cc-worktable-rail|\.cc-worktable-upload|\.cc-mobile-popup-artwork-controls/);
 });
 test('Four homepage-only icon backing colors become Terracotta, illustrations unmodified',()=>{
   assert.match(section,/#values\.cc-home-rich-values \[data-about-art\]\{\s*--c:var\(--color-terracotta\);\s*background-color:var\(--color-terracotta\)/);

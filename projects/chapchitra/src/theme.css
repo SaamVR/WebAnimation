@@ -702,8 +702,9 @@
   color:var(--color-graphite);
 }
 
-/* Walnut replaces Deep Forest only on the indicated editor strip and
+/* Walnut replaces Deep Forest only on the indicated editor artwork panel, strip and
    price/estimate surface. Inherited Cream/Beige text stays legible. */
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-palette > .cc-worktable-artwork-zone,
 :root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-hint,
 :root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-price{
   background:var(--color-walnut);
