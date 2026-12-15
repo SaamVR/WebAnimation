@@ -690,3 +690,37 @@
     background:transparent;
   }
 }
+
+/* Owner dark-only surface refinement: promo, studio estimate, values.
+   Do not modify the paired tie-dye promo, light mode, graphics or native motion. */
+:root[data-theme="dark"] body[data-page="home"] #banners > .edit-banner{
+  --cc-printed-surface:var(--color-mushroom-gray);
+  color:var(--color-graphite);
+}
+:root[data-theme="dark"] body[data-page="home"] #banners > .edit-banner
+.banner-editorial-copy :is(h2,p,.eyebrow){
+  color:var(--color-graphite);
+}
+
+/* Walnut replaces Deep Forest only on the indicated editor artwork panel, strip and
+   price/estimate surface. Inherited Cream/Beige text stays legible. */
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-palette > .cc-worktable-artwork-zone,
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-hint,
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-price{
+  background:var(--color-walnut);
+}
+:root[data-theme="dark"] body[data-page="artists-edit"] .cc-worktable-price{
+  color:var(--color-cream);
+}
+:root[data-theme="dark"] body[data-page="artists-edit"]
+.cc-worktable-price .cc-worktable-price-total{
+  color:var(--color-cream);
+}
+
+/* Four homepage-only icon backing shapes: preserve the original
+   full-colour fallback artwork, SVG/Lottie paths and About Us appearance. */
+:root[data-theme="dark"] body[data-page="home"]
+#values.cc-home-rich-values [data-about-art]{
+  --c:var(--color-terracotta);
+  background-color:var(--color-terracotta);
+}
