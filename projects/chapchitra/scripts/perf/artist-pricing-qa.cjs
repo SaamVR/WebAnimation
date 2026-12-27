@@ -22,7 +22,15 @@ const sel=async(p,k,v)=>{
  }
 };
 const removeArtwork=async p=>{
- if(await mobile(p))await p.locator('.cc-mobile-category-button[data-mobile-group="upload"]').click();
+ if(await mobile(p)){
+  await p.locator('.cc-mobile-category-button[data-mobile-group="upload"]').click();
+  const notebook=p.locator('.cc-mobile-popup[data-group="upload"]');
+  const tools=notebook.locator('.cc-mobile-artwork-tools-toggle');
+  assert.equal(await tools.isVisible(),true,'Notebook edit-tools toggle must be accessible');
+  await tools.click();
+  assert.equal(await tools.getAttribute('aria-expanded'),'true');
+  assert.equal(await notebook.locator('#ccMobileArtworkControls').isVisible(),true);
+ }
  await p.locator('#worktableRemoveArt').click();
 };
 const total=async(p,w)=>{await p.waitForFunction(t=>document.querySelector('#worktablePriceTotal')?.textContent.trim()===t,w,{timeout:15000});record('Total '+w,(await p.locator('#worktablePriceTotal').textContent()).trim()===w)};

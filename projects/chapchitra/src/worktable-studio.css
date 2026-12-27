@@ -1145,3 +1145,82 @@ body[data-page="artists-edit"] .cc-worktable-price-action .cc-manual-art-button.
  left:8px;right:8px;width:auto;max-width:none;
  transform:translateY(-50%) translateY(var(--cc-long-press,var(--cc-press-depth,0px)));
 }
+
+/* OWNER MOBILE NOTEBOOK CORRECTION — 2026-12-27
+   Scope: phone-only presentation. The original stage, lottie workers, desk
+   source images, edit reducer, and desktop controls are not modified. */
+@media(max-width:600px){
+ /* Scissors and ruler are separate decorative, touch-transparent props;
+    the ruler reuses the existing illustrated transparent desktop asset. */
+ .cc-mobile-added-prop{overflow:visible;pointer-events:none;z-index:2}
+ .cc-mobile-added-prop img{
+  position:static;display:block;width:100%;height:100%;
+  max-width:100%!important;object-fit:contain;pointer-events:none;
+ }
+ /* Each original worker is 110% of its former mobile size, without altering
+    its Lottie timing or stage-aligned authoring coordinates. */
+ .cc-worktable-stage > .cc-worktable-worker{
+  transform:scale(1.1);transform-origin:50% 50%;
+ }
+ /* Artwork alone uses the original full notebook in its natural ratio.
+    All other mobile category positions and their popups remain unchanged. */
+ .cc-worktable-frame.cc-mobile-frame-ready .cc-mobile-popup[data-group="upload"]{
+  left:50%;right:auto;bottom:16%;
+  transform:translateX(-50%);width:min(56%,226px)!important;max-height:none;
+ }
+ .cc-mobile-popup[data-group="upload"] .cc-mobile-popup-art{
+  display:block;position:relative;
+ }
+ .cc-mobile-popup[data-group="upload"] .cc-mobile-popup-illustration{
+  display:block;width:100%;max-height:none;aspect-ratio:435 / 530;
+ }
+ /* Compact control access below the notebook; no second white box. */
+ .cc-mobile-artwork-tools-toggle{
+  position:absolute;bottom:-48px;left:50%;z-index:20;
+  transform:translateX(-50%);min-width:120px;min-height:44px;
+  padding:7px 13px;border-radius:25px;border:2px solid var(--color-cream,#f4ebe4);
+  background:var(--color-press-green,#293d2d);color:var(--color-cream,#f4ebe4);
+  box-shadow:0 3px 8px rgb(22 24 17 / .28);
+  font:700 12px/1.2 var(--font-ui,var(--sans));white-space:nowrap;
+  cursor:pointer;touch-action:manipulation;
+ }
+ .cc-mobile-artwork-tools-toggle:focus-visible{outline:3px solid var(--color-cream,#f4ebe4);outline-offset:2px}
+ .cc-mobile-popup[data-group="upload"] .cc-mobile-popup-artwork-controls{
+  position:absolute;z-index:8;inset:30% 5% 6% 9%;
+  width:auto;height:auto;max-height:none;overflow:auto;
+  margin:0;padding:7px;border:0;border-radius:7px;
+  background:color-mix(in srgb,var(--color-cream,#f4ebe4) 94%,transparent);
+  box-shadow:none;color:var(--color-graphite,#232323);
+  overscroll-behavior:contain;
+ }
+ .cc-mobile-popup[data-group="upload"] .cc-mobile-popup-artwork-controls[hidden]{display:none!important}
+ .cc-mobile-popup-artwork-controls .cc-worktable-artwork-zone{
+  display:block!important;position:static!important;
+  background:transparent!important;border:0!important;
+  padding:0!important;width:100%;
+ }
+ .cc-mobile-popup-artwork-controls .cc-worktable-upload-row{
+  display:flex;flex-direction:column;gap:7px;
+ }
+ .cc-mobile-popup-artwork-controls .cc-worktable-upload-group,
+ .cc-mobile-popup-artwork-controls .cc-worktable-secondary-actions{width:100%}
+ .cc-mobile-popup-artwork-controls :is(.cc-worktable-scale-label,.cc-worktable-print-tips,.cc-worktable-scale output){
+  color:var(--color-graphite,#232323);
+ }
+ .cc-mobile-popup[data-group="upload"] .cc-mobile-popup-close{z-index:25}
+}
+
+/* Mobile illustrated notebook must never create an invisible hit-blocking
+   rectangle over the shirt or the existing front/back stage control.
+   Only deliberate notebook hit targets receive pointer events. */
+@media(max-width:600px){
+ .cc-worktable-frame.cc-mobile-frame-ready .cc-mobile-popup[data-group="upload"]{
+  pointer-events:none;
+ }
+ .cc-mobile-popup[data-group="upload"] :is(
+  .cc-mobile-popup-option,
+  .cc-mobile-popup-close,
+  .cc-mobile-artwork-tools-toggle,
+  .cc-mobile-popup-artwork-controls
+ ){pointer-events:auto}
+}

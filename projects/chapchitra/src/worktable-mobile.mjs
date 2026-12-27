@@ -26,7 +26,7 @@ const cropData=[
  {id:'lamp',source:[366,66,183,208],left:74,top:16.5,width:24,flipX:true,mask:'ellipse(48% 49% at 50% 50%)'},
  {id:'pencil',source:[348,623,152,72],left:5,top:25.5,width:23,mask:'ellipse(49% 43% at 50% 50%)'},
  {id:'swatch',source:[328,686,177,166],left:5,top:62,width:25,mask:'ellipse(48% 47% at 50% 50%)'},
- {id:'ink',source:[1013,728,159,124],left:80,top:53,width:18,mask:'ellipse(48% 46% at 50% 50%)'},
+ {id:'ink',source:[1013,728,159,124],left:80,top:43,width:18,mask:'ellipse(48% 46% at 50% 50%)'},
 ];
 
 export function mountMobileArtistEdit({
@@ -64,6 +64,18 @@ export function mountMobileArtistEdit({
   img.style.left=fmtPct(-x/w*100);
   img.style.top=fmtPct(-y/h*100);
   img.style.maxWidth='none';
+  el.append(img);decors.append(el);
+ }
+ const mobileProps=[
+  {id:'scissors',src:'/assets/worktable-mobile-scissors.svg',left:6.5,top:49,width:24,ratio:'420 / 240',rotation:-15},
+  {id:'ruler',src:'/assets/worktable-desktop-ruler.webp',left:64,top:72,width:34,ratio:'5 / 1',rotation:76},
+ ];
+ for(const item of mobileProps){
+  const el=document.createElement('div');
+  el.className='cc-mobile-decor cc-mobile-added-prop cc-mobile-added-prop--'+item.id;
+  Object.assign(el.style,{left:item.left+'%',top:item.top+'%',width:item.width+'%',aspectRatio:item.ratio,transform:'rotate('+item.rotation+'deg)'});
+  const img=document.createElement('img');
+  img.src=item.src;img.alt='';img.draggable=false;img.decoding='async';
   el.append(img);decors.append(el);
  }
  const popup=document.createElement('section');
@@ -182,9 +194,23 @@ export function mountMobileArtistEdit({
   }
   art.append(canvas);
   if(group==='upload'){
+   // Default presentation is ONLY the original illustrated notebook.
+   // Existing editor controls stay in the same popup, hidden until requested,
+   // and are overlaid inside its illustrated paper rather than a second card.
+   const toggle=document.createElement('button');
+   toggle.type='button';toggle.className='cc-mobile-artwork-tools-toggle';
+   toggle.textContent='Edit tools';toggle.setAttribute('aria-label','Show artwork editing controls');
+   toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','ccMobileArtworkControls');
    const more=document.createElement('div');
-   more.className='cc-mobile-popup-artwork-controls';
-   more.append(artworkZone);art.append(more);
+   more.className='cc-mobile-popup-artwork-controls';more.id='ccMobileArtworkControls';more.hidden=true;
+   more.append(artworkZone);art.append(toggle,more);
+   toggle.addEventListener('click',()=>{
+    const expanded=more.hidden;
+    more.hidden=!expanded;
+    toggle.textContent=expanded?'Back to notebook':'Edit tools';
+    toggle.setAttribute('aria-expanded',String(expanded));
+    if(expanded)more.scrollTop=0;
+   });
   }
   syncSelected();
  };
@@ -234,6 +260,8 @@ export function mountMobileArtistEdit({
  for(const [group,item] of items)item.addEventListener('click',()=>openPopup(group));
  close.addEventListener('click',()=>closePopup({returnFocus:true}));
  done.addEventListener('click',exitZoom);
+ // Selecting a file returns the user to the stage so native front/back controls remain reachable.
+ file.addEventListener('change',()=>{if(active==='upload'&&isMobile())closePopup({returnFocus:true});});
  document.addEventListener('pointerdown',onOutside,true);
  document.addEventListener('keydown',onKey);
  media.addEventListener?.('change',viewportChanged);
