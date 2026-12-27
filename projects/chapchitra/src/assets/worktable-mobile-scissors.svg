@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-label="Hand-painted sewing scissors">
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0ede5"/><stop offset=".30" stop-color="#b7b9b0"/><stop offset=".76" stop-color="#737d76"/><stop offset="1" stop-color="#d7d8cb"/></linearGradient>
+ <linearGradient id="grip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a5644"/><stop offset=".58" stop-color="#23372c"/><stop offset="1" stop-color="#14271d"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-30%" width="145%" height="170%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g transform="rotate(-14 210 120)">
+ <path d="M64 165 Q210 189 376 218" fill="none" stroke="#211a14" stroke-opacity=".25" stroke-width="13" filter="url(#shadow)"/>
+ <path d="M154 115 Q248 65 382 19 Q389 17 384 22 Q332 94 170 133Z" fill="url(#steel)" stroke="#3a3b36" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M169 124 Q267 154 379 216 Q385 222 374 216 Q236 194 151 134Z" fill="url(#steel)" stroke="#3a3b36" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M174 117 Q291 58 375 26" fill="none" stroke="#faf8ed" stroke-opacity=".9" stroke-width="2"/>
+ <path d="M180 133 Q300 166 371 210" fill="none" stroke="#faf8ed" stroke-opacity=".7" stroke-width="2"/>
+ <path d="M162 122 C128 108 103 68 75 65 C40 60 18 89 32 114 C43 135 75 138 102 119 L157 130Z" fill="url(#grip)" stroke="#18251d" stroke-width="5"/>
+ <path d="M101 123 C76 133 40 146 35 180 C31 212 64 227 91 213 C122 196 128 161 169 131Z" fill="url(#grip)" stroke="#18251d" stroke-width="5"/>
+ <path d="M91 98 C73 77 47 82 51 105 C55 124 81 115 91 98Z" fill="#875f46" stroke="#a78566" stroke-width="2"/>
+ <path d="M87 181 C72 203 51 192 56 178 C60 160 79 160 87 181Z" fill="#875f46" stroke="#a78566" stroke-width="2"/>
+ <path d="M64 72 Q99 77 126 112 M48 150 Q81 140 110 153" fill="none" stroke="#91a18c" stroke-opacity=".65" stroke-width="3"/>
+ <circle cx="163" cy="126" r="13" fill="#4b5147" stroke="#242d25" stroke-width="3"/>
+ <circle cx="163" cy="126" r="6.5" fill="#b69a6b" stroke="#e5cb9a" stroke-width="2"/>
+ <circle cx="160" cy="123" r="2" fill="#f5e1bd"/>
+</g></svg>
