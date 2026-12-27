@@ -1165,8 +1165,8 @@ body[data-page="artists-edit"] .cc-worktable-price-action .cc-manual-art-button.
  /* Artwork alone uses the original full notebook in its natural ratio.
     All other mobile category positions and their popups remain unchanged. */
  .cc-worktable-frame.cc-mobile-frame-ready .cc-mobile-popup[data-group="upload"]{
-  left:clamp(8px,5%,24px);right:auto;bottom:16%;
-  transform:none;width:min(56%,226px)!important;max-height:none;
+  left:50%;right:auto;bottom:16%;
+  transform:translateX(-50%);width:min(56%,226px)!important;max-height:none;
  }
  .cc-mobile-popup[data-group="upload"] .cc-mobile-popup-art{
   display:block;position:relative;
