@@ -260,6 +260,8 @@ export function mountMobileArtistEdit({
  for(const [group,item] of items)item.addEventListener('click',()=>openPopup(group));
  close.addEventListener('click',()=>closePopup({returnFocus:true}));
  done.addEventListener('click',exitZoom);
+ // Selecting a file returns the user to the stage so native front/back controls remain reachable.
+ file.addEventListener('change',()=>{if(active==='upload'&&isMobile())closePopup({returnFocus:true});});
  document.addEventListener('pointerdown',onOutside,true);
  document.addEventListener('keydown',onKey);
  media.addEventListener?.('change',viewportChanged);
